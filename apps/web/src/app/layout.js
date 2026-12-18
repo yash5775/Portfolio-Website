@@ -17,14 +17,17 @@ const siteDescription = "Full-stack developer at FewTone in Ahmedabad, primary d
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  title: siteTitle,
+  // Pages set a short title ("About"); the template adds the name. Case studies set their own.
+  title: { default: siteTitle, template: '%s | Yash Chaniyara' },
   description: siteDescription,
-  // The same site is also served at yash-chaniyara.vercel.app; this points search engines at the main domain.
-  alternates: { canonical: '/' },
+  applicationName: 'Yash Chaniyara',
+  authors: [{ name: 'Yash Chaniyara', url: siteUrl }],
+  creator: 'Yash Chaniyara',
+  // Each page sets its own canonical address (the same site is also served at
+  // yash-chaniyara.vercel.app); a site-wide one here would point every page at the home page.
   openGraph: {
     title: siteTitle,
     description: siteDescription,
-    url: '/',
     siteName: 'Yash Chaniyara',
     locale: 'en_US',
     type: 'website',
@@ -43,6 +46,7 @@ export const metadata = {
       { url: '/apple-icon-v3.png' },
     ],
   },
+  formatDetection: { telephone: false },
 };
 
 export const viewport = {
@@ -53,20 +57,40 @@ export const viewport = {
   ],
 };
 
-// Structured data so search engines can show the profile details.
+// Structured data so search engines can show the profile details. Every page has it; other
+// pages point at the person by its @id ("#person") instead of repeating it.
 const personJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Yash Chaniyara',
-  alternateName: 'Yashkumar Chaniyara',
-  url: siteUrl,
-  jobTitle: 'Full-Stack Developer',
-  worksFor: { '@type': 'Organization', name: 'FewTone' },
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'LDRP Institute of Technology & Research' },
-  address: { '@type': 'PostalAddress', addressLocality: 'Ahmedabad', addressRegion: 'Gujarat', addressCountry: 'IN' },
-  sameAs: [
-    'https://www.linkedin.com/in/yashkumar-chaniyara-80252b253/',
-    'https://github.com/yash5775',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}/#person`,
+      name: 'Yash Chaniyara',
+      alternateName: 'Yashkumar Chaniyara',
+      url: siteUrl,
+      image: `${siteUrl}/images/profile-yash-v4.jpg`,
+      description: siteDescription,
+      jobTitle: 'Full-Stack Developer',
+      email: 'mailto:yash.chaniyara@icloud.com',
+      worksFor: { '@type': 'Organization', name: 'FewTone' },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'LDRP Institute of Technology & Research' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Ahmedabad', addressRegion: 'Gujarat', addressCountry: 'IN' },
+      knowsAbout: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Supabase', 'Cloudflare Workers', 'Capacitor', 'React Native', 'Razorpay', 'Astro'],
+      sameAs: [
+        'https://www.linkedin.com/in/yashkumar-chaniyara-80252b253/',
+        'https://github.com/yash5775',
+        'https://www.instagram.com/yash_chaniyara__/',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: siteUrl,
+      name: 'Yash Chaniyara',
+      description: siteDescription,
+      inLanguage: 'en',
+      publisher: { '@id': `${siteUrl}/#person` },
+    },
   ],
 };
 
@@ -75,6 +99,7 @@ import Preloader from "@/components/ui/Preloader";
 import Cursor from "@/components/ui/Cursor";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import ContinuousCorners from "@/components/bits/ContinuousCorners";
+import JsonLd from "@/components/JsonLd";
 
 const themeScript = "try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}";
 
@@ -89,10 +114,7 @@ export default function RootLayout({ children }) {
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         suppressHydrationWarning
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
+        <JsonLd data={personJsonLd} />
         <SmoothScroll>
           <Preloader />
           <Cursor />
