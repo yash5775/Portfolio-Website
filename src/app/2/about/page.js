@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Arrive from '@/components/apple/Arrive';
 import Reveal from '@/components/apple/Reveal';
 import { ExternalLink } from '@/components/apple/links';
 import { EMAIL, GITHUB, LINKEDIN, RESUME_URL, education, interests, skillGroups } from '@/components/apple/content';
@@ -35,7 +36,7 @@ function Specs({ rows }) {
 function ProjectExperience({ project, index }) {
     const hasLink = project.link && !project.hideLink;
     return (
-        <Reveal as="li" delay={(index % 2) * 60} className="a-tile corner-continuous flex flex-col bg-(--a-tile-alt) p-8 md:p-10">
+        <Reveal as="li" step={index % 2} className="a-tile corner-continuous flex flex-col bg-(--a-tile-alt) p-8 md:p-10">
             <p className="a-caption font-semibold text-(--a-text-2)">
                 {project.category}{project.client ? ' · Client project' : ''}
             </p>
@@ -64,7 +65,7 @@ export default function AppleAbout() {
             {/* Profile */}
             <section className="pb-[100px] pt-[104px] md:pb-[140px] md:pt-[128px]">
                 <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-[22px] lg:grid-cols-2 lg:gap-16">
-                    <Reveal>
+                    <Arrive>
                         <p className="a-eyebrow text-(--a-text-2)">About</p>
                         <h1 className="a-hero mt-3">Yashkumar Chaniyara.</h1>
                         <p className="a-subhead mt-6 text-(--a-text-2)">
@@ -79,8 +80,8 @@ export default function AppleAbout() {
                             <ExternalLink href={GITHUB}>GitHub</ExternalLink>
                             <span className="text-(--a-text-2)">Ahmedabad, India</span>
                         </p>
-                    </Reveal>
-                    <Reveal delay={80} className="a-tile corner-continuous relative aspect-[4/5] overflow-hidden bg-(--a-tile) lg:aspect-[4/5]">
+                    </Arrive>
+                    <Reveal step={1} className="a-tile corner-continuous relative aspect-[4/5] overflow-hidden bg-(--a-tile) lg:aspect-[4/5]">
                         <Image
                             src="/images/profile-yash-v4.jpg"
                             alt="Yash Chaniyara sitting on a white chair, black and white portrait"

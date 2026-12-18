@@ -25,6 +25,8 @@
   --a-segment-thumb: #ffffff;
   --a-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --a-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  /* easeInOutQuad: the curve apple.com's own scroll reveals use. */
+  --a-ease-reveal: cubic-bezier(0.455, 0.03, 0.515, 0.955);
 
   min-height: 100vh;
   background-color: var(--a-bg);
@@ -469,18 +471,74 @@ html:has(.apple-site) {
 }
 
 /* ---------- Scroll reveal ----------
-   Sections fade up once as they come into view (Reveal.jsx, which sets any stagger delay
-   inline). With reduced motion they only fade, without moving (rules at the end). */
+   apple.com's StaggeredFadeIn (AirPods Pro page): once an item's top reaches 85% of the window
+   height it slides up 30px over 0.7s and fades in over 0.9s, both on easeInOutQuad, so it starts
+   and lands softly and stops moving just before it is fully solid. Items in a group follow each
+   other 150ms apart (Reveal.jsx sets the delay inline). */
 
 .apple-site [data-reveal] {
   transition:
-    opacity 800ms var(--a-ease-out),
-    transform 800ms var(--a-ease-out);
+    opacity 900ms var(--a-ease-reveal),
+    transform 700ms var(--a-ease-reveal);
 }
 
 .apple-site [data-reveal="hidden"] {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(30px);
+}
+
+/* ---------- Arrive on load ----------
+   The same slide and fade for content already on screen when the page opens (Arrive.jsx): a CSS
+   animation, so it starts with the first paint instead of after the page's script loads.
+   Backwards fill only: it holds the start state through the stagger delay, then the element's
+   normal styles take over. */
+
+@keyframes a-arrive-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes a-arrive-rise {
+  from {
+    transform: translateY(30px);
+  }
+}
+
+.apple-site .a-arrive {
+  animation:
+    a-arrive-fade 900ms var(--a-ease-reveal) backwards,
+    a-arrive-rise 700ms var(--a-ease-reveal) backwards;
+}
+
+/* ---------- Hero portrait ----------
+   The page's one scroll moment: the portrait grows from 90% to full size between entering the
+   window and its centre reaching the window's centre, and reverses with the scroll. A CSS
+   scroll-driven animation, so the browser moves it with the scroll itself rather than a script
+   reacting a frame later. Browsers without scroll timelines show it at full size. */
+
+@keyframes a-portrait-grow {
+  from {
+    transform: scale(0.9);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The unscaled wrapper is measured, so the scale never feeds back into its own progress. */
+    .apple-site .a-hero-portrait-track {
+      view-timeline-name: --a-hero-portrait;
+    }
+
+    .apple-site .a-hero-portrait {
+      animation: a-portrait-grow linear both;
+      animation-timeline: --a-hero-portrait;
+      animation-range: entry 0% cover 50%;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -495,9 +553,8 @@ html:has(.apple-site) {
     transition-duration: 300ms !important;
   }
 
-  /* The hero portrait's scale follows the scroll (HeroPortrait.jsx). Here it stays at full size;
-     !important beats the inline transform the script writes. */
-  .apple-site .a-hero-portrait {
-    transform: none !important;
+  .apple-site .a-arrive {
+    animation-name: a-arrive-fade !important;
+    animation-duration: 300ms !important;
   }
 }

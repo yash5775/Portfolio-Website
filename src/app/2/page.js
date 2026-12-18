@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import Arrive from '@/components/apple/Arrive';
 import Reveal from '@/components/apple/Reveal';
 import HeroPortrait from '@/components/apple/HeroPortrait';
 import { MoreLink } from '@/components/apple/links';
@@ -16,7 +17,7 @@ const SECTION = 'py-[100px] md:py-[140px]';
 function ProjectTile({ project, index }) {
     const hasLink = project.link && !project.hideLink;
     return (
-        <Reveal as="li" delay={(index % 2) * 60} className="a-tile corner-continuous flex flex-col overflow-hidden bg-(--a-tile) text-center">
+        <Reveal as="li" step={index % 2} className="a-tile corner-continuous flex flex-col overflow-hidden bg-(--a-tile) text-center">
             <div className="px-7 pt-12 md:px-10 md:pt-14">
                 <p className="a-caption font-semibold text-(--a-text-2)">{project.category}</p>
                 <h3 className="a-title mt-1">{project.title}</h3>
@@ -46,26 +47,27 @@ function ProjectTile({ project, index }) {
 export default function AppleHome() {
     return (
         <>
-            {/* Hero */}
-            <section className="overflow-hidden pb-[100px] pt-[104px] text-center md:pb-[140px] md:pt-[128px]">
+            {/* Hero. overflow-clip, not overflow-hidden: hidden makes the section a scroll container,
+                and the portrait's scroll animation would then follow this section, which never scrolls. */}
+            <section className="overflow-clip pb-[100px] pt-[104px] text-center md:pb-[140px] md:pt-[128px]">
                 <div className="mx-auto max-w-[980px] px-[22px]">
-                    <Reveal>
+                    <Arrive>
                         <h1>
                             <span className="a-eyebrow block">Yash Chaniyara</span>
                             <span className="a-hero mt-3 block">
                                 Full-stack developer <span className="whitespace-nowrap">& AI builder.</span>
                             </span>
                         </h1>
-                    </Reveal>
-                    <Reveal delay={80}>
+                    </Arrive>
+                    <Arrive step={1}>
                         <p className="a-subhead mx-auto mt-6 max-w-[640px] text-(--a-text-2)">
                             I build marketplace products end to end at FewTone in Ahmedabad, from the database to the App Store.
                         </p>
-                    </Reveal>
-                    <Reveal delay={160} className="mt-8 flex flex-wrap items-center justify-center gap-4">
+                    </Arrive>
+                    <Arrive step={2} className="mt-8 flex flex-wrap items-center justify-center gap-4">
                         <Link href={`${BASE}/work`} className="a-btn">See my work</Link>
                         <a href={RESUME_URL} download="Yash_Chaniyara_Resume.pdf" className="a-btn-secondary">Download resume</a>
-                    </Reveal>
+                    </Arrive>
                 </div>
                 <HeroPortrait />
             </section>
@@ -83,7 +85,7 @@ export default function AppleHome() {
                     </Reveal>
                     <dl className="mt-16 grid gap-10 md:mt-20 md:grid-cols-3 md:gap-8">
                         {facts.map((fact, index) => (
-                            <Reveal key={fact.label} delay={index * 60} className="flex flex-col-reverse justify-end">
+                            <Reveal key={fact.label} step={index} className="flex flex-col-reverse justify-end">
                                 <dt className="a-body mt-1 max-w-[240px] text-(--a-text-2)">{fact.label}</dt>
                                 <dd className="a-stat">{fact.value}</dd>
                             </Reveal>
@@ -118,7 +120,7 @@ export default function AppleHome() {
                     </Reveal>
                     <ul className="grid gap-3 md:grid-cols-2">
                         {services.map(({ title, description, Icon }, index) => (
-                            <Reveal as="li" key={title} delay={(index % 2) * 60} className="a-tile corner-continuous bg-(--a-tile-alt) p-8 md:p-12">
+                            <Reveal as="li" key={title} step={index % 2} className="a-tile corner-continuous bg-(--a-tile-alt) p-8 md:p-12">
                                 <Icon size={32} strokeWidth={1.6} aria-hidden="true" />
                                 <h3 className="a-card-title mt-6">{title}</h3>
                                 <p className="a-body mt-3 max-w-[460px] text-(--a-text-2)">{description}</p>

@@ -19,7 +19,7 @@ function ProjectCard({ project, index }) {
         <Reveal
             as="li"
             id={slugify(project.title)}
-            delay={(index % 2) * 60}
+            step={index % 2}
             className="a-tile corner-continuous flex scroll-mt-[72px] flex-col overflow-hidden bg-(--a-tile)"
         >
             <div className="relative aspect-[16/10] w-full">

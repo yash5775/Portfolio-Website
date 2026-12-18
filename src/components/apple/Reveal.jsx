@@ -1,10 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { STAGGER_MS } from './Arrive';
 
-// Fades its content up once, the first time it comes into view (styles in app/2/apple.css).
-// `delay` staggers items in a group; keep steps between 30 and 80ms.
-export default function Reveal({ as: Tag = 'div', delay = 0, className, children, ...rest }) {
+// Slides its content up and fades it in once, the first time its top reaches 85% of the window
+// height, as apple.com does (styles in app/2/apple.css). `step` is the item's place in a group
+// that arrives together: 0 goes first, each next one follows STAGGER_MS later. For content
+// already on screen when the page opens, use Arrive.
+export default function Reveal({ as: Tag = 'div', step = 0, className, children, ...rest }) {
     const ref = useRef(null);
     const [shown, setShown] = useState(false);
 
@@ -18,7 +21,7 @@ export default function Reveal({ as: Tag = 'div', delay = 0, className, children
                     observer.disconnect();
                 }
             },
-            { rootMargin: '0px 0px -10% 0px' },
+            { rootMargin: '0px 0px -15% 0px' },
         );
         observer.observe(el);
         return () => observer.disconnect();
@@ -28,7 +31,7 @@ export default function Reveal({ as: Tag = 'div', delay = 0, className, children
         <Tag
             ref={ref}
             data-reveal={shown ? 'shown' : 'hidden'}
-            style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+            style={step ? { transitionDelay: `${step * STAGGER_MS}ms` } : undefined}
             className={className}
             {...rest}
         >
