@@ -1,27 +1,21 @@
 {
-  "name": "portfolio-3d",
-  "version": "0.1.0",
+  "name": "portfolio-website",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "packageManager": "npm@10.9.9",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "@studio-freight/react-lenis": "^0.0.47",
-    "clsx": "^2.1.1",
-    "framer-motion": "^12.23.25",
-    "lucide-react": "^0.556.0",
-    "next": "16.0.7",
-    "react": "19.2.0",
-    "react-dom": "19.2.0",
-    "tailwind-merge": "^3.4.0"
+    "dev": "turbo run dev",
+    "dev:web": "npm run dev -w @portfolio/web",
+    "dev:apple": "npm run dev -w @portfolio/apple",
+    "build": "turbo run build",
+    "build:web": "npm run build -w @portfolio/web",
+    "build:apple": "npm run build -w @portfolio/apple",
+    "lint": "turbo run lint"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "eslint": "^9",
-    "eslint-config-next": "16.0.7",
-    "tailwindcss": "^4"
+    "turbo": "^2.11.17"
   }
 }

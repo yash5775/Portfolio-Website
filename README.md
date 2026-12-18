@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Yash Chaniyara — portfolio
 
-## Getting Started
+A monorepo (npm workspaces + [Turborepo](https://turborepo.com)) holding two separate Next.js sites,
+so changes to one can't reach the other:
 
-First, run the development server:
+| Folder | What it is | URL |
+| --- | --- | --- |
+| `apps/web` | The original site: hero video, light/dark switch, custom cursor | [yash.plyxs.in](https://yash.plyxs.in) |
+| `apps/apple` | The Apple-style version, not indexed by search engines | [yash.plyxs.in/2](https://yash.plyxs.in/2) |
+| `packages/shared` | The project list both sites show (`src/projects.js`) | — |
+
+Each app has its own layout, CSS, components and `public/` folder. The only thing they share is the
+project data, so a new project goes in `packages/shared/src/projects.js` once, and its picture goes
+in both apps' `public/` folders.
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run dev` starts both sites: the original at [localhost:3000](http://localhost:3000) and the Apple
+version at [localhost:3001/2](http://localhost:3001/2). While both are running,
+[localhost:3000/2](http://localhost:3000/2) shows the Apple version through the original site, as
+on the live domain.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+To work on one site only: `npm run dev:web` or `npm run dev:apple`.
+`npm run build` builds both; `npm run lint` lints both.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How /2 works
 
-## Learn More
+The Apple version is built with `basePath: '/2'`, so all its pages and files live under `/2`. The
+original site passes every `/2` request on to it (a Next.js
+[multi-zone](https://nextjs.org/docs/app/guides/multi-zones) rewrite in `apps/web/next.config.mjs`),
+reading the Apple site's address from the `APPLE_ORIGIN` environment variable at build time. Without
+`APPLE_ORIGIN`, the original site works as usual and `/2` returns a 404.
 
-To learn more about Next.js, take a look at the following resources:
+Inside `apps/apple`, `next/link` adds the `/2` by itself, so page links are written without it
+(`href="/work"`). Images and plain `<a>` links to files need it written out: use `asset('/path')`
+from `src/components/apple/content.js`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploying on Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Two Vercel projects, both connected to this repository:
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **The existing project** (yash.plyxs.in): Settings → Build and Deployment → Root Directory: `apps/web`.
+   Add the environment variable `APPLE_ORIGIN` = the Apple project's address
+   (for example `https://yash-apple.vercel.app`), then redeploy.
+2. **A new project** for the Apple version: Root Directory `apps/apple`. Its own address redirects to `/2`.

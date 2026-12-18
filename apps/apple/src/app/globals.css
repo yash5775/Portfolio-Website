@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* Base styles for the Apple-style version. The look itself is in apple.css; this file holds the
+   page-wide pieces it builds on, carried over from the classic site's globals.css (apps/web) when
+   the two were split into separate apps, so this version looks exactly as it did under /2. */
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+/* The page's own colour scheme (scrollbars, overscroll), matching .apple-site in apple.css:
+   the system setting, unless the classic site's switch saved a choice (data-theme on <html>). */
+:root {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Apple-style continuous corners (see the classic site's globals.css for the numbers).
+   Only Chromium browsers support corner-shape today. In Safari and Firefox,
+   components/ContinuousCorners.jsx clips the same elements to Apple's curve instead. */
+@supports (corner-shape: superellipse(2)) {
+  :root {
+    --corner-scale: 1.5287;
+  }
+
+  .corner-continuous {
+    corner-shape: superellipse(1.765);
+  }
+}
+
+/* Where ContinuousCorners.jsx clips an element to the curve, lift the clip while it has
+   keyboard focus: a clip-path would cut off the focus ring. */
+[data-corner-clip]:focus-visible {
+  clip-path: none !important;
+}
+
+/* Visitors who ask for less motion: stop CSS animations and transitions (apple.css then gives
+   the scroll reveal a short fade back). framer-motion follows the same setting through
+   MotionConfig in AppleMotion.jsx. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
