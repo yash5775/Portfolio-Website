@@ -12,7 +12,17 @@ export const projects = [
         alt: "Anokhi Reet website on a laptop and phone",
         link: "https://anokhireet.in",
         description: "A marketplace for renting traditional outfits, with a web app, iOS and Android apps, an admin dashboard and a shop-owner portal. Primary developer (~2,950 of ~3,550 commits): built in-chat rental booking, the vendor marketplace and device analytics, co-built free booking trackers for mehndi, nail and makeup artists, and shipped 25 store releases.",
-        techStack: ["Next.js", "TypeScript", "Capacitor", "Supabase", "Cloudflare Workers", "Razorpay"]
+        techStack: ["Next.js", "TypeScript", "Capacitor", "Supabase", "Cloudflare Workers", "Razorpay"],
+        apps: "Customer web app · iOS & Android apps · Admin dashboard · Shop-owner portal & mobile app",
+        // Resume bullets, shown on the About page.
+        highlights: [
+            "Primary developer (~2,950 of ~3,550 commits) across all apps; shipped 25 App Store and Google Play releases.",
+            "Built in-chat rental booking: offer, confirm, pickup, return and deposit, with Google Maps handover points.",
+            "Built the vendor marketplace (~180 profiles), with cron jobs syncing Google ratings and Instagram reels.",
+            "Migrated to Cloudflare Workers before Vercel's ISR write cap ran out, with a 5% → 50% → 100% canary rollout and zero 5xx errors.",
+            "Built device and session tracking across web, iOS and Android (13K+ devices), with an admin analytics tab.",
+            "Rewrote 210 RLS policies across 133 tables to check auth once per query, clearing 118 performance warnings."
+        ]
     },
     {
         id: "02",
@@ -24,7 +34,13 @@ export const projects = [
         alt: "Zoset logo with its four promises: curated listings, secure payments, tracked delivery, no hidden charges",
         hideLink: true,
         description: "A web and mobile marketplace for buying and selling pre-owned traditional outfits. Wrote 875 of 930 commits in a Turborepo monorepo: escrow-style orders with Razorpay, WhatsApp OTP login, realtime chat and pgvector search.",
-        techStack: ["Next.js", "TypeScript", "Turborepo", "Capacitor", "Supabase", "pgvector"]
+        techStack: ["Next.js", "TypeScript", "Turborepo", "Capacitor", "Supabase", "pgvector"],
+        highlights: [
+            "Wrote 875 of 930 commits in a Turborepo monorepo (2 Next.js apps, 4 shared packages) for web and mobile.",
+            "Built an escrow-style order flow: Razorpay checkout, seller confirmation, shipping, delivery proof and payout.",
+            "Built WhatsApp OTP login (Auth hook → Deno Edge Function → Meta API), realtime chat and pgvector search.",
+            "Built view analytics: batched client events rolled up every minute by pg_cron using FOR UPDATE SKIP LOCKED."
+        ]
     },
     {
         id: "03",
@@ -36,7 +52,12 @@ export const projects = [
         alt: "Explore AI Tools website on a laptop and phone",
         link: "https://www.exploreaitool.com",
         description: "A directory for finding and comparing AI tools by task, category and price. Sole developer: built the public site and a 27-page admin on Cloudflare Workers, and took it from first commit to production in one week.",
-        techStack: ["Astro", "TypeScript", "Cloudflare Workers", "D1", "Drizzle"]
+        techStack: ["Astro", "TypeScript", "Cloudflare Workers", "D1", "Drizzle"],
+        client: true,
+        highlights: [
+            "Sole developer of the public site and a 27-page admin on Cloudflare Workers and D1; first commit to production in one week, with scripted staging and production deploys and rollback.",
+            "Designed an edge page cache (Worker memory + Cloudflare cache) that clears only the page groups whose data changed, so admin edits go live without a redeploy; added rate limiting and bot-filtered analytics."
+        ]
     },
     {
         id: "04",
@@ -47,8 +68,16 @@ export const projects = [
         image: "/projects/bricks.jpg",
         alt: "Bricks website on a laptop and phone",
         link: "https://bricks.fewtone.com",
-        description: "An iOS and Android app that delivers daily AI news and insights. Built the AI tools feature across the Expo app, the Vite admin and the Supabase schema, and built the Next.js website on my own.",
-        techStack: ["Expo", "React Native", "Vite", "Supabase", "Next.js"]
+        description: "An iOS and Android app for daily AI news, with a directory of AI tools. Built the AI tools feature end to end (44 of 55 commits): the Supabase schema, the app's AI tools tab, the admin pages that run it, and the whole Next.js website.",
+        techStack: ["Expo", "React Native", "Vite", "Supabase", "Next.js"],
+        // Checked against the code diffs in ArpitGoriya/bricks-app, Bricks-admin-app and bricks_website.
+        highlights: [
+            "Designed the AI tools schema in Supabase: tools, sections and categories with mapping tables, RLS policies, and a table that logs affiliate clicks and promo-code copies.",
+            "Built the app's AI tools tab as server-driven UI: admins choose each section's layout (one of five) and which card details show, with category filters, search and one-tap promo-code copy.",
+            "Redesigned the app's navigation: a header toggle and separate Saved and Profile screens became five swipeable tabs, with scroll-to-top on tab re-tap and a custom Lottie pull-to-refresh with haptics.",
+            "Built the admin that drives both the app and the website: pages for tools, sections and categories, image uploads to Supabase Storage, app and web visibility switches, and a click and copy stats panel.",
+            "Built the Next.js website on my own (all 17 commits): nine section layouts set from the admin, server-rendered category pages and search."
+        ]
     },
     {
         id: "05",

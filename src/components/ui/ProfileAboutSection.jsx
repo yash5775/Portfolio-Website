@@ -58,9 +58,9 @@ export default function ProfileAboutSection() {
                     {/* Left: Main Headline */}
                     <div>
                         <RevealedText
-                            text="Turning ideas into clean, scalable web experiences through design and engineering."
+                            text="Building marketplaces end to end, from the database to the App Store."
                             className="text-3xl lg:text-4xl font-medium text-white leading-[1.1]"
-                            specialWords={["ideas", "experiences", "design", "engineering"]}
+                            specialWords={["marketplaces", "database", "App", "Store."]}
                             specialClass="font-serif italic text-[#cced00]"
                         />
                     </div>
@@ -68,9 +68,9 @@ export default function ProfileAboutSection() {
                     {/* Right: Subtext */}
                     <div className="flex items-center">
                         <RevealedText
-                            text="I focus on understanding real requirements and delivering responsive, well-structured web solutions from development to deployment."
+                            text="I care most about the parts users never see: row-level security, caching, queues, and deploys that can roll back."
                             className="text-lg md:text-xl text-white/60 leading-relaxed font-light"
-                            specialWords={["real", "requirements", "responsive", "solutions"]}
+                            specialWords={["security", "caching", "queues", "roll"]}
                             specialClass="font-serif italic text-white"
                         />
                     </div>
@@ -78,8 +78,8 @@ export default function ProfileAboutSection() {
 
                 {/* Counters */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-16">
-                    <Counter label="YEARS OF EXPERIENCE" value="2+" />
-                    <Counter label="PROJECTS COMPLETED" value="8+" />
+                    <Counter label="PRODUCTS AT FEWTONE" value="4" />
+                    <Counter label="APP STORE & PLAY RELEASES" value="25" />
                 </div>
             </div>
         </div>

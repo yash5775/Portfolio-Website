@@ -11,22 +11,25 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteTitle = "Yash Chaniyara | Full-Stack Developer";
+const siteDescription = "Full-stack developer at FewTone in Ahmedabad, primary developer of three marketplace and directory products. Strongest on the backend: PostgreSQL, payments and Cloudflare Workers.";
+
 export const metadata = {
-  metadataBase: new URL('https://yash-chaniyara.vercel.app'),
-  title: "YASH | Portfolio",
-  description: "Senior Creative Developer specializing in 3D interactions and minimalist interfaces.",
+  metadataBase: new URL('https://yash.plyxs.in'),
+  title: siteTitle,
+  description: siteDescription,
   openGraph: {
-    title: "YASH | Portfolio",
-    description: "Senior Creative Developer specializing in 3D interactions and minimalist interfaces.",
-    url: 'https://yash-chaniyara.vercel.app',
-    siteName: 'YASH Portfolio',
+    title: siteTitle,
+    description: siteDescription,
+    url: 'https://yash.plyxs.in',
+    siteName: 'Yash Chaniyara',
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: "YASH | Portfolio",
-    description: "Senior Creative Developer specializing in 3D interactions and minimalist interfaces.",
+    title: siteTitle,
+    description: siteDescription,
   },
   icons: {
     icon: [

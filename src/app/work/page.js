@@ -29,7 +29,7 @@ export default function WorkPage() {
                     </MaskedText>
                     <div className="mt-10 max-w-2xl">
                         <p className="text-white/60 text-lg md:text-xl leading-relaxed">
-                            A showcase of digital products, websites, and interactive experiences crafted with precision and passion.
+                            Marketplace and directory products I build at FewTone, plus earlier freelance websites for a college, a coaching class and a manufacturer.
                         </p>
                     </div>
                 </div>

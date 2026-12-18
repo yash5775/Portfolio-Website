@@ -10,7 +10,7 @@ export default function StorySection() {
 
             <div className="flex-none z-20 pt-2 pb-12 overflow-hidden w-full">
                 <CurvedLoop
-                    marqueeText="DEVELOPER ✦ CREATIVE TECHNOLOGIST ✦"
+                    marqueeText="FULL-STACK DEVELOPER ✦ WEB, iOS & ANDROID ✦"
                     speed={3}
                     curveAmount={300}
                     direction="right"

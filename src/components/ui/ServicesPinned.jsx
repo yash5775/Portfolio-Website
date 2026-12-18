@@ -6,9 +6,9 @@ import MaskedText from '../bits/MaskedText';
 const services = [
     {
         id: "01",
-        title: "Web Application Development",
-        specialWords: ["Application"],
-        description: "Building modern, responsive web applications using React and Next.js, with backend integrations and clean, maintainable code.",
+        title: "Full-Stack Product Development",
+        specialWords: ["Full-Stack"],
+        description: "Web apps in Next.js, React and Astro, shipped to iOS and Android with Capacitor and React Native, from the first schema to the store release.",
         icon: (
             <svg width="64" height="64" viewBox="0 0 64 64" fill="none" className="w-12 h-12">
                 <path d="M12 18L22 12L32 18L42 12V38L32 44L22 38L12 44V18Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -18,9 +18,9 @@ const services = [
     },
     {
         id: "02",
-        title: "Frontend Development & UI Design",
-        specialWords: ["Frontend", "UI"],
-        description: "Creating clean, responsive user interfaces with a focus on usability, performance, and modern design practices.",
+        title: "PostgreSQL & Supabase Backends",
+        specialWords: ["PostgreSQL"],
+        description: "Schemas, row-level security, Edge Functions, Realtime chat, pgvector search and pg_cron jobs, written to stay fast as the tables grow.",
         icon: (
             <svg width="64" height="64" viewBox="0 0 64 64" fill="none" className="w-12 h-12">
                 <rect x="10" y="10" width="44" height="44" rx="6" stroke="currentColor" strokeWidth="1.5" />
@@ -30,9 +30,9 @@ const services = [
     },
     {
         id: "03",
-        title: "Real-World Web Projects",
-        specialWords: ["Real-World"],
-        description: "Working on production-ready web projects for colleges and businesses, from UI development to deployment.",
+        title: "Payments & Marketplace Flows",
+        specialWords: ["Payments"],
+        description: "Razorpay checkout, escrow-style orders with seller payouts, in-chat rental booking and WhatsApp OTP login.",
         icon: (
             <svg width="64" height="64" viewBox="0 0 64 64" fill="none" className="w-12 h-12">
                 <path d="M32 10L46 18V38L32 46L18 38V18L32 10Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -42,9 +42,9 @@ const services = [
     },
     {
         id: "04",
-        title: "Modern Development Workflow",
-        specialWords: ["Modern"],
-        description: "Using AI tools alongside traditional development practices to speed up coding, debugging, and problem-solving in real-world projects.",
+        title: "Cloudflare & the Edge",
+        specialWords: ["Edge"],
+        description: "Workers, D1 and R2, edge page caching that clears only what changed, canary rollouts, and scripted deploys with rollback.",
         icon: (
             <svg width="64" height="64" viewBox="0 0 64 64" fill="none" className="w-12 h-12">
                 <circle cx="18" cy="18" r="6" stroke="currentColor" strokeWidth="1.5" />

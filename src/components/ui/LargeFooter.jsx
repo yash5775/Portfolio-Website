@@ -113,7 +113,7 @@ export default function LargeFooter() {
                     <div className="col-span-1 md:col-span-3 flex flex-col gap-6">
                         <h4 className="text-[#999] text-xs uppercase tracking-widest font-mono">Contact</h4>
                         <div className="flex flex-col gap-4">
-                            <p className="text-lg font-light text-[#111]">Ahemdabad, india</p>
+                            <p className="text-lg font-light text-[#111]">Ahmedabad, Gujarat, India</p>
                             <a href="mailto:yash.chaniyara@icloud.com" className="w-fit text-lg font-light text-[#111] underline decoration-gray-300 underline-offset-4 hover:decoration-black transition-all">
                                 yash.chaniyara@icloud.com
                             </a>
@@ -138,7 +138,7 @@ export default function LargeFooter() {
                     {/* Watermark Section */}
                     {/* Watermark Section */}
                     <div className="absolute right-0 bottom-[-20px] md:bottom-[-40px] flex items-end z-0 pointer-events-none select-none overflow-hidden">
-                        <span className="text-[12px] text-black/30 font-mono tracking-widest mr-4 mb-6 md:mb-12 relative z-10">© 2025 YASH</span>
+                        <span className="text-[12px] text-black/30 font-mono tracking-widest mr-4 mb-6 md:mb-12 relative z-10" suppressHydrationWarning>© {new Date().getFullYear()} YASH</span>
                         <div className="relative">
                             {/* Main Outline Text */}
                             <h1 className="text-[150px] md:text-[220px] font-black tracking-tighter text-transparent [-webkit-text-stroke:2px_rgba(0,0,0,0.06)] leading-[0.8]">

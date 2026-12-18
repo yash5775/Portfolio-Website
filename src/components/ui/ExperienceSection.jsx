@@ -5,33 +5,35 @@ import { useRef } from 'react';
 
 const experiences = [
     {
-        company: "Learning Phase",
-        role: "Aspiring Developer",
-        type: "Self-Paced",
-        period: "2022 - 2024",
-        description: "Dedicated time spent mastering the fundamentals of web development. Built foundational skills in HTML, CSS, and JavaScript, and explored modern frameworks through building personal projects and solving algorithmic challenges.",
-        skills: ["JavaScript", "HTML5", "CSS3", "React Basics", "Git"],
-        highlights: ["mastering", "fundamentals", "modern frameworks", "algorithmic"]
+        company: "LDRP ITR",
+        role: "B.E. Computer Engineering",
+        type: "Education",
+        period: "JUN 2022 – APR 2026",
+        description: "Studied computer engineering at LDRP Institute of Technology & Research in Gandhinagar, graduating in April 2026 with a CGPA of 7.17/10.",
+        skills: [],
+        highlights: ["computer engineering", "7.17/10"]
     },
     {
-        company: "Codec Technologies",
-        role: "Web Developer Intern",
+        company: "FewTone",
+        role: "Developer Intern",
         type: "Internship",
-        period: "OCT 2025",
-        description: "Completed an AICTE & ICAC approved internship, working on real-world web development tasks and building responsive web pages in a professional environment.",
-        skills: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
-        highlights: ["real-world", "professional environment"]
+        period: "JAN 2026 – JUN 2026",
+        description: "Joined FewTone in Ahmedabad and started Anokhi Reet, a clothing rental marketplace, from its first commit, building its in-chat rental booking flow. Also built the AI tools feature and the Next.js website for Bricks, an AI news app.",
+        skills: ["Next.js", "Supabase", "Capacitor", "Expo", "Vite"],
+        highlights: ["first commit", "in-chat rental booking", "Bricks"]
     },
     {
-        company: "Real-World Projects",
-        role: "Web Developer",
-        type: "Freelance",
-        period: "2025 - PRESENT",
-        description: "Developed and maintained production-ready websites for colleges and businesses. Delivered fully responsive solutions focused on usability, performance, and reliability for real users.",
-        skills: ["Next.js", "React", "Tailwind CSS", "Database Design"],
-        highlights: ["production-ready", "fully responsive", "reliability"]
+        company: "FewTone",
+        role: "Developer",
+        type: "Current",
+        period: "JUN 2026 – PRESENT",
+        description: "Moved Anokhi Reet to Cloudflare Workers with zero 5xx errors and built device tracking across 13K+ devices. Wrote 875 of 930 commits on Zoset, a resale marketplace, and built Explore AI Tools on my own, from first commit to production in one week.",
+        skills: ["Cloudflare Workers", "Turborepo", "Razorpay", "pgvector", "Astro", "D1"],
+        highlights: ["Cloudflare Workers", "zero 5xx errors", "13K+ devices", "875 of 930", "one week"]
     }
 ];
+
+const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 export default function ExperienceSection() {
     const containerRef = useRef(null);
@@ -215,10 +217,10 @@ export default function ExperienceSection() {
                                                             const newContent = [];
                                                             content.forEach(part => {
                                                                 if (typeof part === 'string') {
-                                                                    const parts = part.split(new RegExp(`(${highlight})`, 'gi'));
+                                                                    const parts = part.split(new RegExp(`(${escapeRegExp(highlight)})`, 'gi'));
                                                                     newContent.push(...parts.map(p =>
                                                                         p.toLowerCase() === highlight.toLowerCase()
-                                                                            ? <span key={Math.random()} className="font-serif italic text-white opacity-100">{p}</span>
+                                                                            ? <span key={Math.random()} className="font-serif italic opacity-100">{p}</span>
                                                                             : p
                                                                     ));
                                                                 } else {
@@ -233,13 +235,13 @@ export default function ExperienceSection() {
                                             </p>
 
                                             {/* Tech Stack Pills - Update border/bg to use current color */}
-                                            <div className={`flex flex-wrap gap-2 mb-6 ${isEven ? "" : "md:justify-end"}`}>
+                                            {exp.skills.length > 0 && <div className={`flex flex-wrap gap-2 mb-6 ${isEven ? "" : "md:justify-end"}`}>
                                                 {exp.skills.map((skill, i) => (
                                                     <span key={i} className="text-sm font-medium opacity-40 bg-current/5 px-3 py-1 rounded-full border border-current/5 hover:border-current/20 hover:opacity-100 transition-colors cursor-default">
                                                         {skill}
                                                     </span>
                                                 ))}
-                                            </div>
+                                            </div>}
 
                                             <span className="text-sm font-bold tracking-[0.2em] text-[#cced00] uppercase opacity-60">
                                                 {exp.period}

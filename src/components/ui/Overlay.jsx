@@ -87,10 +87,10 @@ export default function Overlay() {
                         </div>
                         <div className="mb-8 flex flex-col items-center">
                             <MaskedText className="text-6xl md:text-[5rem] lg:text-[7rem] font-bold text-white leading-[1.0] tracking-tight justify-center">
-                                Web Developer
+                                Full-Stack
                             </MaskedText>
                             <MaskedText className="text-6xl md:text-[5rem] lg:text-[7rem] font-light text-white leading-[1.0] tracking-tight italic font-serif justify-center">
-                                UI & UX Designer.
+                                Developer.
                             </MaskedText>
                         </div>
                         <div className="absolute bottom-12 left-1/2 -translate-x-1/2">
@@ -118,18 +118,18 @@ export default function Overlay() {
                         <div className="max-w-[1000px] flex flex-col items-center gap-6">
                             <MaskedText
                                 className="text-3xl md:text-5xl lg:text-6xl font-medium text-black leading-[1.1] tracking-tight justify-center"
-                                specialWords={["Web", "Developer", "visually", "refined"]}
+                                specialWords={["Full-Stack", "Developer", "database"]}
                                 specialClass="font-serif italic"
                             >
-                                I’m Yash — a Web Developer focused on building fast, scalable, and visually refined digital products.
+                                I’m Yash — a Full-Stack Developer at FewTone, building marketplace products from the database up.
                             </MaskedText>
 
                             <MaskedText
                                 className="text-lg md:text-xl text-black/60 max-w-[800px] leading-relaxed justify-center"
-                                specialWords={["high-performance", "responsive", "UI", "clean", "architecture", "real-world"]}
+                                specialWords={["primary", "PostgreSQL,", "payments", "Workers."]}
                                 specialClass="font-serif italic text-black"
                             >
-                                I specialize in building high-performance web applications with responsive UI, clean architecture, and real-world usability using React, Next.js, and modern backend services.
+                                A year in production as the primary developer of three marketplace and directory products, across web, iOS and Android. Strongest on the backend: PostgreSQL, payments and Cloudflare Workers.
                             </MaskedText>
 
                             <div className="flex justify-center mt-6">

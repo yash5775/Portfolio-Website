@@ -1,12 +1,47 @@
 'use client';
 
-import { useRef } from 'react';
-import { motion, useScroll, useTransform, useInView } from 'framer-motion';
+import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Navbar from '@/components/ui/Navbar';
 import LargeFooter from '@/components/ui/LargeFooter';
 import MaskedText from '@/components/bits/MaskedText';
-import { ArrowUpRight, Github, Linkedin, Mail, Phone, Download } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin, Mail, Phone, Download, MapPin } from 'lucide-react';
+import { projects } from '@/data/projects';
+
+// Content mirrors the resume (Dec 2026).
+
+const LINKEDIN_URL = "https://www.linkedin.com/in/yashkumar-chaniyara-80252b253/";
+const RESUME_URL = "/Yash_Chaniyara_Resume.pdf";
+
+const fewToneProjects = projects.filter((project) => project.type === "FewTone" && project.highlights);
+
+const skillGroups = [
+    { label: "Languages", items: ["TypeScript", "JavaScript", "SQL", "Swift", "HTML", "CSS"] },
+    { label: "Frontend & Mobile", items: ["Next.js (App Router, ISR)", "React", "Astro", "Tailwind CSS", "Framer Motion", "Capacitor", "React Native"] },
+    { label: "Backend & Data", items: ["PostgreSQL", "Supabase (RLS, Edge Functions, Realtime)", "pgvector", "Node.js", "Deno", "Drizzle ORM"] },
+    { label: "Platforms & APIs", items: ["Cloudflare (Workers, R2, D1, Durable Objects)", "Vercel", "Firebase", "Razorpay", "WhatsApp API"] },
+    { label: "Dev & AI Tools", items: ["Git", "GitHub", "Turborepo", "Playwright", "Claude Code", "MCP", "Google ADK", "n8n", "Ollama"] },
+];
+
+// Each row repeats its list three times and slides by one third, so the loop is seamless.
+const marqueeRows = [
+    {
+        items: ["TypeScript", "Next.js", "React", "Astro", "Tailwind CSS", "Framer Motion", "Capacitor", "React Native", "Swift"],
+        x: ["0%", "-33.333%"],
+        duration: 40,
+    },
+    {
+        items: ["PostgreSQL", "Supabase", "pgvector", "Cloudflare Workers", "D1", "R2", "Razorpay", "Deno", "Drizzle ORM", "Turborepo", "Claude Code"],
+        x: ["-33.333%", "0%"],
+        duration: 45,
+    },
+];
+
+const interests = [
+    { title: "System design", detail: "Caching, queues, scaling" },
+    { title: "Networking", detail: "TCP/IP, DNS, HTTP" },
+    { title: "Servers", detail: "Linux, self-hosting" },
+];
 
 // --- Components for this page ---
 
@@ -24,29 +59,51 @@ const SectionHeader = ({ title, subtitle, specialWords = [], specialClass = "" }
     </div>
 );
 
-const ProjectCard = ({ title, role, stack, description, type }) => {
-    return (
-        <div className="flex flex-col p-8 border border-white/10 rounded-2xl bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-colors duration-300 group">
-            <div className="flex flex-col md:flex-row justify-between items-start mb-4 gap-4">
-                <div>
-                    <span className="text-[#cced00] font-mono text-xs tracking-widest uppercase mb-2 block">{type}</span>
-                    <h3 className="text-2xl font-bold text-white group-hover:text-[#cced00] transition-colors">{title}</h3>
-                </div>
-                {role && <span className="px-4 py-1 rounded-full border border-white/10 text-xs md:text-sm text-white/60 bg-black/20">{role}</span>}
+const ExperienceCard = ({ project }) => (
+    <article className="flex flex-col p-8 md:p-10 border border-white/10 rounded-2xl bg-white/5 hover:bg-white/[0.07] transition-colors duration-300">
+        <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
+            <div>
+                <span className="text-[#cced00] font-mono text-xs tracking-widest uppercase mb-2 block">
+                    {project.category}{project.client ? " · Client project" : ""}
+                </span>
+                <h3 className="text-2xl md:text-3xl font-bold text-white">{project.title}</h3>
             </div>
-
-            {stack && (
-                <div className="flex flex-wrap gap-2 mb-6">
-                    {stack.map((tech, i) => (
-                        <span key={i} className="text-xs font-mono text-white/40">#{tech}</span>
-                    ))}
-                </div>
+            {project.link && !project.hideLink && (
+                <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-1 text-sm text-white/60 hover:text-[#cced00] transition-colors"
+                >
+                    {project.link.replace(/^https?:\/\/(www\.)?/, '')}
+                    <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
             )}
-
-            <p className="text-white/70 leading-relaxed text-sm md:text-base">{description}</p>
         </div>
-    );
-};
+
+        {project.apps && <p className="text-white/50 text-sm mb-4">{project.apps}</p>}
+
+        <div className="flex flex-wrap gap-2 mb-6">
+            {project.techStack.map((tech) => (
+                <span
+                    key={tech}
+                    className="px-3 py-1 text-[10px] md:text-xs font-medium uppercase tracking-wider text-white/50 border border-white/10 rounded-full bg-white/5"
+                >
+                    {tech}
+                </span>
+            ))}
+        </div>
+
+        <ul className="space-y-3 text-white/70 leading-relaxed text-sm md:text-base">
+            {project.highlights.map((point) => (
+                <li key={point} className="flex gap-3">
+                    <span className="mt-[0.6em] h-1.5 w-1.5 flex-none rounded-full bg-[#cced00]" />
+                    <span>{point}</span>
+                </li>
+            ))}
+        </ul>
+    </article>
+);
 
 const EducationItem = ({ degree, school, year, score }) => (
     <div className="flex flex-col md:flex-row justify-between items-start md:items-center py-8 border-b border-white/5 last:border-0 hover:bg-white/5 px-4 rounded-xl transition-colors">
@@ -54,7 +111,7 @@ const EducationItem = ({ degree, school, year, score }) => (
             <h4 className="text-xl font-bold text-white">{degree}</h4>
             <p className="text-white/60 mt-1">{school}</p>
         </div>
-        <div className="flex flex-col items-end mt-4 md:mt-0">
+        <div className="flex flex-col md:items-end mt-4 md:mt-0">
             <span className="text-[#cced00] font-mono font-bold">{year}</span>
             <span className="text-white/40 text-sm mt-1">{score}</span>
         </div>
@@ -64,10 +121,8 @@ const EducationItem = ({ degree, school, year, score }) => (
 // --- Main Page Component ---
 
 export default function AboutPage() {
-    const containerRef = useRef(null);
-
     return (
-        <main ref={containerRef} className="relative w-full min-h-screen bg-[#151515] text-white overflow-hidden">
+        <main className="relative w-full min-h-screen bg-[#151515] text-white overflow-hidden">
             <Navbar />
 
             {/* 1. Hero / Profile Section */}
@@ -77,7 +132,7 @@ export default function AboutPage() {
                     {/* Left: Text Info */}
                     <div>
                         <MaskedText className="text-lg md:text-xl text-[#cced00] font-mono tracking-widest uppercase mb-6">
-                            Frontend & WordPress Developer
+                            Full-Stack Developer
                         </MaskedText>
 
                         <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.1] tracking-tight text-white mb-8">
@@ -86,7 +141,7 @@ export default function AboutPage() {
                         </h1>
 
                         <p className="text-xl text-white/70 leading-relaxed max-w-xl mb-12">
-                            Focused on building fast, responsive websites. Strong design sense, attention to detail, and ability to deliver clean UI/UX for businesses.
+                            Full-stack developer with a year of production experience at FewTone, and the primary developer of three marketplace and directory products. Strongest on the backend: PostgreSQL, payments and Cloudflare Workers.
                         </p>
 
                         <div className="flex flex-wrap gap-4">
@@ -98,19 +153,27 @@ export default function AboutPage() {
                                 <Phone size={18} />
                                 <span>+91 82006 47176</span>
                             </a>
+                            <a href={RESUME_URL} download className="group flex items-center gap-3 px-6 py-3 rounded-full border border-white/20 hover:border-[#cced00] hover:text-[#cced00] transition-colors">
+                                <Download size={18} />
+                                <span>Resume</span>
+                            </a>
                         </div>
 
-                        <div className="flex gap-6 mt-8 ml-2">
-                            <a href="https://linkedin.com/in/" target="_blank" className="text-white/40 hover:text-[#cced00] transition-colors">
+                        <div className="flex flex-wrap items-center gap-6 mt-8 ml-2">
+                            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-white/40 hover:text-[#cced00] transition-colors">
                                 <Linkedin size={24} />
                             </a>
-                            <a href="https://github.com/yash5775" target="_blank" className="text-white/40 hover:text-[#cced00] transition-colors">
+                            <a href="https://github.com/yash5775" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-white/40 hover:text-[#cced00] transition-colors">
                                 <Github size={24} />
                             </a>
+                            <span className="flex items-center gap-2 text-white/40">
+                                <MapPin size={20} />
+                                <span>Ahmedabad, Gujarat, India</span>
+                            </span>
                         </div>
                     </div>
 
-                    {/* Right: Decorative / Abstract Visual */}
+                    {/* Right: Portrait */}
                     <div className="relative h-[400px] lg:h-[600px] w-full rounded-3xl overflow-hidden bg-white/5 border border-white/10 flex items-center justify-center group">
                         <Image
                             src="/images/profile-new.png"
@@ -125,71 +188,87 @@ export default function AboutPage() {
                 </div>
             </section>
 
-            {/* 2. Skills Section */}
-            <section className="py-20 px-6 md:px-20 bg-black">
+            {/* 2. Experience Section */}
+            <section className="py-20 px-6 md:px-20 bg-[#151515]">
                 <div className="max-w-[1400px] mx-auto">
                     <SectionHeader
-                        title="Technical Arsenal"
-                        subtitle="Tools and technologies I use to bring ideas to life."
-                        specialWords={["Arsenal"]}
+                        title="Experience"
+                        specialWords={["Experience"]}
                         specialClass="font-serif italic text-[#cced00]"
                     />
 
-                    <div className="flex flex-col gap-8 overflow-hidden">
-                        {/* Marquee Row 1: Frontend & Design */}
-                        <div className="flex relative items-center">
-                            <div className="absolute left-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-r from-[#151515] to-transparent pointer-events-none" />
-                            <div className="absolute right-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-l from-[#151515] to-transparent pointer-events-none" />
-
-                            <motion.div
-                                className="flex gap-4 pr-4"
-                                animate={{ x: [0, -1000] }}
-                                transition={{ repeat: Infinity, duration: 40, ease: "linear" }}
-                            >
-                                {[
-                                    "React.js", "Next.js", "JavaScript", "HTML", "CSS", "Tailwind CSS", "Framer Motion",
-                                    "React.js", "Next.js", "JavaScript", "HTML", "CSS", "Tailwind CSS", "Framer Motion",
-                                    "React.js", "Next.js", "JavaScript", "HTML", "CSS", "Tailwind CSS", "Framer Motion"
-                                ].map((tech, i) => (
-                                    <div
-                                        key={i}
-                                        className="whitespace-nowrap px-8 py-4 rounded-full border border-white/5 bg-[#222] text-white/80 text-lg font-medium"
-                                    >
-                                        {tech}
-                                    </div>
-                                ))}
-                            </motion.div>
+                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                        <div>
+                            <h3 className="text-3xl md:text-4xl font-bold text-white">
+                                FewTone <span className="text-white/40 font-normal text-xl md:text-2xl">· Ahmedabad, India</span>
+                            </h3>
+                            <p className="text-white/60 mt-3">
+                                Developer <span className="text-white/40">(Jun 2026 – Present)</span>
+                                <span className="text-white/20"> · </span>
+                                Developer Intern <span className="text-white/40">(Jan 2026 – Jun 2026)</span>
+                            </p>
                         </div>
+                        <span className="text-[#cced00] font-mono font-bold">Jan 2026 – Present</span>
+                    </div>
 
-                        {/* Marquee Row 2: Backend & Tools */}
-                        <div className="flex relative items-center">
-                            <div className="absolute left-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-r from-[#151515] to-transparent pointer-events-none" />
-                            <div className="absolute right-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-l from-[#151515] to-transparent pointer-events-none" />
-
-                            <motion.div
-                                className="flex gap-4 pr-4"
-                                animate={{ x: [-1000, 0] }}
-                                transition={{ repeat: Infinity, duration: 45, ease: "linear" }}
-                            >
-                                {[
-                                    "Firebase", "Supabase", "WordPress", "Shopify", "N8N", "Git", "GitHub", "Prompt Engineering",
-                                    "Firebase", "Supabase", "WordPress", "Shopify", "N8N", "Git", "GitHub", "Prompt Engineering",
-                                    "Firebase", "Supabase", "WordPress", "Shopify", "N8N", "Git", "GitHub", "Prompt Engineering"
-                                ].map((tech, i) => (
-                                    <div
-                                        key={i}
-                                        className="whitespace-nowrap px-8 py-4 rounded-full border border-white/5 bg-[#222] text-white/80 text-lg font-medium"
-                                    >
-                                        {tech}
-                                    </div>
-                                ))}
-                            </motion.div>
-                        </div>
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        {fewToneProjects.map((project) => (
+                            <ExperienceCard key={project.id} project={project} />
+                        ))}
                     </div>
                 </div>
             </section>
 
-            {/* 4. Education & Certifications */}
+            {/* 3. Skills Section */}
+            <section className="py-20 px-6 md:px-20 bg-black">
+                <div className="max-w-[1400px] mx-auto">
+                    <SectionHeader
+                        title="Technical Arsenal"
+                        subtitle="What I use day to day, from the database to the app stores."
+                        specialWords={["Arsenal"]}
+                        specialClass="font-serif italic text-[#cced00]"
+                    />
+
+                    <div className="flex flex-col gap-8 overflow-hidden mb-20">
+                        {marqueeRows.map((row, rowIndex) => (
+                            <div key={rowIndex} className="flex relative items-center">
+                                <div className="absolute left-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-r from-black to-transparent pointer-events-none" />
+                                <div className="absolute right-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-l from-black to-transparent pointer-events-none" />
+
+                                <motion.div
+                                    className="flex gap-4 pr-4"
+                                    animate={{ x: row.x }}
+                                    transition={{ repeat: Infinity, duration: row.duration, ease: "linear" }}
+                                >
+                                    {[...row.items, ...row.items, ...row.items].map((tech, i) => (
+                                        <div
+                                            key={i}
+                                            className="whitespace-nowrap px-8 py-4 rounded-full border border-white/5 bg-[#222] text-white/80 text-lg font-medium"
+                                        >
+                                            {tech}
+                                        </div>
+                                    ))}
+                                </motion.div>
+                            </div>
+                        ))}
+                    </div>
+
+                    <dl className="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-x-12 border-t border-white/10">
+                        {skillGroups.map((group) => (
+                            <div key={group.label} className="contents">
+                                <dt className="pt-6 md:py-6 text-[#cced00] font-mono text-sm tracking-widest uppercase md:border-b md:border-white/10">
+                                    {group.label}
+                                </dt>
+                                <dd className="pt-2 pb-6 md:py-6 text-white/70 text-lg border-b border-white/10">
+                                    {group.items.join(", ")}
+                                </dd>
+                            </div>
+                        ))}
+                    </dl>
+                </div>
+            </section>
+
+            {/* 4. Education & Interests */}
             <section className="py-20 px-6 md:px-20 bg-[#151515]">
                 <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20">
 
@@ -198,50 +277,24 @@ export default function AboutPage() {
                         <h3 className="text-3xl font-bold text-white mb-10 border-l-4 border-[#cced00] pl-6">Education</h3>
                         <div className="flex flex-col gap-2">
                             <EducationItem
-                                degree="B.E. in Computer Engineering"
-                                school="L.D.R.P. ITR, Gandhinagar"
-                                year="Aug 2022 - 2026"
-                                score="CGPA: 6.5/10"
-                            />
-                            <EducationItem
-                                degree="HSC (XII), GSHSEB"
-                                school="Dream International School, Dhoraji"
-                                year="2022"
-                                score="46%"
-                            />
-                            <EducationItem
-                                degree="SSC (X), GSHSEB"
-                                school="Adarsh School, Dhoraji"
-                                year="2020"
-                                score="75.5%"
+                                degree="B.E. Computer Engineering"
+                                school="LDRP Institute of Technology & Research, Gandhinagar"
+                                year="Jun 2022 – Apr 2026"
+                                score="CGPA 7.17/10"
                             />
                         </div>
                     </div>
 
-                    {/* Certifications & Achievements */}
+                    {/* Interests */}
                     <div>
-                        <h3 className="text-3xl font-bold text-white mb-10 border-l-4 border-[#cced00] pl-6">Certifications & Achievements</h3>
-
-                        <div className="space-y-8">
-                            <div>
-                                <h4 className="text-xl font-bold text-white mb-4">Certifications</h4>
-                                <ul className="space-y-2 text-white/70 list-disc list-inside marker:text-[#cced00]">
-                                    <li>Python for Data Science – NPETL</li>
-                                    <li>Project Management Foundations – LinkedIn Learning</li>
-                                    <li>Web Development CSS3 and HTML5 – Coincent / IIT Roorkee</li>
-                                    <li>AWS Cloud Practitioner – Skill Builder</li>
-                                    <li>Prompt Engineering - Skill Builder</li>
-                                </ul>
-                            </div>
-
-                            <div>
-                                <h4 className="text-xl font-bold text-white mb-4">Hackathons & Events</h4>
-                                <ul className="space-y-2 text-white/70 list-disc list-inside marker:text-[#cced00]">
-                                    <li><span className="text-white">Bharatiya Antariksh Hackathon 2025 (ISRO)</span> - Participant</li>
-                                    <li>Ideathon 2025 – Participant</li>
-                                    <li>Event Organizer – Crypto Rush, Xenesis ‘23</li>
-                                </ul>
-                            </div>
+                        <h3 className="text-3xl font-bold text-white mb-10 border-l-4 border-[#cced00] pl-6">Interests</h3>
+                        <div className="flex flex-col gap-2">
+                            {interests.map((interest) => (
+                                <div key={interest.title} className="flex flex-col md:flex-row justify-between items-start md:items-center py-6 border-b border-white/5 last:border-0 px-4">
+                                    <h4 className="text-xl font-bold text-white">{interest.title}</h4>
+                                    <p className="text-white/60 mt-1 md:mt-0">{interest.detail}</p>
+                                </div>
+                            ))}
                         </div>
                     </div>
 
