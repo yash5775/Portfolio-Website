@@ -6,33 +6,7 @@ import Link from 'next/link';
 import { useRef } from 'react';
 import RollingText from './RollingText';
 import MaskedText from '../bits/MaskedText';
-
-const projects = [
-    {
-        title: "PVM BCA College",
-        category: "College Website",
-        image: "/pvm-bca-college.jpg",
-        id: "01"
-    },
-    {
-        title: "Vrundavan Computer Class",
-        category: "Coaching Website",
-        image: "/vrundavan-computer-class.jpg",
-        id: "02"
-    },
-    {
-        title: "KARAM PET – Strap Industries",
-        category: "Business Website",
-        image: "/karam-pet-strap-industries.jpg",
-        id: "03"
-    },
-    {
-        title: "CLOUDY",
-        category: "Cloud Storage Web App",
-        image: "/project2.jpg",
-        id: "04"
-    }
-];
+import { featuredProjects as projects } from '@/data/projects';
 
 export default function ProjectsSection() {
     const targetRef = useRef(null);
@@ -63,22 +37,24 @@ export default function ProjectsSection() {
                     style={{ x }}
                     className="flex gap-4 sm:gap-8 pl-[5vw] md:pl-[20vw] will-change-transform" /* Start with padding so first card isn't edge-to-edge immediately */
                 >
-                    {projects.map((project, index) => (
+                    {projects.map((project) => (
                         <div
-                            key={index}
-                            className="group relative h-[60vh] w-[80vw] md:h-[70vh] md:w-[600px] overflow-hidden rounded-3xl bg-neutral-900 border border-white/5 flex-shrink-0"
+                            key={project.id}
+                            className="group relative w-[80vw] md:w-[600px] self-center overflow-hidden rounded-3xl bg-neutral-900 border border-white/5 flex-shrink-0 flex flex-col"
                         >
-                            {/* Card Image */}
-                            <Image
-                                src={project.image}
-                                alt={project.title}
-                                fill
-                                sizes="(max-width: 768px) 80vw, 600px"
-                                className="object-cover"
-                            />
+                            {/* Card Image: mockups are 16:10, so show them whole instead of cropping */}
+                            <div className="relative w-full aspect-[16/10] flex-shrink-0">
+                                <Image
+                                    src={project.image}
+                                    alt={project.alt}
+                                    fill
+                                    sizes="(max-width: 768px) 80vw, 600px"
+                                    className="object-cover"
+                                />
+                            </div>
 
-                            {/* Overlay Content */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-6 md:p-10 flex flex-col justify-end">
+                            {/* Content */}
+                            <div className="p-6 md:p-10 flex flex-col">
                                 <span className="text-[#cced00] text-xl md:text-2xl font-mono mb-2 block">{project.id}</span>
                                 <h3 className="text-3xl md:text-5xl font-bold text-white mb-2">{project.title}</h3>
                                 <p className="text-white/60 text-lg md:text-xl">{project.category}</p>

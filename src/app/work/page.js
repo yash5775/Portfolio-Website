@@ -7,64 +7,7 @@ import MaskedText from '@/components/bits/MaskedText';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import RollingText from '@/components/ui/RollingText';
-
-const allProjects = [
-    {
-        title: "PVM BCA College",
-        category: "College Website",
-        type: "Real-world Project",
-        image: "/pvm-bca-college.jpg",
-        id: "01",
-        link: "https://pvm-bca-college.vercel.app/",
-        description: "A full-stack college website built with React and Firebase, featuring a custom admin dashboard, dynamic content management, and a responsive UI.",
-        techStack: ["React", "Firebase", "Tailwind CSS", "Framer Motion"]
-    },
-    {
-        title: "Vrundavan Computer Class",
-        category: "Coaching Website",
-        type: "Real-world Project",
-        image: "/vrundavan-computer-class.jpg",
-        id: "02",
-        link: "https://vrundavancomputerclass.vercel.app",
-        description: "A dynamic coaching-class website built with React and Firebase, featuring a custom admin dashboard, structured course management, and a fully responsive custom UI.",
-        techStack: ["React", "JavaScript", "Vite", "Tailwind CSS", "Firebase (Firestore, Storage)", "Vercel"]
-    },
-    {
-        title: "KARAM PET – Strap Industries",
-        category: "Business Website",
-        type: "Real-world Project",
-        image: "/karam-pet-strap-industries.jpg",
-        id: "03",
-        link: "https://karam-pet-strap-industries-1992.vercel.app/",
-        description: "Developed a high-performance corporate website for a manufacturing company using Next.js (TypeScript), featuring a responsive design, structured product catalog, and SEO-optimized server-side rendering.",
-        techStack: ["Next.js", "TypeScript", "Firebase (Auth, Storage)", "CSS Modules", "Vercel"]
-    },
-
-
-
-    {
-        title: "CLOUDY ",
-        category: "Cloud Storage Web App",
-        type: "ACADEMIC PROJECTS",
-        image: "/project2.jpg",
-        id: "06",
-        hideLink: true,
-        description: "Cloudy is a cloud storage web application built with Next.js (JavaScript) and Firebase, featuring secure user authentication, real-time synchronization, and client-side image optimization using FFmpeg.wasm. The application is deployed on Vercel.",
-        techStack: ["Next.js (JavaScript)", "Firebase (Auth, Firestore, Storage)", "CSS", "FFmpeg (WASM)", "JSZip", "Vercel"]
-    },
-    {
-        title: "ONVIA",
-        category: "IoT System",
-        type: "ACADEMIC PROJECTS",
-        image: "/project2.jpg",
-        id: "07",
-        hideLink: true,
-        description: "Built a real-time smart home automation system using Firebase for device control and monitoring. Integrated iOS app, backend, and ESP8266 microcontroller.",
-        techStack: ["Swift", "ESP8266"]
-    }
-];
-
-const tabs = ["All", "Real-world Project", "Personal Project", "ACADEMIC PROJECTS"];
+import { projects as allProjects, projectTabs as tabs } from '@/data/projects';
 
 export default function WorkPage() {
     const [activeTab, setActiveTab] = useState("All");
@@ -128,7 +71,7 @@ export default function WorkPage() {
                                 <div className="w-full aspect-[16/10] relative overflow-hidden rounded-2xl md:rounded-3xl bg-neutral-900 border border-white/10">
                                     <Image
                                         src={project.image}
-                                        alt={project.title}
+                                        alt={project.alt}
                                         fill
                                         sizes="(max-width: 768px) 100vw, 50vw"
                                         className="object-cover transition-transform duration-700 group-hover:scale-105"
