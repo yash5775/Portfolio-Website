@@ -4,7 +4,8 @@ import { EMAIL, PHONE_DISPLAY, PHONE_LINK, WHATSAPP } from './content';
 // Closes every page, above the footer. The nav's "Contact" link scrolls here.
 export default function ContactSection() {
     return (
-        <section id="contact" aria-labelledby="contact-heading" className="bg-(--a-bg-alt) py-[100px] text-center md:py-[140px]">
+        // tabIndex -1: the nav's Contact link moves keyboard focus here (AppleNav.jsx).
+        <section id="contact" tabIndex={-1} aria-labelledby="contact-heading" className="bg-(--a-bg-alt) py-[100px] text-center outline-none md:py-[140px]">
             <Reveal className="mx-auto max-w-[980px] px-[22px]">
                 <h2 id="contact-heading" className="a-headline">Let’s build something.</h2>
                 <p className="a-subhead mx-auto mt-4 max-w-[560px] text-(--a-text-2)">

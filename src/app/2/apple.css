@@ -24,6 +24,7 @@
   --a-segment-track: rgba(118, 118, 128, 0.12);
   --a-segment-thumb: #ffffff;
   --a-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --a-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
   min-height: 100vh;
   background-color: var(--a-bg);
@@ -90,8 +91,9 @@ body:has(.apple-site) {
   background-color: #000000;
 }
 
+/* No scroll-behavior: smooth here: Next.js 16 would then also glide to the top on every page
+   change. In-page links (the nav's Contact) scroll smoothly from AppleNav.jsx instead. */
 html:has(.apple-site) {
-  scroll-behavior: smooth;
   scroll-padding-top: 48px;
 }
 
@@ -109,6 +111,11 @@ html:has(.apple-site) {
 .apple-site :focus-visible {
   outline: 2px solid var(--a-focus);
   outline-offset: 3px;
+}
+
+/* A section that only receives focus from an in-page link (tabIndex -1) needs no ring. */
+.apple-site section[tabindex="-1"]:focus-visible {
+  outline: none;
 }
 
 /* ---------- Type ----------
@@ -326,6 +333,15 @@ html:has(.apple-site) {
   transform: scale(0.97);
 }
 
+/* Controls with their own press feedback (scale, sliding thumb, icon morph) skip the grey box
+   iOS flashes over a tapped element. Plain text links keep it: it is their only press feedback. */
+.apple-site .a-btn,
+.apple-site .a-btn-secondary,
+.apple-site .a-segment,
+.apple-site .a-nav button {
+  -webkit-tap-highlight-color: transparent;
+}
+
 .apple-site .a-link {
   color: var(--a-link);
 }
@@ -355,11 +371,10 @@ html:has(.apple-site) {
   transition: background-color 200ms ease;
 }
 
-/* Open on a phone: the bar turns solid to join the menu below it. */
+/* Open on a phone: the bar turns solid to join the menu below it. The blur stays on while the
+   colour fades; switching it off at once left the bar see-through and unblurred for a moment. */
 .apple-site .a-nav[data-open="true"] {
   background-color: var(--a-bg);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
 }
 
 .apple-site .a-nav-link {
@@ -416,21 +431,25 @@ html:has(.apple-site) {
   }
 }
 
-/* ---------- Segmented control (Work page filter) ---------- */
+/* ---------- Segmented control (Work page filter) ----------
+   Equal 96px segments, so the thumb moves by whole segment widths: translateX(100%) per step.
+   A CSS transition, not a JS layout animation, because it plays while the project grid
+   re-renders. Plain radii: these corners are too small for the continuous curve to show. */
 
 .apple-site .a-segmented {
-  display: inline-flex;
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 96px;
   padding: 2px;
-  border-radius: calc(9px * var(--corner-scale, 1));
+  border-radius: 9px;
   background-color: var(--a-segment-track);
 }
 
 .apple-site .a-segment {
   position: relative;
-  min-width: 96px;
   height: 32px;
-  padding: 0 16px;
-  border-radius: calc(7px * var(--corner-scale, 1));
+  border-radius: 7px;
   font-size: 13px;
   font-weight: 500;
   letter-spacing: -0.006em;
@@ -439,21 +458,24 @@ html:has(.apple-site) {
 
 .apple-site .a-segment-thumb {
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: 96px;
+  border-radius: 7px;
   background-color: var(--a-segment-thumb);
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04);
+  transition: transform 250ms var(--a-ease-in-out);
 }
 
 /* ---------- Scroll reveal ----------
-   Sections fade up once as they come into view (Reveal.jsx). With reduced motion they only
-   fade; globals.css also shortens every transition to nothing for those visitors. */
+   Sections fade up once as they come into view (Reveal.jsx, which sets any stagger delay
+   inline). With reduced motion they only fade, without moving (rules at the end). */
 
 .apple-site [data-reveal] {
   transition:
     opacity 800ms var(--a-ease-out),
     transform 800ms var(--a-ease-out);
-  transition-delay: var(--reveal-delay, 0ms);
 }
 
 .apple-site [data-reveal="hidden"] {
@@ -464,5 +486,18 @@ html:has(.apple-site) {
 @media (prefers-reduced-motion: reduce) {
   .apple-site [data-reveal="hidden"] {
     transform: none;
+  }
+
+  /* globals.css cuts every transition to 0.01ms for these visitors, which makes sections pop in.
+     A short fade with no movement is gentler. Longhands, so the inline stagger delay still applies. */
+  .apple-site [data-reveal] {
+    transition-property: opacity !important;
+    transition-duration: 300ms !important;
+  }
+
+  /* The hero portrait's scale follows the scroll (HeroPortrait.jsx). Here it stays at full size;
+     !important beats the inline transform the script writes. */
+  .apple-site .a-hero-portrait {
+    transform: none !important;
   }
 }

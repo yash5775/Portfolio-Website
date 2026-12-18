@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
 import Reveal from './Reveal';
 import { ExternalLink } from './links';
 import { slugify } from './content';
@@ -45,7 +44,7 @@ function ProjectCard({ project, index }) {
     );
 }
 
-// The filter is an Apple segmented control; its white thumb slides to the chosen segment.
+// The filter is an Apple segmented control; its thumb slides to the chosen segment (apple.css).
 export default function WorkBrowser() {
     const [active, setActive] = useState('All');
     const shown = active === 'All' ? projects : projects.filter((project) => project.type === active);
@@ -53,12 +52,14 @@ export default function WorkBrowser() {
     return (
         <>
             <div className="a-segmented ml-[10px] md:ml-0" role="group" aria-label="Filter projects">
+                <span
+                    aria-hidden="true"
+                    className="a-segment-thumb"
+                    style={{ transform: `translateX(${projectTabs.indexOf(active) * 100}%)` }}
+                />
                 {projectTabs.map((tab) => (
                     <button key={tab} type="button" className="a-segment" aria-pressed={active === tab} onClick={() => setActive(tab)}>
-                        {active === tab && (
-                            <motion.span layoutId="apple-segment-thumb" className="a-segment-thumb" transition={{ type: 'spring', bounce: 0, duration: 0.35 }} />
-                        )}
-                        <span className="relative">{tab}</span>
+                        {tab}
                     </button>
                 ))}
             </div>

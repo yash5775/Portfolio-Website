@@ -28,7 +28,7 @@ export default function Reveal({ as: Tag = 'div', delay = 0, className, children
         <Tag
             ref={ref}
             data-reveal={shown ? 'shown' : 'hidden'}
-            style={delay ? { '--reveal-delay': `${delay}ms` } : undefined}
+            style={delay ? { transitionDelay: `${delay}ms` } : undefined}
             className={className}
             {...rest}
         >

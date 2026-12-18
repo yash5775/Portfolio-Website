@@ -3,10 +3,24 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { BASE, navItems } from './content';
 
 const EASE_OUT = [0.23, 1, 0.32, 1];
+
+// Smooth scroll for in-page links only (the page itself has no scroll-behavior: smooth, see
+// apple.css). Waits a frame so a closing menu has given the page its scrolling back, and moves
+// keyboard focus to the section, as following a link should.
+function scrollToSection(event, hash) {
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        target.focus({ preventScroll: true });
+    });
+}
 
 function NavLink({ item, className, onClick, linkRef, pathname }) {
     if (item.external) {
@@ -18,7 +32,19 @@ function NavLink({ item, className, onClick, linkRef, pathname }) {
         );
     }
     if (item.href.startsWith('#')) {
-        return <a ref={linkRef} href={item.href} className={className} onClick={onClick}>{item.title}</a>;
+        return (
+            <a
+                ref={linkRef}
+                href={item.href}
+                className={className}
+                onClick={(event) => {
+                    onClick?.();
+                    scrollToSection(event, item.href);
+                }}
+            >
+                {item.title}
+            </a>
+        );
     }
     return (
         <Link ref={linkRef} href={item.href} className={className} onClick={onClick} aria-current={pathname === item.href ? 'page' : undefined}>
@@ -33,6 +59,10 @@ export default function AppleNav() {
     const pathname = usePathname();
     const [open, setOpen] = useState(false);
     const buttonRef = useRef(null);
+    // MotionConfig's reducedMotion skips x/y/scale but not a transform string, so the menu items
+    // drop their 8px slide here and only fade. The menu renders after a tap, never on the server.
+    const reduceMotion = useReducedMotion();
+    const itemStart = reduceMotion ? 'translateY(0px)' : 'translateY(-8px)';
     const firstLinkRef = useRef(null);
 
     // Close the menu after moving to another page.
@@ -106,7 +136,7 @@ export default function AppleNav() {
                             {navItems.map((item, index) => (
                                 <motion.li
                                     key={item.title}
-                                    initial={{ opacity: 0, transform: 'translateY(-8px)' }}
+                                    initial={{ opacity: 0, transform: itemStart }}
                                     animate={{ opacity: 1, transform: 'translateY(0px)' }}
                                     transition={{ duration: 0.3, ease: EASE_OUT, delay: 0.04 + index * 0.04 }}
                                 >
