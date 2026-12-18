@@ -1,42 +1,123 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { CreditCard, Database, Layers, Rocket, ShieldCheck, Smartphone } from 'lucide-react';
 import Reveal from '@/components/apple/Reveal';
 import HeroPortrait from '@/components/apple/HeroPortrait';
+import Highlights from '@/components/apple/Highlights';
+import { ProjectPicture } from '@/components/apple/bits';
+import { teaserRows } from '@/components/apple/compare';
 import { MoreLink } from '@/components/apple/links';
-import { RESUME_URL, asset, facts, services, slugify, timeline } from '@/components/apple/content';
-import { featuredProjects } from '@portfolio/shared/projects';
+import { RESUME_URL, asset, projectHref } from '@/components/apple/content';
+import { displayLink, featuredProjects, getProject, liveLink } from '@portfolio/shared/projects';
 
 export const metadata = {
     title: 'Yash Chaniyara | Full-Stack Developer',
+    description: 'Full-stack developer at FewTone in Ahmedabad. Marketplace and directory products on web, iOS and Android: Anokhi Reet, Zoset, Explore AI Tools and Bricks.',
     alternates: { canonical: '/' },
 };
 
 const SECTION = 'py-[100px] md:py-[140px]';
 
-function ProjectTile({ project, index }) {
-    const hasLink = project.link && !project.hideLink;
+// The strongest figure from each product, in the order the gallery shows them:
+// [project, index in its metrics]. Values and labels come from projects.js.
+const HIGHLIGHTS = [
+    ['anokhi-reet', 0],
+    ['anokhi-reet', 2],
+    ['explore-ai-tools', 0],
+    ['zoset', 0],
+    ['anokhi-reet', 4],
+    ['anokhi-reet', 5],
+    ['explore-ai-tools', 2],
+    ['bricks', 3],
+];
+
+const highlights = HIGHLIGHTS.map(([slug, index]) => {
+    const project = getProject(slug);
+    return { ...project.metrics[index], eyebrow: project.title, href: projectHref(project) };
+});
+
+// "Why Apple"-style reasons. Each one names the project that shows it, and links there.
+const reasons = [
+    {
+        Icon: Smartphone,
+        color: 'blue',
+        title: 'Web, iOS and Android.',
+        body: 'Next.js on the web, wrapped with Capacitor for the stores. Anokhi Reet has shipped 25 App Store and Google Play releases.',
+        slug: 'anokhi-reet',
+    },
+    {
+        Icon: Database,
+        color: 'green',
+        title: 'Backend first.',
+        body: '210 row-level security policies rewritten across 133 tables to check auth once per query, clearing 118 performance warnings.',
+        slug: 'anokhi-reet',
+    },
+    {
+        Icon: ShieldCheck,
+        color: 'orange',
+        title: 'Careful releases.',
+        body: 'Anokhi Reet moved to Cloudflare Workers through a 5% → 50% → 100% canary rollout, without a single 5xx error.',
+        slug: 'anokhi-reet',
+    },
+    {
+        Icon: Rocket,
+        color: 'purple',
+        title: 'Fast to production.',
+        body: 'Explore AI Tools went from first commit to production in one week, with scripted deploys that can roll back.',
+        slug: 'explore-ai-tools',
+    },
+    {
+        Icon: CreditCard,
+        color: 'pink',
+        title: 'Money, handled with care.',
+        body: 'On Zoset the buyer pays at checkout, and the seller is paid only after the outfit has been delivered.',
+        slug: 'zoset',
+    },
+    {
+        Icon: Layers,
+        color: 'teal',
+        title: 'The whole product.',
+        body: 'Primary developer of Anokhi Reet, with about 2,950 of its ~3,550 commits, and of Zoset, with 875 of its 930.',
+        slug: 'zoset',
+    },
+];
+
+// apple.com's home page tiles: one product each, its name and line at the top, two buttons, and
+// its picture at the bottom on the picture's own colour. The first two run full width.
+function Promo({ project, wide }) {
+    const live = liveLink(project);
     return (
-        <Reveal as="li" delay={(index % 2) * 60} className="a-tile corner-continuous flex flex-col overflow-hidden bg-(--a-tile) text-center">
-            <div className="px-7 pt-12 md:px-10 md:pt-14">
-                <p className="a-caption font-semibold text-(--a-text-2)">{project.category}</p>
-                <h3 className="a-title mt-1">{project.title}</h3>
-                <p className="a-body mx-auto mt-3 max-w-[440px] text-(--a-text-2)">{project.description}</p>
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-                    {hasLink && (
-                        <a href={project.link} target="_blank" rel="noopener noreferrer" className="a-btn a-btn-sm">
-                            Visit site
-                            <span className="sr-only"> for {project.title} (opens in a new tab)</span>
-                        </a>
-                    )}
-                    <MoreLink href={`/work#${slugify(project.title)}`} className="a-body">
-                        Learn more<span className="sr-only"> about {project.title}</span>
-                    </MoreLink>
+        <Reveal as="li" className={wide ? 'md:col-span-2' : undefined}>
+            <div
+                data-on={project.onColor}
+                style={{ '--t-bg': project.color }}
+                className="a-tile corner-continuous flex h-full flex-col overflow-hidden text-center"
+            >
+                <div className="px-6 pt-12 md:pt-14">
+                    <p className="a-caption font-semibold text-(--t-text-2)">{project.category}</p>
+                    <h3 className={`${wide ? 'a-headline' : 'a-title'} mt-1`}>{project.title}</h3>
+                    <p className={`${wide ? 'a-subhead' : 'a-body'} mx-auto mt-3 max-w-[560px] text-(--t-text-2)`}>{project.tagline}</p>
+                    <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                        <Link href={projectHref(project)} className="a-tile-btn">
+                            Learn more<span className="sr-only"> about {project.title}</span>
+                        </Link>
+                        {live && (
+                            <a href={live} target="_blank" rel="noopener noreferrer" className="a-tile-btn-secondary">
+                                Visit<span className="sr-only"> {displayLink(live)} (opens in a new tab)</span>
+                            </a>
+                        )}
+                    </div>
                 </div>
-            </div>
-            {/* mt-auto keeps the picture at the bottom when a tile has less text than its neighbour. */}
-            <div className="mt-auto w-full pt-10">
-                <div className="relative aspect-[16/10] w-full">
-                    <Image src={asset(project.image)} alt={project.alt} fill sizes="(max-width: 768px) 100vw, 600px" className="object-cover" />
+                <div className="mt-auto pt-8 md:pt-10">
+                    <div className={`relative mx-auto aspect-[16/10] w-full ${wide ? 'max-w-[820px]' : ''}`}>
+                        <Image
+                            src={asset(project.image)}
+                            alt={project.alt}
+                            fill
+                            sizes={wide ? '(max-width: 820px) 100vw, 820px' : '(max-width: 768px) 100vw, 50vw'}
+                            className="object-cover"
+                        />
+                    </div>
                 </div>
             </div>
         </Reveal>
@@ -70,88 +151,95 @@ export default function AppleHome() {
                 <HeroPortrait />
             </section>
 
-            {/* Intro and facts */}
-            <section aria-label="Introduction" className={`bg-(--a-bg-alt) ${SECTION}`}>
-                <div className="mx-auto max-w-[980px] px-[22px]">
-                    <Reveal>
-                        <p className="a-statement text-(--a-text-2)">
-                            A year in production as the{' '}
-                            <span className="text-(--a-text)">primary developer of three marketplace and directory products</span>,
-                            across web, iOS and Android. Strongest on the backend:{' '}
-                            <span className="text-(--a-text)">PostgreSQL, payments and Cloudflare Workers.</span>
-                        </p>
-                    </Reveal>
-                    <dl className="mt-16 grid gap-10 md:mt-20 md:grid-cols-3 md:gap-8">
-                        {facts.map((fact, index) => (
-                            <Reveal key={fact.label} delay={index * 60} className="flex flex-col-reverse justify-end">
-                                <dt className="a-body mt-1 max-w-[240px] text-(--a-text-2)">{fact.label}</dt>
-                                <dd className="a-stat">{fact.value}</dd>
-                            </Reveal>
-                        ))}
-                    </dl>
-                </div>
+            {/* Product tiles */}
+            <section aria-labelledby="products-heading" className="px-3 pb-3">
+                <h2 id="products-heading" className="sr-only">Products</h2>
+                <ul className="mx-auto grid max-w-[1680px] gap-3 md:grid-cols-2">
+                    {featuredProjects.map((project, index) => (
+                        <Promo key={project.slug} project={project} wide={index < 2} />
+                    ))}
+                </ul>
             </section>
 
-            {/* Selected work */}
-            <section aria-labelledby="work-heading" className={SECTION}>
-                <div className="mx-auto max-w-[1200px] px-3 md:px-[22px]">
-                    <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4 px-[10px] md:mb-12 md:px-0">
-                        <h2 id="work-heading" className="a-headline">Selected work.</h2>
-                        <MoreLink href="/work" className="a-body pb-2">See all projects</MoreLink>
-                    </Reveal>
-                    <ul className="grid gap-3 md:grid-cols-2">
-                        {featuredProjects.map((project, index) => (
-                            <ProjectTile key={project.id} project={project} index={index} />
-                        ))}
-                    </ul>
-                </div>
+            {/* Get the highlights */}
+            <section aria-labelledby="highlights-heading" className={`bg-(--a-bg-alt) ${SECTION}`}>
+                <Reveal className="mx-auto mb-10 flex max-w-[1200px] flex-wrap items-end justify-between gap-4 px-[22px] md:mb-12">
+                    <h2 id="highlights-heading" className="a-headline">Get the highlights.</h2>
+                    <MoreLink href="/work" className="a-body pb-2">See all projects</MoreLink>
+                </Reveal>
+                <Reveal>
+                    <Highlights id="home-highlights" label="Highlights" items={highlights} cardClassName="bg-(--a-tile-alt)" />
+                </Reveal>
             </section>
 
-            {/* What I do */}
-            <section aria-labelledby="services-heading" className={`bg-(--a-bg-alt) ${SECTION}`}>
+            {/* Why work with me */}
+            <section aria-labelledby="why-heading" className={SECTION}>
                 <div className="mx-auto max-w-[1200px] px-3 md:px-[22px]">
                     <Reveal className="mb-10 max-w-[760px] px-[10px] md:mb-12 md:px-0">
-                        <h2 id="services-heading" className="a-headline">What I do.</h2>
+                        <h2 id="why-heading" className="a-headline">Why work with me.</h2>
                         <p className="a-subhead mt-4 text-(--a-text-2)">
-                            I care most about the parts users never see: row-level security, caching, queues, and deploys that can roll back.
+                            The parts users never see, done properly. Each one is in a product you can look at.
                         </p>
                     </Reveal>
-                    <ul className="grid gap-3 md:grid-cols-2">
-                        {services.map(({ title, description, Icon }, index) => (
-                            <Reveal as="li" key={title} delay={(index % 2) * 60} className="a-tile corner-continuous bg-(--a-tile-alt) p-8 md:p-12">
-                                <Icon size={32} strokeWidth={1.6} aria-hidden="true" />
-                                <h3 className="a-card-title mt-6">{title}</h3>
-                                <p className="a-body mt-3 max-w-[460px] text-(--a-text-2)">{description}</p>
-                            </Reveal>
-                        ))}
+                    <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+                        {reasons.map(({ Icon, color, title, body, slug }, index) => {
+                            const project = getProject(slug);
+                            return (
+                                <Reveal
+                                    as="li"
+                                    key={title}
+                                    delay={(index % 3) * 60}
+                                    className="a-tile corner-continuous flex flex-col bg-(--a-tile) p-8 md:p-10"
+                                >
+                                    <Icon size={40} strokeWidth={1.5} aria-hidden="true" style={{ color: `var(--a-${color})` }} />
+                                    <h3 className="a-card-title mt-6">{title}</h3>
+                                    <p className="a-body mt-3 text-(--a-text-2)">{body}</p>
+                                    <div className="mt-auto pt-6">
+                                        <MoreLink href={projectHref(project)} className="a-body">
+                                            See how<span className="sr-only"> on {project.title}</span>
+                                        </MoreLink>
+                                    </div>
+                                </Reveal>
+                            );
+                        })}
                     </ul>
                 </div>
             </section>
 
-            {/* Experience */}
-            <section aria-labelledby="experience-heading" className={SECTION}>
-                <div className="mx-auto max-w-[980px] px-[22px]">
-                    <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-12">
-                        <h2 id="experience-heading" className="a-headline">Experience.</h2>
-                        <MoreLink href="/about" className="a-body pb-2">More about me</MoreLink>
+            {/* Compare */}
+            <section aria-labelledby="compare-heading" className={`bg-(--a-bg-alt) ${SECTION}`}>
+                <div className="mx-auto max-w-[1200px] px-[22px]">
+                    <Reveal className="mx-auto max-w-[760px] text-center">
+                        <h2 id="compare-heading" className="a-headline">Which project is closest to yours?</h2>
+                        <p className="a-subhead mt-4 text-(--a-text-2)">Four products, side by side.</p>
                     </Reveal>
-                    <ol className="border-t border-(--a-sep)">
-                        {timeline.map((item) => (
-                            <Reveal as="li" key={item.role} className="grid gap-2 border-b border-(--a-sep) py-8 md:grid-cols-[220px_1fr] md:gap-10 md:py-10">
-                                <p className="a-body text-(--a-text-2)">{item.period}</p>
-                                <div>
-                                    <h3 className="a-card-title">
-                                        {item.role}
-                                        <span className="text-(--a-text-2)"> · {item.place}</span>
-                                    </h3>
-                                    <p className="a-body mt-3 text-(--a-text-2)">{item.description}</p>
-                                    {item.skills.length > 0 && (
-                                        <p className="a-caption mt-4 text-(--a-text-2)">{item.skills.join(' · ')}</p>
-                                    )}
-                                </div>
-                            </Reveal>
-                        ))}
-                    </ol>
+                    <Reveal className="mt-12 md:mt-16">
+                        <div className="a-compare a-compare-scroll text-center" style={{ '--rows': 4 + teaserRows.length }}>
+                            {featuredProjects.map((project) => (
+                                <section key={project.slug} aria-label={project.title} className="a-compare-col">
+                                    <div className="a-tile-sm corner-continuous overflow-hidden">
+                                        <ProjectPicture project={project} decorative sizes="280px" />
+                                    </div>
+                                    <h3 className="a-card-title pt-6">{project.title}</h3>
+                                    <p className="a-body pt-2 text-(--a-text-2)">{project.tagline}</p>
+                                    <div className="pb-8 pt-4">
+                                        <MoreLink href={projectHref(project)} className="a-body">
+                                            Learn more<span className="sr-only"> about {project.title}</span>
+                                        </MoreLink>
+                                    </div>
+                                    {teaserRows.map((row) => (
+                                        <div key={row.label} className="a-compare-cell">
+                                            <p className="a-caption text-(--a-text-2)">{row.label}</p>
+                                            <div className="a-body mt-1">{row.render(project)}</div>
+                                        </div>
+                                    ))}
+                                </section>
+                            ))}
+                        </div>
+                    </Reveal>
+                    <Reveal className="mt-10 text-center">
+                        <MoreLink href="/compare" className="a-subhead">Compare all projects</MoreLink>
+                    </Reveal>
                 </div>
             </section>
         </>

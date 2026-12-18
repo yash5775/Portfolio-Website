@@ -3,6 +3,7 @@ import WorkBrowser from '@/components/apple/WorkBrowser';
 
 export const metadata = {
     title: 'Projects | Yash Chaniyara',
+    description: 'Marketplace and directory products built at FewTone (Anokhi Reet, Zoset, Explore AI Tools, Bricks), plus earlier freelance websites.',
     alternates: { canonical: '/work' },
 };
 

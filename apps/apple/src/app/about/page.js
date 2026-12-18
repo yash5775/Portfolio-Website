@@ -1,15 +1,18 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import Reveal from '@/components/apple/Reveal';
-import { ExternalLink } from '@/components/apple/links';
-import { EMAIL, GITHUB, LINKEDIN, RESUME_URL, asset, education, interests, skillGroups } from '@/components/apple/content';
+import { ProjectPicture, Specs } from '@/components/apple/bits';
+import { ExternalLink, MoreLink } from '@/components/apple/links';
+import { EMAIL, GITHUB, LINKEDIN, RESUME_URL, asset, education, interests, projectHref, skillGroups } from '@/components/apple/content';
 import { projects } from '@portfolio/shared/projects';
 
 export const metadata = {
     title: 'About | Yash Chaniyara',
+    description: 'Yash Chaniyara, full-stack developer at FewTone in Ahmedabad: roles, products, skills and education.',
     alternates: { canonical: '/about' },
 };
 
-const fewToneProjects = projects.filter((project) => project.type === 'FewTone' && project.highlights);
+const fewToneProjects = projects.filter((project) => project.type === 'FewTone');
 
 const roles = [
     { role: 'Developer', period: 'Jun 2026 – Present' },
@@ -18,42 +21,20 @@ const roles = [
 
 const SECTION = 'py-[100px] md:py-[140px]';
 
-// Apple's tech-specs layout: a label on the left, the details on the right, hairlines between.
-function Specs({ rows }) {
+// apple.com's lineup row: each product small, with its name, my role and a link to its page.
+function Product({ project, index }) {
     return (
-        <dl className="border-t border-(--a-sep)">
-            {rows.map((row) => (
-                <div key={row.label} className="grid gap-1 border-b border-(--a-sep) py-5 md:grid-cols-[240px_1fr] md:gap-10">
-                    <dt className="a-body font-semibold">{row.label}</dt>
-                    <dd className="a-body text-(--a-text-2)">{row.detail}</dd>
-                </div>
-            ))}
-        </dl>
-    );
-}
-
-function ProjectExperience({ project, index }) {
-    const hasLink = project.link && !project.hideLink;
-    return (
-        <Reveal as="li" delay={(index % 2) * 60} className="a-tile corner-continuous flex flex-col bg-(--a-tile-alt) p-8 md:p-10">
-            <p className="a-caption font-semibold text-(--a-text-2)">
-                {project.category}{project.client ? ' · Client project' : ''}
-            </p>
-            <h3 className="a-card-title mt-1">{project.title}</h3>
-            <p className="a-body mt-3 text-(--a-text-2)">{project.description}</p>
-            <ul className="a-body mt-5 flex list-disc flex-col gap-2 pl-5 marker:text-(--a-text-2)">
-                {project.highlights.map((point) => (
-                    <li key={point}>{point}</li>
-                ))}
-            </ul>
-            <p className="a-caption mt-5 text-(--a-text-2)">{project.techStack.join(' · ')}</p>
-            {hasLink && (
-                <div className="mt-auto pt-6">
-                    <ExternalLink href={project.link} className="a-body">
-                        Visit {project.link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
-                    </ExternalLink>
-                </div>
-            )}
+        <Reveal as="li" delay={(index % 4) * 60} className="flex flex-col">
+            <Link href={projectHref(project)} tabIndex={-1} aria-hidden="true" className="a-tile-sm corner-continuous block overflow-hidden">
+                <ProjectPicture project={project} decorative sizes="(max-width: 768px) 50vw, 280px" />
+            </Link>
+            <h3 className="a-card-title mt-5">{project.title}</h3>
+            <p className="a-body mt-1 text-(--a-text-2)">{project.role}</p>
+            <div className="mt-3">
+                <MoreLink href={projectHref(project)} className="a-body">
+                    Learn more<span className="sr-only"> about {project.title}</span>
+                </MoreLink>
+            </div>
         </Reveal>
     );
 }
@@ -109,9 +90,9 @@ export default function AppleAbout() {
                             ))}
                         </ul>
                     </Reveal>
-                    <ul className="grid gap-3 lg:grid-cols-2">
+                    <ul className="grid grid-cols-2 gap-x-3 gap-y-10 px-[10px] md:gap-x-6 md:px-0 lg:grid-cols-4">
                         {fewToneProjects.map((project, index) => (
-                            <ProjectExperience key={project.id} project={project} index={index} />
+                            <Product key={project.slug} project={project} index={index} />
                         ))}
                     </ul>
                 </div>

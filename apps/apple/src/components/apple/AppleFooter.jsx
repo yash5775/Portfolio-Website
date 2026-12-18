@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { CLASSIC_URL, EMAIL, GITHUB, INSTAGRAM, LINKEDIN, PHONE_DISPLAY, PHONE_LINK, RESUME_URL, WHATSAPP } from './content';
+import { featuredProjects } from '@portfolio/shared/projects';
+import { CLASSIC_URL, EMAIL, GITHUB, INSTAGRAM, LINKEDIN, PHONE_DISPLAY, PHONE_LINK, RESUME_URL, WHATSAPP, projectHref } from './content';
 
 const columns = [
     {
@@ -7,9 +8,14 @@ const columns = [
         links: [
             { name: 'Home', href: '/' },
             { name: 'Work', href: '/work' },
+            { name: 'Compare', href: '/compare' },
             { name: 'About', href: '/about' },
             { name: 'Resume (PDF)', href: RESUME_URL, external: true },
         ],
+    },
+    {
+        title: 'Projects',
+        links: featuredProjects.map((project) => ({ name: project.title, href: projectHref(project) })),
     },
     {
         title: 'Connect',
@@ -40,7 +46,7 @@ export default function AppleFooter() {
     return (
         <footer className="a-small bg-(--a-bg-alt) text-(--a-text-2)">
             <div className="mx-auto max-w-[980px] px-[22px] pb-5">
-                <div className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-(--a-sep) pt-8 md:grid-cols-4">
+                <div className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-(--a-sep) pt-8 md:grid-cols-3 lg:grid-cols-5">
                     {columns.map((column) => (
                         <div key={column.title}>
                             <h2 className="font-semibold text-(--a-text)">{column.title}</h2>
