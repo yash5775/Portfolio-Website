@@ -3,9 +3,9 @@
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { useLenis } from '@studio-freight/react-lenis';
 import RollingText from './RollingText';
+import ThemeToggle from './ThemeToggle';
 
 // Rolling Text Component wrapper for Links
 const RollingLink = ({ title, href, onClick }) => (
@@ -25,10 +25,6 @@ export default function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
     const { scrollY } = useScroll();
-    const pathname = usePathname();
-    // On the home page the header sits over the dark hero video, so it stays white. Elsewhere it
-    // sits on the page itself and follows the light or dark appearance.
-    const headerTone = pathname === '/' ? 'text-white mix-blend-difference' : 'text-ink';
     const lenis = useLenis();
 
     useMotionValueEvent(scrollY, "change", (latest) => {
@@ -82,19 +78,26 @@ export default function Navbar() {
         <>
             {/* 1. Absolute Header: Sticks to Hero, scrolls away */}
             <header className="absolute top-0 left-0 w-full z-[60] p-4 md:p-8 pt-6 md:pt-12 flex justify-between items-center bg-transparent pointer-events-none">
-                {/* Logo */}
-                <div className={`pointer-events-auto ${headerTone}`}>
+                {/* Logo. The header scrolls away with the hero, so it only ever sits on the hero video
+                    (home) or the top of the page; text-ink is white in dark mode and black in light. */}
+                <div className="pointer-events-auto text-ink">
                     <Link href="/" className="text-xl font-medium tracking-tight font-sans relative z-50">
                         YASH.
                     </Link>
                 </div>
 
-                {/* Desktop Menu Links - Visible only at top */}
-                <nav aria-label="Primary" className={`hidden md:flex items-center gap-5 justify-end pointer-events-auto ${headerTone}`}>
-                    {navItems.map((item) => (
-                        <RollingLink key={item.title} title={item.title} href={item.href} />
-                    ))}
-                </nav>
+                {/* Right side: desktop links and the light/dark switch. On phones the fixed menu
+                    button sits at the top right, so the switch keeps clear of it (60px button +
+                    12px gap) and shares its height, so the two line up. */}
+                <div className="flex items-center gap-5 h-[60px] md:h-auto mr-[72px] md:mr-0 pointer-events-auto text-ink">
+                    {/* Desktop Menu Links - Visible only at top */}
+                    <nav aria-label="Primary" className="hidden md:flex items-center gap-5 justify-end">
+                        {navItems.map((item) => (
+                            <RollingLink key={item.title} title={item.title} href={item.href} />
+                        ))}
+                    </nav>
+                    <ThemeToggle />
+                </div>
             </header>
 
             {/* 2. Fixed Menu Button: Appears on scroll OR on mobile always */}

@@ -49,9 +49,9 @@ const Curve = () => {
 
     return (
         <div className="absolute top-[-99px] left-0 w-full h-[100px] overflow-hidden z-40 pointer-events-none">
-            {/* White colored SVG to match the light content section */}
+            {/* Same colour as the intro section below it */}
             <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <motion.path d={path} fill="#e7e7e7" />
+                <motion.path d={path} fill="var(--inverse)" />
             </svg>
         </div>
     );
@@ -79,27 +79,27 @@ export default function Overlay() {
                 {/* Hero Section */}
                 <section className="h-screen w-full flex flex-col justify-center items-center text-center relative z-10 p-6 md:p-12">
                     <h1 className="mb-8 flex flex-col items-center">
-                        <MaskedText as="span" className="text-xl md:text-2xl font-medium text-white/80 mb-10 tracking-wide justify-center">
+                        <MaskedText as="span" className="text-xl md:text-2xl font-medium text-ink/80 mb-10 tracking-wide justify-center">
                             Hi! I’m Yash
                         </MaskedText>
                         {/* Fluid size so the longest line ("& AI Builder.") fits a phone without wrapping */}
-                        <MaskedText as="span" className="text-[clamp(2.75rem,11vw,7rem)] font-bold text-white leading-[1.0] tracking-tight justify-center">
+                        <MaskedText as="span" className="text-[clamp(2.75rem,11vw,7rem)] font-bold text-ink leading-[1.0] tracking-tight justify-center">
                             Full-Stack
                         </MaskedText>
-                        <MaskedText as="span" className="text-[clamp(2.75rem,11vw,7rem)] font-light text-white leading-[1.0] tracking-tight italic font-serif justify-center">
+                        <MaskedText as="span" className="text-[clamp(2.75rem,11vw,7rem)] font-light text-ink leading-[1.0] tracking-tight italic font-serif justify-center">
                             Developer
                         </MaskedText>
                         <MaskedText
                             as="span"
-                            className="text-[clamp(2.75rem,11vw,7rem)] font-bold text-white leading-[1.0] tracking-tight justify-center"
+                            className="text-[clamp(2.75rem,11vw,7rem)] font-bold text-ink leading-[1.0] tracking-tight justify-center"
                             specialWords={["&"]}
-                            specialClass="font-serif italic font-light text-[#cced00]"
+                            specialClass="font-serif italic font-light text-accent"
                         >
                             & AI Builder.
                         </MaskedText>
                     </h1>
                     <div className="absolute bottom-12 left-1/2 -translate-x-1/2" aria-hidden="true">
-                        <span className="text-sm font-medium text-white/40 lowercase tracking-widest motion-safe:animate-pulse">
+                        <span className="text-sm font-medium text-ink/40 lowercase tracking-widest motion-safe:animate-pulse">
                             scroll down
                         </span>
                     </div>
@@ -110,7 +110,7 @@ export default function Overlay() {
                     initial={{ y: 100, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ duration: 1, ease: 'easeOut', delay: 0.5 }}
-                    className="relative w-full bg-[#e7e7e7] mt-[20vh] z-10"
+                    className="relative w-full bg-inverse mt-[20vh] z-10"
                 >
 
                     {/* Dynamic Curve Transition */}
@@ -121,7 +121,7 @@ export default function Overlay() {
                     <div className="w-full flex flex-col items-center justify-center pt-20 pb-10 text-center px-4">
                         <div className="max-w-[1000px] flex flex-col items-center gap-6">
                             <MaskedText
-                                className="text-3xl md:text-5xl lg:text-6xl font-medium text-black leading-[1.1] tracking-tight justify-center"
+                                className="text-3xl md:text-5xl lg:text-6xl font-medium text-inverse-ink leading-[1.1] tracking-tight justify-center"
                                 specialWords={["Full-Stack", "Developer", "database"]}
                                 specialClass="font-serif italic"
                             >
@@ -129,16 +129,16 @@ export default function Overlay() {
                             </MaskedText>
 
                             <MaskedText
-                                className="text-lg md:text-xl text-black/60 max-w-[800px] leading-relaxed justify-center"
+                                className="text-lg md:text-xl text-inverse-ink/60 max-w-[800px] leading-relaxed justify-center"
                                 specialWords={["primary", "PostgreSQL,", "payments", "Workers."]}
-                                specialClass="font-serif italic text-black"
+                                specialClass="font-serif italic text-inverse-ink"
                             >
                                 A year in production as the primary developer of three marketplace and directory products, across web, iOS and Android. Strongest on the backend: PostgreSQL, payments and Cloudflare Workers.
                             </MaskedText>
 
                             <div className="flex justify-center mt-6">
                                 <Link href="/about" className="group flex items-center gap-0.5 hover:scale-105 transition-transform duration-300">
-                                        <div className="relative rounded-full bg-[#cced00] font-medium text-lg overflow-hidden transition-colors duration-300 group-hover:bg-black group-hover:text-white text-black">
+                                        <div className="relative rounded-full bg-[#cced00] font-medium text-lg overflow-hidden transition-colors duration-300 group-hover:bg-inverse-ink group-hover:text-inverse text-black">
                                             <span className="block px-7 py-3.5 transition-transform duration-300 ease-[0.76, 0, 0.24, 1] group-hover:-translate-y-full">
                                                 About Me
                                             </span>
@@ -146,7 +146,7 @@ export default function Overlay() {
                                                 About Me
                                             </span>
                                         </div>
-                                        <div aria-hidden="true" className="w-[52px] h-[52px] rounded-full bg-[#cced00] flex items-center justify-center text-black overflow-hidden relative transition-colors duration-300 group-hover:bg-black group-hover:text-white">
+                                        <div aria-hidden="true" className="w-[52px] h-[52px] rounded-full bg-[#cced00] flex items-center justify-center text-black overflow-hidden relative transition-colors duration-300 group-hover:bg-inverse-ink group-hover:text-inverse">
                                             <ArrowUpRight
                                                 size={22}
                                                 strokeWidth={2.5}
@@ -165,21 +165,21 @@ export default function Overlay() {
 
                     {/* Bottom Layout: Scroll Text, Line, Story Text */}
                     <div className="w-full max-w-[1400px] mx-auto px-10 mt-20 flex flex-col gap-10">
-                        <div className="flex justify-between items-end text-black font-medium">
+                        <div className="flex justify-between items-end text-inverse-ink font-medium">
                             <div className="flex items-center gap-2">
                                 <ArrowDown className="motion-safe:animate-bounce" size={20} aria-hidden="true" />
                                 <span>Scroll to Explore</span>
                             </div>
                             <span>My Short Story</span>
                         </div>
-                        <div className="w-full h-[1px] bg-black/10"></div>
+                        <div className="w-full h-[1px] bg-inverse-ink/10"></div>
                     </div>
 
                     {/* Expanding White Card Animation - OUTSIDE padding container for Full Width */}
                     <ScrollStoryCard />
 
 
-                    {/* Dark Background Section starting below Story Card */}
+                    {/* Page-colour section starting below the story card (dark, or grey in light mode) */}
                     <div className="w-full bg-page text-ink pt-20 lg:pt-32">
                         {/* 2. Profile Photo & About Text (Restored Text Only) */}
                         <section id="about">

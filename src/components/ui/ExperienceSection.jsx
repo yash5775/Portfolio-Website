@@ -58,13 +58,13 @@ export default function ExperienceSection() {
     const scaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
     const sparkTop = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
-    // Fade into the white footer: from the page colour to white, and the text from ink to black.
-    // The start colours come from the theme (globals.css), so this works in light and dark.
+    // Fade into the footer: from the page colour to the footer's (white in dark mode, dark in
+    // light mode), and the text to the footer's text colour. All four come from globals.css.
     // srgb-linear blends the way framer-motion's own colour blend did.
     const bgMix = useTransform(scrollYProgress, [0.6, 0.9], [0, 100]);
     const inkMix = useTransform(scrollYProgress, [0.7, 0.8], [0, 100]);
-    const backgroundColor = useMotionTemplate`color-mix(in srgb-linear, var(--page), #ffffff ${bgMix}%)`;
-    const textColor = useMotionTemplate`color-mix(in srgb-linear, var(--ink), #000000 ${inkMix}%)`;
+    const backgroundColor = useMotionTemplate`color-mix(in srgb-linear, var(--page), var(--footer) ${bgMix}%)`;
+    const textColor = useMotionTemplate`color-mix(in srgb-linear, var(--ink), var(--inverse-ink) ${inkMix}%)`;
 
     return (
         <motion.section

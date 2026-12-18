@@ -177,7 +177,7 @@ export default function AboutPage() {
                     {/* Right: Portrait */}
                     <div className="relative h-[400px] lg:h-[600px] w-full rounded-3xl overflow-hidden bg-ink/5 border border-ink/10 flex items-center justify-center group">
                         <Image
-                            src="/images/profile-yash-v5.jpg"
+                            src="/images/profile-yash-v4.jpg"
                             alt="Yashkumar Chaniyara"
                             fill
                             sizes="(max-width: 1024px) 100vw, 50vw"

@@ -48,7 +48,7 @@ export const metadata = {
 export const viewport = {
   // Browser bar colour, matching the page in each appearance (globals.css).
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: light)', color: '#e7e7e7' },
     { media: '(prefers-color-scheme: dark)', color: '#151515' },
   ],
 };
@@ -70,15 +70,18 @@ const personJsonLd = {
   ],
 };
 
-import SmoothScroll from "@/components/ui/SmoothScroll";
-import Preloader from "@/components/ui/Preloader";
-import Cursor from "@/components/ui/Cursor";
-import GrainOverlay from "@/components/ui/GrainOverlay";
+import ClassicChrome from "@/components/ui/ClassicChrome";
 import ContinuousCorners from "@/components/bits/ContinuousCorners";
+
+const themeScript = "try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}";
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Apply the visitor's saved light/dark choice (ThemeToggle.jsx) before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         suppressHydrationWarning
@@ -87,13 +90,11 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <SmoothScroll>
-          <Preloader />
-          <Cursor />
-          <GrainOverlay />
+        {/* Loading screen, custom cursor, grain and smooth scrolling: classic pages only (not /2). */}
+        <ClassicChrome>
           <ContinuousCorners />
           {children}
-        </SmoothScroll>
+        </ClassicChrome>
       </body>
     </html>
   );

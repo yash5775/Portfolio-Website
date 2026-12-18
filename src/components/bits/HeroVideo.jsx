@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 
-// The video file is already colour-inverted, so the page needs no CSS filter on it.
+// The video file is already colour-inverted for dark mode. In light mode --video-filter
+// (globals.css) inverts it back, so its #181818 background becomes the site grey #e7e7e7.
 export default function HeroVideo() {
     const videoRef = useRef(null);
 
@@ -42,7 +43,7 @@ export default function HeroVideo() {
                 playsInline
                 preload="auto"
                 poster="/assets/glassy-loop-poster.jpg"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover [filter:var(--video-filter)]"
             >
                 <source src="/assets/glassy-loop-dark.mp4" type="video/mp4" />
             </video>
