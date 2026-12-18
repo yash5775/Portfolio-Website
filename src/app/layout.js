@@ -70,6 +70,7 @@ import SmoothScroll from "@/components/ui/SmoothScroll";
 import Preloader from "@/components/ui/Preloader";
 import Cursor from "@/components/ui/Cursor";
 import GrainOverlay from "@/components/ui/GrainOverlay";
+import ContinuousCorners from "@/components/bits/ContinuousCorners";
 
 export default function RootLayout({ children }) {
   return (
@@ -86,6 +87,7 @@ export default function RootLayout({ children }) {
           <Preloader />
           <Cursor />
           <GrainOverlay />
+          <ContinuousCorners />
           {children}
         </SmoothScroll>
       </body>
