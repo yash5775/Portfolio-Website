@@ -33,21 +33,21 @@ export default function Preloader() {
                     initial={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.5, ease: "easeInOut" }}
-                    className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#151515] overflow-hidden"
+                    className="fixed inset-0 z-[9999] flex items-center justify-center bg-page overflow-hidden"
                     role="status"
                     aria-label="Loading"
                 >
                     {/* Simple pulsing architectural dot/spinner */}
                     <div className="flex flex-col items-center gap-4">
                         <motion.div
-                            className="w-12 h-12 border-2 border-white/10 border-t-[#cced00] rounded-full"
+                            className="w-12 h-12 border-2 border-ink/10 border-t-[#cced00] rounded-full"
                             animate={{ rotate: 360 }}
                             transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
                         />
                         <motion.p
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            className="text-white/40 font-mono text-xs tracking-widest uppercase"
+                            className="text-faint font-mono text-xs tracking-widest uppercase"
                         >
                             Loading
                         </motion.p>

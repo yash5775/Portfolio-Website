@@ -46,7 +46,11 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#151515',
+  // Browser bar colour, matching the page in each appearance (globals.css).
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#151515' },
+  ],
 };
 
 // Structured data so search engines can show the profile details.

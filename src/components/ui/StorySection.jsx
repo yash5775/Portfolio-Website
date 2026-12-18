@@ -5,7 +5,7 @@ import Image from 'next/image';
 
 export default function StorySection() {
     return (
-        <div className="w-full h-full relative overflow-hidden bg-[#151515] flex flex-col">
+        <div className="w-full h-full relative overflow-hidden bg-page flex flex-col">
             {/* Noise Texture Removed for consistent black color */}
 
             <div className="flex-none relative z-[25] pt-2 pb-12 overflow-x-clip w-full">
@@ -15,7 +15,7 @@ export default function StorySection() {
                     curveAmount={300}
                     direction="right"
                     interactive={true}
-                    className="fill-white text-[5rem] font-bold"
+                    className="fill-ink text-[5rem] font-bold"
                 />
             </div>
 
@@ -29,7 +29,7 @@ export default function StorySection() {
                         sizes="(max-width: 768px) 100vw, 80vw"
                         className="object-cover rounded-md"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#151515] via-transparent to-transparent opacity-50"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-page via-transparent to-transparent opacity-50"></div>
                 </div>
             </div>
         </div>

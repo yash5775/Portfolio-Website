@@ -180,7 +180,7 @@ export default function Overlay() {
 
 
                     {/* Dark Background Section starting below Story Card */}
-                    <div className="w-full bg-[#151515] text-white pt-20 lg:pt-32">
+                    <div className="w-full bg-page text-ink pt-20 lg:pt-32">
                         {/* 2. Profile Photo & About Text (Restored Text Only) */}
                         <section id="about">
                             <ProfileAboutSection />

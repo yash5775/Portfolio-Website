@@ -12,7 +12,7 @@ const RollingLink = ({ title, href, onClick }) => (
     <Link
         href={href}
         onClick={onClick}
-        className="relative overflow-hidden cursor-pointer group text-lg font-normal text-white"
+        className="relative overflow-hidden cursor-pointer group text-lg font-normal"
     >
         <RollingText>
             {title}
@@ -26,6 +26,9 @@ export default function Navbar() {
     const [isMobile, setIsMobile] = useState(false);
     const { scrollY } = useScroll();
     const pathname = usePathname();
+    // On the home page the header sits over the dark hero video, so it stays white. Elsewhere it
+    // sits on the page itself and follows the light or dark appearance.
+    const headerTone = pathname === '/' ? 'text-white mix-blend-difference' : 'text-ink';
     const lenis = useLenis();
 
     useMotionValueEvent(scrollY, "change", (latest) => {
@@ -80,14 +83,14 @@ export default function Navbar() {
             {/* 1. Absolute Header: Sticks to Hero, scrolls away */}
             <header className="absolute top-0 left-0 w-full z-[60] p-4 md:p-8 pt-6 md:pt-12 flex justify-between items-center bg-transparent pointer-events-none">
                 {/* Logo */}
-                <div className="pointer-events-auto mix-blend-difference">
-                    <Link href="/" className="text-white text-xl font-medium tracking-tight font-sans relative z-50">
+                <div className={`pointer-events-auto ${headerTone}`}>
+                    <Link href="/" className="text-xl font-medium tracking-tight font-sans relative z-50">
                         YASH.
                     </Link>
                 </div>
 
                 {/* Desktop Menu Links - Visible only at top */}
-                <nav aria-label="Primary" className="hidden md:flex items-center gap-5 justify-end pointer-events-auto mix-blend-difference">
+                <nav aria-label="Primary" className={`hidden md:flex items-center gap-5 justify-end pointer-events-auto ${headerTone}`}>
                     {navItems.map((item) => (
                         <RollingLink key={item.title} title={item.title} href={item.href} />
                     ))}
@@ -151,7 +154,7 @@ export default function Navbar() {
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.95 }}
                         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                        className="fixed inset-0 z-[60] bg-[#111111] flex flex-col justify-center items-center"
+                        className="fixed inset-0 z-[60] bg-page flex flex-col justify-center items-center"
                     >
                         <ul className="flex flex-col gap-8 text-center">
                             {navItems.map((item, i) => (
@@ -163,7 +166,7 @@ export default function Navbar() {
                                 >
                                     <Link
                                         href={item.href}
-                                        className="text-5xl font-bold text-white hover:text-white/50 transition-colors cursor-pointer tracking-tight"
+                                        className="text-5xl font-bold text-ink hover:text-ink/50 transition-colors cursor-pointer tracking-tight"
                                         onClick={handleMobileClick}
                                     >
                                         {item.title}

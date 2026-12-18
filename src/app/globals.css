@@ -13,6 +13,90 @@
   --foreground: var(--color-foreground);
 }
 
+/* Light and dark appearance.
+   The site follows the visitor's system setting, as Apple apps do. The values below are the
+   colours that change between the two; parts that look the same either way (the hero over the
+   video, the grey intro, the white footer, lime buttons with black text) keep fixed colours.
+   Dark is the default; data-theme="light" or "dark" on <html> can force one. */
+:root {
+  color-scheme: dark;
+  --page: #151515;     /* section background */
+  --page-alt: #000000; /* alternate section (About: skills) */
+  --card: #0c0c0c;     /* service tiles */
+  --raised: #171717;   /* project cards */
+  --chip: #222222;     /* skill pills */
+  --panel: #121212;    /* mock-up stage */
+  --window: #0b0b0b;   /* mock-up windows */
+  --ink: #ffffff;      /* text and lines; use /alpha for softer text */
+  --muted: #a1a1a1;
+  --subtle: rgba(255, 255, 255, 0.5);
+  --faint: rgba(255, 255, 255, 0.4);
+  --accent: #cced00;   /* lime as text; lime fills stay #cced00 in both */
+  --spark: #ffffff;
+  --grid-dot: rgba(255, 255, 255, 0.07);
+  --shadow: rgba(0, 0, 0, 0.9);
+}
+
+/* Light. Text is pure black so the softer /55 and /60 text still reads at 4.5:1 or more on
+   white; the lime accent becomes olive, since lime text on white is only 1.2:1. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --page: #ffffff;
+    --page-alt: #f5f5f7;
+    --card: #f5f5f7;
+    --raised: #f5f5f7;
+    --chip: #ffffff;
+    --panel: #fbfbfd;
+    --window: #ffffff;
+    --ink: #000000;
+    --muted: #6e6e73;
+    --subtle: rgba(0, 0, 0, 0.6);
+    --faint: rgba(0, 0, 0, 0.55);
+    --accent: #5a6c00;
+    --spark: #1d1d1f;
+    --grid-dot: rgba(0, 0, 0, 0.09);
+    --shadow: rgba(0, 0, 0, 0.18);
+  }
+}
+
+/* The same light values, for data-theme="light". Keep the two blocks in step. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #ffffff;
+  --page-alt: #f5f5f7;
+  --card: #f5f5f7;
+  --raised: #f5f5f7;
+  --chip: #ffffff;
+  --panel: #fbfbfd;
+  --window: #ffffff;
+  --ink: #000000;
+  --muted: #6e6e73;
+  --subtle: rgba(0, 0, 0, 0.6);
+  --faint: rgba(0, 0, 0, 0.55);
+  --accent: #5a6c00;
+  --spark: #1d1d1f;
+  --grid-dot: rgba(0, 0, 0, 0.09);
+  --shadow: rgba(0, 0, 0, 0.18);
+}
+
+/* Utility names for the colours above: bg-page, text-ink/60, border-accent/30 and so on. */
+@theme inline {
+  --color-page: var(--page);
+  --color-page-alt: var(--page-alt);
+  --color-card: var(--card);
+  --color-raised: var(--raised);
+  --color-chip: var(--chip);
+  --color-panel: var(--panel);
+  --color-window: var(--window);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-spark: var(--spark);
+}
+
 body {
   background-color: var(--background);
   color: var(--foreground);
@@ -73,10 +157,12 @@ body {
   clip-path: none !important;
 }
 
-/* Dark halo around text that the lime guide lines pass behind, so letters stay
-   readable where they cross the line. Invisible on the dark background itself. */
+/* Halo in the background colour around text that the lime guide lines pass behind, so letters
+   stay readable where they cross the line. Invisible on the background itself. A section whose
+   background changes as you scroll sets --knockout to its current colour (ExperienceSection). */
 .text-knockout {
-  text-shadow: 0 0 2px #151515, 0 0 6px #151515, 0 0 10px #151515;
+  --halo: var(--knockout, var(--page));
+  text-shadow: 0 0 2px var(--halo), 0 0 6px var(--halo), 0 0 10px var(--halo);
 }
 
 /* Visitors who ask for less motion: stop CSS animations and transitions.

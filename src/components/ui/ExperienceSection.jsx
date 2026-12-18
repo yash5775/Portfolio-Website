@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, useMotionTemplate } from 'framer-motion';
 import { useRef } from 'react';
 import { useScaledRoute } from '@/lib/useScaledRoute';
 
@@ -58,14 +58,18 @@ export default function ExperienceSection() {
     const scaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
     const sparkTop = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
-    // Dark-to-white fade into the footer
-    const backgroundColor = useTransform(scrollYProgress, [0.6, 0.9], ["#151515", "#ffffff"]);
-    const textColor = useTransform(scrollYProgress, [0.7, 0.8], ["#ffffff", "#000000"]);
+    // Fade into the white footer: from the page colour to white, and the text from ink to black.
+    // The start colours come from the theme (globals.css), so this works in light and dark.
+    // srgb-linear blends the way framer-motion's own colour blend did.
+    const bgMix = useTransform(scrollYProgress, [0.6, 0.9], [0, 100]);
+    const inkMix = useTransform(scrollYProgress, [0.7, 0.8], [0, 100]);
+    const backgroundColor = useMotionTemplate`color-mix(in srgb-linear, var(--page), #ffffff ${bgMix}%)`;
+    const textColor = useMotionTemplate`color-mix(in srgb-linear, var(--ink), #000000 ${inkMix}%)`;
 
     return (
         <motion.section
             ref={containerRef}
-            style={{ backgroundColor, color: textColor, overflowX: 'clip' }}
+            style={{ backgroundColor, color: textColor, '--knockout': backgroundColor, overflowX: 'clip' }}
             className="relative w-full min-h-screen pt-0 pb-0"
         >
 
@@ -130,7 +134,7 @@ export default function ExperienceSection() {
                         transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
                         className="flex-1 text-right"
                     >
-                        <p className="text-[8vw] md:text-[8rem] font-black text-[#cced00] leading-none tracking-tighter">
+                        <p className="text-[8vw] md:text-[8rem] font-black text-accent leading-none tracking-tighter">
                             &
                         </p>
                     </motion.div>
@@ -167,7 +171,7 @@ export default function ExperienceSection() {
                         {/* Leading Energy Spark */}
                         <motion.div
                             style={{ top: sparkTop }}
-                            className="absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-white rounded-full shadow-[0_0_20px_#cced00,0_0_40px_#cced00] z-10 will-change-transform"
+                            className="absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-spark rounded-full shadow-[0_0_20px_#cced00,0_0_40px_#cced00] z-10 will-change-transform"
                         />
                     </div>
 
@@ -191,7 +195,7 @@ export default function ExperienceSection() {
                                         {/* Outer Pulse Ring */}
                                         <div className="absolute w-full h-full rounded-full border border-[#cced00] opacity-0 group-hover:opacity-100 motion-safe:animate-ping" />
                                         {/* Main Dot */}
-                                        <div className="w-4 h-4 rounded-full bg-[#111] border-2 border-[#cced00] shadow-[0_0_10px_#cced00]" />
+                                        <div className="w-4 h-4 rounded-full bg-page border-2 border-[#cced00] shadow-[0_0_10px_#cced00]" />
                                     </motion.div>
 
                                     {/* Content Card */}
@@ -210,13 +214,13 @@ export default function ExperienceSection() {
                                         </span>
 
                                         <div className="relative z-10 text-knockout">
-                                            <h3 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight leading-none group-hover:text-[#cced00] transition-colors duration-300">
+                                            <h3 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight leading-none group-hover:text-accent transition-colors duration-300">
                                                 {exp.company}
                                             </h3>
 
                                             <div className={`flex flex-wrap items-center gap-4 mb-6 ${isEven ? "" : "md:justify-end"}`}>
                                                 <span className="text-2xl md:text-3xl opacity-80 font-light">{exp.role}</span>
-                                                <span className="text-[#cced00] text-sm font-mono uppercase tracking-widest border border-[#cced00]/30 px-3 py-1 rounded-full bg-[#cced00]/10">{exp.type}</span>
+                                                <span className="text-accent text-sm font-mono uppercase tracking-widest border border-accent/30 px-3 py-1 rounded-full bg-[#cced00]/10">{exp.type}</span>
                                             </div>
 
                                             <p className="text-xl opacity-50 max-w-xl leading-relaxed mb-8">
@@ -253,7 +257,7 @@ export default function ExperienceSection() {
                                                 ))}
                                             </div>}
 
-                                            <span className="text-sm font-bold tracking-[0.2em] text-[#cced00] uppercase opacity-60">
+                                            <span className="text-sm font-bold tracking-[0.2em] text-accent uppercase opacity-60">
                                                 {exp.period}
                                             </span>
                                         </div>

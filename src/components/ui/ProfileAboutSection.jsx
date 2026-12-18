@@ -35,9 +35,9 @@ const Counter = ({ value, label }) => {
     const isInView = useInView(ref, { once: true });
 
     return (
-        <div ref={ref} className="border-t border-white/20 pt-6">
-            <p className="text-xs sm:text-sm uppercase tracking-wider mb-4 sm:mb-6 text-white/60">{label}</p>
-            <p className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white">
+        <div ref={ref} className="border-t border-ink/20 pt-6">
+            <p className="text-xs sm:text-sm uppercase tracking-wider mb-4 sm:mb-6 text-ink/60">{label}</p>
+            <p className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-ink">
                 {value}
             </p>
         </div>
@@ -56,9 +56,9 @@ export default function ProfileAboutSection() {
                         <RevealedText
                             as="h2"
                             text="Building marketplaces end to end, from the database to the App Store."
-                            className="text-3xl lg:text-4xl font-medium text-white leading-[1.1] text-knockout"
+                            className="text-3xl lg:text-4xl font-medium text-ink leading-[1.1] text-knockout"
                             specialWords={["marketplaces", "database", "App", "Store."]}
-                            specialClass="font-serif italic text-[#cced00]"
+                            specialClass="font-serif italic text-accent"
                         />
                     </div>
 
@@ -66,9 +66,9 @@ export default function ProfileAboutSection() {
                     <div className="flex items-center">
                         <RevealedText
                             text="I care most about the parts users never see: row-level security, caching, queues, and deploys that can roll back."
-                            className="text-lg md:text-xl text-[#a1a1a1] leading-relaxed font-light text-knockout"
+                            className="text-lg md:text-xl text-muted leading-relaxed font-light text-knockout"
                             specialWords={["security", "caching", "queues", "roll"]}
-                            specialClass="font-serif italic text-white"
+                            specialClass="font-serif italic text-ink"
                         />
                     </div>
                 </div>

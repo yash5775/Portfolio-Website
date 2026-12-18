@@ -17,18 +17,18 @@ export default function WorkPage() {
         : allProjects.filter(project => project.type === activeTab);
 
     return (
-        <main className="relative w-full min-h-screen bg-[#151515] text-white">
+        <main className="relative w-full min-h-screen bg-page text-ink">
             <Navbar />
 
             <div className="pt-32 pb-20 px-4 md:px-12 lg:px-20 max-w-[1600px] mx-auto">
                 {/* Header */}
                 <div className="mb-16 md:mb-24 flex flex-col items-start">
 
-                    <MaskedText as="h1" className="text-6xl md:text-8xl lg:text-[7rem] font-bold leading-[0.9] tracking-tight text-[#cced00] italic font-serif">
+                    <MaskedText as="h1" className="text-6xl md:text-8xl lg:text-[7rem] font-bold leading-[0.9] tracking-tight text-accent italic font-serif">
                         Projects.
                     </MaskedText>
                     <div className="mt-10 max-w-2xl">
-                        <p className="text-white/60 text-lg md:text-xl leading-relaxed">
+                        <p className="text-ink/60 text-lg md:text-xl leading-relaxed">
                             Marketplace and directory products I build at FewTone, plus earlier freelance websites for a college, a coaching class and a manufacturer.
                         </p>
                     </div>
@@ -41,7 +41,7 @@ export default function WorkPage() {
                             key={tab}
                             onClick={() => setActiveTab(tab)}
                             aria-pressed={activeTab === tab}
-                            className={`relative px-6 py-2 rounded-full text-sm md:text-base font-medium transition-colors duration-300 ${activeTab === tab ? "text-[#151515]" : "text-white/60 hover:text-white"}`}
+                            className={`relative px-6 py-2 rounded-full text-sm md:text-base font-medium transition-colors duration-300 ${activeTab === tab ? "text-[#151515]" : "text-ink/60 hover:text-ink"}`}
                         >
                             {activeTab === tab && (
                                 <motion.div
@@ -69,7 +69,7 @@ export default function WorkPage() {
                                 className="group flex flex-col gap-4 md:gap-6"
                             >
                                 {/* Image */}
-                                <div className="w-full aspect-[16/10] relative overflow-hidden rounded-2xl md:rounded-3xl bg-neutral-900 border border-white/10">
+                                <div className="w-full aspect-[16/10] relative overflow-hidden rounded-2xl md:rounded-3xl bg-raised border border-ink/10">
                                     <Image
                                         src={project.image}
                                         alt={project.alt}
@@ -84,9 +84,9 @@ export default function WorkPage() {
                                 <div className="w-full flex flex-col items-start">
 
                                     <h2 className="text-3xl md:text-4xl font-bold mb-1 md:mb-3 leading-tight">{project.title}</h2>
-                                    <p className="text-base md:text-lg text-white/60 mb-3 md:mb-4">{project.category}</p>
+                                    <p className="text-base md:text-lg text-ink/60 mb-3 md:mb-4">{project.category}</p>
 
-                                    <p className="text-white/60 leading-relaxed mb-4 md:mb-6 line-clamp-3 text-sm md:text-base">
+                                    <p className="text-ink/60 leading-relaxed mb-4 md:mb-6 line-clamp-3 text-sm md:text-base">
                                         {project.description}
                                     </p>
 
@@ -95,7 +95,7 @@ export default function WorkPage() {
                                         {project.techStack && project.techStack.map((tech, i) => (
                                             <span
                                                 key={i}
-                                                className="px-3 py-1 text-[11px] md:text-xs font-medium uppercase tracking-wider text-white/60 border border-white/10 rounded-full bg-white/5 hover:bg-white/10 hover:border-white/20 transition-colors duration-300"
+                                                className="px-3 py-1 text-[11px] md:text-xs font-medium uppercase tracking-wider text-ink/60 border border-ink/10 rounded-full bg-ink/5 hover:bg-ink/10 hover:border-ink/20 transition-colors duration-300"
                                             >
                                                 {tech}
                                             </span>
