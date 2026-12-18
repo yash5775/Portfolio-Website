@@ -136,7 +136,10 @@ export default function AboutPage() {
                             Full-Stack Developer
                         </MaskedText>
 
-                        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.1] tracking-tight text-ink mb-8">
+                        {/* From lg the name shares the row with the portrait. Each line is about 5.4x the font size wide
+                            (Chaniyara in Georgia italic, the widest), so below about 1184px wide 8xl is scaled down to keep
+                            it 24px clear of the portrait: half the window, less the padding and gap, plus the gap, less 24px. */}
+                        <h1 className="text-5xl md:text-7xl lg:text-[length:min(6rem,calc((50vw-64px)/5.5))] font-bold leading-[1.1] tracking-tight text-ink mb-8">
                             Yashkumar <br />
                             <span className="text-ink/20 italic font-serif">Chaniyara</span>
                         </h1>

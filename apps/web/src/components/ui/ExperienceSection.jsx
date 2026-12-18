@@ -90,9 +90,15 @@ export default function ExperienceSection() {
                 </svg>
             </div>
 
-            {/* Creative Split Header: one heading for screen readers, the split words are visual only */}
+            {/* Creative Split Header: one heading for screen readers, the split words are visual only.
+                --title is the word size: 8vw on phones and 8rem from md, but never wider than the row
+                can hold, so EXPERIENCE (about 6.7x its size wide in Georgia, Chrome's serif on a Mac)
+                stays on screen with a 24px margin. From about 1075px wide it is the full 8rem.
+                The left-hand words slide in from 100px to their left once some of them is on screen;
+                pr-[100px] -mr-[100px] stretches their box (not their text) under the centre, so even
+                a short word like "&" next to a long EXPERIENCE is on screen when it starts, and shows. */}
             <h2 className="sr-only">My journey and experience</h2>
-            <div aria-hidden="true" className="relative z-30 flex flex-col w-full max-w-7xl mx-auto items-center justify-center mb-16 pt-0">
+            <div aria-hidden="true" className="relative z-30 flex flex-col w-full max-w-[min(80rem,calc(100vw-3rem))] mx-auto items-center justify-center mb-16 pt-0 [--title:min(8vw,calc((100vw-8rem)/7.4))] md:[--title:min(8rem,calc((100vw-8rem)/7.4))]">
 
                 {/* Row 1: MY JOURNEY */}
                 <div className="flex w-full items-center justify-center gap-8">
@@ -100,9 +106,9 @@ export default function ExperienceSection() {
                         initial={{ x: -100, opacity: 0 }}
                         whileInView={{ x: 0, opacity: 1 }}
                         transition={{ duration: 0.8, ease: "easeOut" }}
-                        className="flex-1 text-right"
+                        className="flex-1 text-right pr-[100px] -mr-[100px]"
                     >
-                        <p className="text-[8vw] md:text-[8rem] font-black leading-none tracking-tighter font-serif italic">
+                        <p className="text-(length:--title) font-black leading-none tracking-tighter font-serif italic">
                             MY
                         </p>
                     </motion.div>
@@ -120,21 +126,21 @@ export default function ExperienceSection() {
                         transition={{ duration: 0.8, ease: "easeOut" }}
                         className="flex-1 text-left"
                     >
-                        <p className="text-[8vw] md:text-[8rem] font-black opacity-50 leading-none tracking-tighter">
+                        <p className="text-(length:--title) font-black opacity-50 leading-none tracking-tighter">
                             JOURNEY
                         </p>
                     </motion.div>
                 </div>
 
                 {/* Row 2: & EXPERIENCE */}
-                <div className="flex w-full items-center justify-center gap-8 -mt-4 md:-mt-10">
+                <div className="flex w-full items-center justify-center gap-8 mt-[calc(var(--title)*-0.3125)]">
                     <motion.div
                         initial={{ x: -100, opacity: 0 }}
                         whileInView={{ x: 0, opacity: 1 }}
                         transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-                        className="flex-1 text-right"
+                        className="flex-1 text-right pr-[100px] -mr-[100px]"
                     >
-                        <p className="text-[8vw] md:text-[8rem] font-black text-accent leading-none tracking-tighter">
+                        <p className="text-(length:--title) font-black text-accent leading-none tracking-tighter">
                             &
                         </p>
                     </motion.div>
@@ -147,7 +153,7 @@ export default function ExperienceSection() {
                         transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
                         className="flex-1 text-left"
                     >
-                        <p className="text-[8vw] md:text-[8rem] font-black opacity-80 leading-none tracking-tighter font-serif italic">
+                        <p className="text-(length:--title) font-black opacity-80 leading-none tracking-tighter font-serif italic">
                             EXPERIENCE
                         </p>
                     </motion.div>
