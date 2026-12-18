@@ -73,7 +73,8 @@ export default function LargeFooter() {
                                 { name: 'Home', href: '/' },
                                 { name: 'About', href: '/about' },
                                 { name: 'Work', href: '/work' },
-                                { name: 'Contact', href: '/#contact' }
+                                { name: 'Stack', href: '/stack' },
+                                { name: 'Contact', href: '/contact' }
                             ].map((link) => (
                                 <Link key={link.name} href={link.href} className="group w-fit">
                                     <span className="text-lg font-light text-inverse-ink/93 relative inline-block">

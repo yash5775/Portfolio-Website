@@ -8,6 +8,7 @@ import { ArrowUpRight } from 'lucide-react';
 import RollingText from './RollingText';
 import MaskedText from '../bits/MaskedText';
 import { featuredProjects as projects } from '@portfolio/shared/projects';
+import { projectPath } from '@/lib/site';
 
 // From md the cards are 600px wide and 580px tall. In a window shorter than about 727px that
 // can't fit under the heading, so they narrow with the window height instead (never below 500px, where the longest title still fits on one line).
@@ -31,24 +32,19 @@ const ProjectCard = ({ project }) => {
                 <span className="text-accent text-xl md:text-2xl font-mono mb-2 block">{project.id}</span>
                 <h3 className="text-3xl md:text-5xl font-bold text-ink mb-2 flex items-center gap-3">
                     {project.title}
-                    {project.link && !project.hideLink && (
-                        <ArrowUpRight aria-hidden="true" className="w-6 h-6 md:w-8 md:h-8 text-faint transition-all duration-300 group-hover:text-accent group-hover:translate-x-1 group-hover:-translate-y-1" />
-                    )}
+                    <ArrowUpRight aria-hidden="true" className="w-6 h-6 md:w-8 md:h-8 text-faint transition-all duration-300 group-hover:text-accent group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </h3>
                 <p className="text-ink/60 text-lg md:text-xl">{project.category}</p>
             </div>
         </>
     );
 
-    // Cards open the live product when there is one to show.
-    if (project.link && !project.hideLink) {
-        return (
-            <a href={project.link} target="_blank" rel="noopener noreferrer" className={cardClass}>
-                {content}
-            </a>
-        );
-    }
-    return <div className={cardClass}>{content}</div>;
+    // Each card opens the project's case study, which links on to the live product.
+    return (
+        <Link href={projectPath(project)} className={cardClass}>
+            {content}
+        </Link>
+    );
 };
 
 export default function ProjectsSection() {

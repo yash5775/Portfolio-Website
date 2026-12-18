@@ -67,7 +67,7 @@ export default function Navbar() {
         { title: 'Home', href: '/' },
         { title: 'About', href: '/about' },
         { title: 'Work', href: '/work' },
-        { title: 'Contact', href: '/#contact' }
+        { title: 'Contact', href: '/contact' }
     ];
 
     const handleMobileClick = () => {

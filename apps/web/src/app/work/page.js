@@ -7,7 +7,29 @@ import MaskedText from '@/components/bits/MaskedText';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import RollingText from '@/components/ui/RollingText';
+import Link from 'next/link';
 import { projects as allProjects, projectTabs as tabs } from '@portfolio/shared/projects';
+import { projectPath } from '@/lib/site';
+
+// "Case Study" and "Live Site" under each project: rolling text with an arrow that slides out.
+function ProjectLink({ href, external = false, label, children }) {
+    const inner = (
+        <>
+            <span className="relative overflow-hidden">
+                <RollingText className="font-medium text-sm md:text-base">{children}</RollingText>
+            </span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className="w-4 h-4 md:w-5 md:h-5 transform transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1">
+                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+        </>
+    );
+    const className = "group relative flex items-center gap-1.5 md:gap-2 text-sm md:text-base font-medium overflow-hidden";
+    return external ? (
+        <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className={className}>{inner}</a>
+    ) : (
+        <Link href={href} aria-label={label} className={className}>{inner}</Link>
+    );
+}
 
 export default function WorkPage() {
     const [activeTab, setActiveTab] = useState("All");
@@ -68,22 +90,24 @@ export default function WorkPage() {
                                 transition={{ duration: 0.5, ease: "easeOut" }}
                                 className="group flex flex-col gap-4 md:gap-6"
                             >
-                                {/* Image */}
-                                <div className="w-full aspect-[16/10] relative overflow-hidden rounded-2xl md:rounded-3xl bg-raised border border-ink/10">
+                                {/* Image: opens the case study, like the title below (one link for keyboards and screen readers) */}
+                                <Link href={projectPath(project)} tabIndex={-1} aria-hidden="true" className="w-full aspect-[16/10] relative overflow-hidden rounded-2xl md:rounded-3xl bg-raised border border-ink/10">
                                     <Image
                                         src={project.image}
-                                        alt={project.alt}
+                                        alt=""
                                         fill
                                         sizes="(max-width: 640px) 100vw, 50vw"
                                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                                     />
                                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-500" />
-                                </div>
+                                </Link>
 
                                 {/* Info */}
                                 <div className="w-full flex flex-col items-start">
 
-                                    <h2 className="text-3xl md:text-4xl font-bold mb-1 md:mb-3 leading-tight">{project.title}</h2>
+                                    <h2 className="text-3xl md:text-4xl font-bold mb-1 md:mb-3 leading-tight">
+                                        <Link href={projectPath(project)} className="hover:text-accent transition-colors duration-300">{project.title}</Link>
+                                    </h2>
                                     <p className="text-base md:text-lg text-ink/60 mb-3 md:mb-4">{project.category}</p>
 
                                     <p className="text-ink/60 leading-relaxed mb-4 md:mb-6 line-clamp-3 text-sm md:text-base">
@@ -102,22 +126,14 @@ export default function WorkPage() {
                                         ))}
                                     </div>
 
-                                    <div className="overflow-hidden mt-auto">
+                                    <div className="mt-auto flex flex-wrap items-center gap-x-8 gap-y-3">
+                                        <ProjectLink href={projectPath(project)} label={`Read the ${project.title} case study`}>
+                                            Case Study
+                                        </ProjectLink>
                                         {project.link && !project.hideLink && (
-                                            <a
-                                                href={project.link}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                aria-label={`View ${project.title} (opens in a new tab)`}
-                                                className="group relative flex items-center gap-1.5 md:gap-2 text-sm md:text-base font-medium overflow-hidden"
-                                            >
-                                                <div className="relative overflow-hidden w-full">
-                                                    <RollingText className="font-medium text-sm md:text-base">View Project</RollingText>
-                                                </div>
-                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className="w-4 h-4 md:w-5 md:h-5 transform transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1">
-                                                    <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                                </svg>
-                                            </a>
+                                            <ProjectLink href={project.link} external label={`Visit ${project.title} (opens in a new tab)`}>
+                                                Live Site
+                                            </ProjectLink>
                                         )}
                                     </div>
                                 </div>
