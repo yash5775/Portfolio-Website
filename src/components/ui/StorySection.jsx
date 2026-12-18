@@ -24,9 +24,8 @@ export default function StorySection() {
                 <div className="w-full h-[60vh] md:h-[80vh] relative grayscale hover:grayscale-0 transition-all duration-700">
                     <Image
                         src="/images/profile-new.png"
-                        alt="Profile"
+                        alt="Yash Chaniyara sitting on a chair, black and white portrait"
                         fill
-                        priority
                         sizes="(max-width: 768px) 100vw, 80vw"
                         className="object-cover rounded-md"
                     />

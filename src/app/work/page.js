@@ -24,7 +24,7 @@ export default function WorkPage() {
                 {/* Header */}
                 <div className="mb-16 md:mb-24 flex flex-col items-start">
 
-                    <MaskedText className="text-6xl md:text-8xl lg:text-[7rem] font-bold leading-[0.9] tracking-tight text-[#cced00] italic font-serif">
+                    <MaskedText as="h1" className="text-6xl md:text-8xl lg:text-[7rem] font-bold leading-[0.9] tracking-tight text-[#cced00] italic font-serif">
                         Projects.
                     </MaskedText>
                     <div className="mt-10 max-w-2xl">
@@ -35,11 +35,12 @@ export default function WorkPage() {
                 </div>
 
                 {/* Filter Tabs */}
-                <div className="flex flex-wrap gap-4 mb-20 md:mb-32">
+                <div className="flex flex-wrap gap-4 mb-14 md:mb-32" role="group" aria-label="Filter projects">
                     {tabs.map((tab) => (
                         <button
                             key={tab}
                             onClick={() => setActiveTab(tab)}
+                            aria-pressed={activeTab === tab}
                             className={`relative px-6 py-2 rounded-full text-sm md:text-base font-medium transition-colors duration-300 ${activeTab === tab ? "text-[#151515]" : "text-white/60 hover:text-white"}`}
                         >
                             {activeTab === tab && (
@@ -55,7 +56,7 @@ export default function WorkPage() {
                 </div>
 
                 {/* Projects List with AnimatePresence */}
-                <motion.div layout className="grid grid-cols-2 gap-4 md:gap-12">
+                <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 gap-12 sm:gap-6 md:gap-12">
                     <AnimatePresence mode="popLayout">
                         {filteredProjects.map((project, index) => (
                             <motion.div
@@ -65,7 +66,7 @@ export default function WorkPage() {
                                 animate={{ opacity: 1, scale: 1 }}
                                 exit={{ opacity: 0, scale: 0.95 }}
                                 transition={{ duration: 0.5, ease: "easeOut" }}
-                                className="group flex flex-col gap-3 md:gap-6"
+                                className="group flex flex-col gap-4 md:gap-6"
                             >
                                 {/* Image */}
                                 <div className="w-full aspect-[16/10] relative overflow-hidden rounded-2xl md:rounded-3xl bg-neutral-900 border border-white/10">
@@ -73,7 +74,7 @@ export default function WorkPage() {
                                         src={project.image}
                                         alt={project.alt}
                                         fill
-                                        sizes="(max-width: 768px) 100vw, 50vw"
+                                        sizes="(max-width: 640px) 100vw, 50vw"
                                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                                     />
                                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-500" />
@@ -82,10 +83,10 @@ export default function WorkPage() {
                                 {/* Info */}
                                 <div className="w-full flex flex-col items-start">
 
-                                    <h2 className="text-lg md:text-4xl font-bold mb-1 md:mb-3 leading-tight">{project.title}</h2>
-                                    <p className="text-xs md:text-lg text-white/60 mb-2 md:mb-4">{project.category}</p>
+                                    <h2 className="text-3xl md:text-4xl font-bold mb-1 md:mb-3 leading-tight">{project.title}</h2>
+                                    <p className="text-base md:text-lg text-white/60 mb-3 md:mb-4">{project.category}</p>
 
-                                    <p className="text-white/40 leading-relaxed mb-3 md:mb-6 line-clamp-3 text-xs md:text-base hidden sm:block">
+                                    <p className="text-white/60 leading-relaxed mb-4 md:mb-6 line-clamp-3 text-sm md:text-base">
                                         {project.description}
                                     </p>
 
@@ -94,7 +95,7 @@ export default function WorkPage() {
                                         {project.techStack && project.techStack.map((tech, i) => (
                                             <span
                                                 key={i}
-                                                className="px-2 py-0.5 md:px-3 md:py-1 text-[10px] md:text-xs font-medium uppercase tracking-wider text-white/50 border border-white/10 rounded-full bg-white/5 hover:bg-white/10 hover:border-white/20 transition-colors duration-300"
+                                                className="px-3 py-1 text-[11px] md:text-xs font-medium uppercase tracking-wider text-white/60 border border-white/10 rounded-full bg-white/5 hover:bg-white/10 hover:border-white/20 transition-colors duration-300"
                                             >
                                                 {tech}
                                             </span>
@@ -102,31 +103,21 @@ export default function WorkPage() {
                                     </div>
 
                                     <div className="overflow-hidden mt-auto">
-                                        {!project.hideLink && (
-                                            project.link ? (
-                                                <a
-                                                    href={project.link}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="group relative flex items-center gap-1.5 md:gap-2 text-sm md:text-base font-medium overflow-hidden"
-                                                >
-                                                    <div className="relative overflow-hidden w-full">
-                                                        <RollingText className="font-medium text-sm md:text-base">View Project</RollingText>
-                                                    </div>
-                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 md:w-5 md:h-5 transform transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1">
-                                                        <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                                    </svg>
-                                                </a>
-                                            ) : (
-                                                <button className="group relative flex items-center gap-1.5 md:gap-2 text-sm md:text-base font-medium overflow-hidden">
-                                                    <div className="relative overflow-hidden w-full">
-                                                        <RollingText className="font-medium text-sm md:text-base">View Project</RollingText>
-                                                    </div>
-                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 md:w-5 md:h-5 transform transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1">
-                                                        <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                                    </svg>
-                                                </button>
-                                            )
+                                        {project.link && !project.hideLink && (
+                                            <a
+                                                href={project.link}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                aria-label={`View ${project.title} (opens in a new tab)`}
+                                                className="group relative flex items-center gap-1.5 md:gap-2 text-sm md:text-base font-medium overflow-hidden"
+                                            >
+                                                <div className="relative overflow-hidden w-full">
+                                                    <RollingText className="font-medium text-sm md:text-base">View Project</RollingText>
+                                                </div>
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className="w-4 h-4 md:w-5 md:h-5 transform transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1">
+                                                    <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </a>
                                         )}
                                     </div>
                                 </div>

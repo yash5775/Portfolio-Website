@@ -1,32 +1,28 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import RollingText from './RollingText';
 
 const TimeDisplay = () => {
     const [time, setTime] = useState("");
 
     useEffect(() => {
+        // Always Ahmedabad time, whatever the visitor's own time zone is.
         const updateTime = () => {
-            const now = new Date();
-            // Format: 5:29 PM
-            const timeString = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
-            setTime(timeString);
+            setTime(new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' }));
         };
         updateTime();
-        const interval = setInterval(updateTime, 1000); // Update every second to be accurate
+        const interval = setInterval(updateTime, 10000);
         return () => clearInterval(interval);
     }, []);
 
-    // Avoiding hydration mismatch by rendering a placeholder or null on server if needed, 
-    // but useEffect only runs on client, so initial render might differ. 
-    // Ideally we conditionally render or just accept the jump.
+    // The time is only known in the browser; keep the space so the layout doesn't jump.
     if (!time) return <span className="opacity-0">00:00 PM</span>;
 
     return (
         <div className="flex flex-col items-start">
-            <p className="text-[#151515] text-lg font-light tracking-tight">{time} GMT+5:30</p>
+            <p className="text-[#151515] text-lg font-light tracking-tight">{time} IST (GMT+5:30)</p>
         </div>
     );
 };
@@ -43,21 +39,21 @@ export default function LargeFooter() {
                 {/* 1. CTA Section - Kept consistent but refined */}
                 <div className="mb-20 flex flex-col items-start">
                     <div className="relative inline-flex items-center gap-2 mb-8 group cursor-default">
-                        <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#cced00] opacity-75"></span>
+                        <span className="relative flex h-2 w-2" aria-hidden="true">
+                            <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-[#cced00] opacity-75"></span>
                             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#cced00]"></span>
                         </span>
-                        <span className="text-black/50 text-xs font-mono uppercase tracking-widest group-hover:text-black transition-colors">Available for work</span>
+                        <span className="text-black/60 text-xs font-mono uppercase tracking-widest group-hover:text-black transition-colors">Available for work</span>
                     </div>
 
                     <h2 className="text-[12vw] md:text-[8rem] font-bold tracking-tighter leading-[0.8] mb-12 text-[#111]">
-                        LET'S <span className="font-serif italic font-light">WORK</span> <br />
+                        LET’S <span className="font-serif italic font-light">WORK</span> <br />
                         <span className="text-[#999] opacity-40"><span className="font-serif italic font-light">TOGETHER</span>.</span>
                     </h2>
 
                     <a href="mailto:yash.chaniyara@icloud.com" className="group relative inline-flex items-center justify-center px-10 py-5 bg-[#111] text-white rounded-full overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-xl">
                         <span className="relative z-10 font-bold text-xl mr-2">Get in touch</span>
-                        <div className="relative z-10 overflow-hidden w-6 h-6 transition-transform group-hover:rotate-45 duration-300">
+                        <div aria-hidden="true" className="relative z-10 overflow-hidden w-6 h-6 transition-transform group-hover:rotate-45 duration-300">
                             <ArrowUpRight className="w-6 h-6" />
                         </div>
                     </a>
@@ -71,7 +67,7 @@ export default function LargeFooter() {
 
                     {/* Navigation - Spans 3 cols */}
                     <div className="col-span-1 md:col-span-3 flex flex-col gap-6">
-                        <h4 className="text-[#999] text-xs uppercase tracking-widest font-mono">Navigation</h4>
+                        <h3 className="text-[#6b6b6b] text-xs uppercase tracking-widest font-mono">Navigation</h3>
                         <div className="flex flex-col gap-4">
                             {[
                                 { name: 'Home', href: '/' },
@@ -79,25 +75,25 @@ export default function LargeFooter() {
                                 { name: 'Work', href: '/work' },
                                 { name: 'Contact', href: '/#contact' }
                             ].map((link) => (
-                                <a key={link.name} href={link.href} className="group w-fit">
+                                <Link key={link.name} href={link.href} className="group w-fit">
                                     <span className="text-lg font-light text-[#111] relative inline-block">
                                         {link.name}
                                         <span className="absolute bottom-0 left-0 w-0 h-px bg-black transition-all duration-300 group-hover:w-full" />
                                     </span>
-                                </a>
+                                </Link>
                             ))}
                         </div>
                     </div>
 
                     {/* Socials - Spans 3 cols */}
                     <div className="col-span-1 md:col-span-3 flex flex-col gap-6">
-                        <h4 className="text-[#999] text-xs uppercase tracking-widest font-mono">Socials</h4>
+                        <h3 className="text-[#6b6b6b] text-xs uppercase tracking-widest font-mono">Socials</h3>
                         <div className="flex flex-col gap-4">
                             {[
                                 { name: 'LinkedIn', href: 'https://www.linkedin.com/in/yashkumar-chaniyara-80252b253/' },
                                 { name: 'WhatsApp', href: 'https://wa.me/918200647176' },
-                                { name: 'Instagram', href: 'https://www.instagram.com/yash_chaniyara__?igsh=bjY4cmlxcmx4bjMz' },
-                                { name: 'Github', href: 'https://github.com/yash5775' }
+                                { name: 'Instagram', href: 'https://www.instagram.com/yash_chaniyara__/' },
+                                { name: 'GitHub', href: 'https://github.com/yash5775' }
                             ].map((link) => (
                                 <a key={link.name} href={link.href} target={link.href.startsWith('http') ? "_blank" : undefined} rel={link.href.startsWith('http') ? "noopener noreferrer" : undefined} className="group w-fit">
                                     <span className="text-lg font-light text-[#111] relative inline-block">
@@ -111,7 +107,7 @@ export default function LargeFooter() {
 
                     {/* Contact - Spans 3 cols */}
                     <div className="col-span-1 md:col-span-3 flex flex-col gap-6">
-                        <h4 className="text-[#999] text-xs uppercase tracking-widest font-mono">Contact</h4>
+                        <h3 className="text-[#6b6b6b] text-xs uppercase tracking-widest font-mono">Contact</h3>
                         <div className="flex flex-col gap-4">
                             <p className="text-lg font-light text-[#111]">Ahmedabad, Gujarat, India</p>
                             <a href="mailto:yash.chaniyara@icloud.com" className="w-fit text-lg font-light text-[#111] underline decoration-gray-300 underline-offset-4 hover:decoration-black transition-all">
@@ -125,7 +121,7 @@ export default function LargeFooter() {
 
                     {/* Local Time - Spans 3 cols */}
                     <div className="col-span-1 md:col-span-3 flex flex-col gap-6">
-                        <h4 className="text-[#999] text-xs uppercase tracking-widest font-mono">Local Time</h4>
+                        <h3 className="text-[#6b6b6b] text-xs uppercase tracking-widest font-mono">Local Time</h3>
                         <TimeDisplay />
                     </div>
 
@@ -135,19 +131,18 @@ export default function LargeFooter() {
                 <div className="relative w-full h-auto mt-12 flex items-end justify-between">
 
 
-                    {/* Watermark Section */}
-                    {/* Watermark Section */}
-                    <div className="absolute right-0 bottom-[-20px] md:bottom-[-40px] flex items-end z-0 pointer-events-none select-none overflow-hidden">
+                    {/* Watermark: decorative, so not a heading */}
+                    <div aria-hidden="true" className="absolute right-0 bottom-[-20px] md:bottom-[-40px] flex items-end z-0 pointer-events-none select-none overflow-hidden">
                         <span className="text-[12px] text-black/30 font-mono tracking-widest mr-4 mb-6 md:mb-12 relative z-10" suppressHydrationWarning>© {new Date().getFullYear()} YASH</span>
                         <div className="relative">
                             {/* Main Outline Text */}
-                            <h1 className="text-[150px] md:text-[220px] font-black tracking-tighter text-transparent [-webkit-text-stroke:2px_rgba(0,0,0,0.06)] leading-[0.8]">
+                            <div className="text-[150px] md:text-[220px] font-black tracking-tighter text-transparent [-webkit-text-stroke:2px_rgba(0,0,0,0.06)] leading-[0.8]">
                                 YASH
-                            </h1>
+                            </div>
                             {/* Subtle Glow/Blur Behind */}
-                            <h1 className="absolute top-0 left-0 text-[150px] md:text-[220px] font-black tracking-tighter text-black/[0.02] blur-sm leading-[0.8] scale-[1.02] origin-bottom-right">
+                            <div className="absolute top-0 left-0 text-[150px] md:text-[220px] font-black tracking-tighter text-black/[0.02] blur-sm leading-[0.8] scale-[1.02] origin-bottom-right">
                                 YASH
-                            </h1>
+                            </div>
                         </div>
                     </div>
                 </div>

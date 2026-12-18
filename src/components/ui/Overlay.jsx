@@ -3,7 +3,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import Navbar from './Navbar';
-import CurvedLoop from '@/components/bits/CurvedLoop';
 import ConnectorLine from '@/components/bits/ConnectorLine';
 
 const ScrollStoryCard = () => {
@@ -60,18 +59,16 @@ import ProfileAboutSection from './ProfileAboutSection';
 import ServicesPinned from './ServicesPinned';
 import ProjectsSection from './ProjectsSection';
 import ExperienceSection from './ExperienceSection';
-import BlurText from '@/components/bits/BlurText';
 import MaskedText from '@/components/bits/MaskedText';
-import ShinyButton from '@/components/bits/ShinyButton';
 import LargeFooter from './LargeFooter';
 import FrameUI from './FrameUI';
 import Link from 'next/link';
-import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 
 export default function Overlay() {
     return (
-        <div className="relative w-full"> {/* Changed root element to a div */}
-            <FrameUI /> {/* Rendered FrameUI component */}
+        <div className="relative w-full">
+            <FrameUI />
             <Navbar />
 
             {/* Content Container */}
@@ -79,25 +76,21 @@ export default function Overlay() {
 
                 {/* Hero Section */}
                 <section className="h-screen w-full flex flex-col justify-center items-center text-center relative z-10 p-6 md:p-12">
-                    <div className="flex flex-col items-center">
-                        <div className="mb-6 relative">
-                            <MaskedText className="text-xl md:text-2xl font-medium text-white/80 mb-4 tracking-wide justify-center">
-                                Hi! I'm Yash
-                            </MaskedText>
-                        </div>
-                        <div className="mb-8 flex flex-col items-center">
-                            <MaskedText className="text-6xl md:text-[5rem] lg:text-[7rem] font-bold text-white leading-[1.0] tracking-tight justify-center">
-                                Full-Stack
-                            </MaskedText>
-                            <MaskedText className="text-6xl md:text-[5rem] lg:text-[7rem] font-light text-white leading-[1.0] tracking-tight italic font-serif justify-center">
-                                Developer.
-                            </MaskedText>
-                        </div>
-                        <div className="absolute bottom-12 left-1/2 -translate-x-1/2">
-                            <span className="text-sm font-medium text-white/40 lowercase tracking-widest animate-pulse">
-                                scroll down
-                            </span>
-                        </div>
+                    <h1 className="mb-8 flex flex-col items-center">
+                        <MaskedText as="span" className="text-xl md:text-2xl font-medium text-white/80 mb-10 tracking-wide justify-center">
+                            Hi! I’m Yash
+                        </MaskedText>
+                        <MaskedText as="span" className="text-6xl md:text-[5rem] lg:text-[7rem] font-bold text-white leading-[1.0] tracking-tight justify-center">
+                            Full-Stack
+                        </MaskedText>
+                        <MaskedText as="span" className="text-6xl md:text-[5rem] lg:text-[7rem] font-light text-white leading-[1.0] tracking-tight italic font-serif justify-center">
+                            Developer.
+                        </MaskedText>
+                    </h1>
+                    <div className="absolute bottom-12 left-1/2 -translate-x-1/2" aria-hidden="true">
+                        <span className="text-sm font-medium text-white/40 lowercase tracking-widest motion-safe:animate-pulse">
+                            scroll down
+                        </span>
                     </div>
                 </section>
 
@@ -133,17 +126,16 @@ export default function Overlay() {
                             </MaskedText>
 
                             <div className="flex justify-center mt-6">
-                                <Link href="/about">
-                                    <button className="group flex items-center gap-0.5 hover:scale-105 transition-transform duration-300">
+                                <Link href="/about" className="group flex items-center gap-0.5 hover:scale-105 transition-transform duration-300">
                                         <div className="relative rounded-full bg-[#cced00] font-medium text-lg overflow-hidden transition-colors duration-300 group-hover:bg-black group-hover:text-white text-black">
                                             <span className="block px-7 py-3.5 transition-transform duration-300 ease-[0.76, 0, 0.24, 1] group-hover:-translate-y-full">
                                                 About Me
                                             </span>
-                                            <span className="block absolute top-0 left-0 w-full px-7 py-3.5 text-center transition-transform duration-300 ease-[0.76, 0, 0.24, 1] translate-y-full group-hover:translate-y-0">
+                                            <span aria-hidden="true" className="block absolute top-0 left-0 w-full px-7 py-3.5 text-center transition-transform duration-300 ease-[0.76, 0, 0.24, 1] translate-y-full group-hover:translate-y-0">
                                                 About Me
                                             </span>
                                         </div>
-                                        <div className="w-[52px] h-[52px] rounded-full bg-[#cced00] flex items-center justify-center text-black overflow-hidden relative transition-colors duration-300 group-hover:bg-black group-hover:text-white">
+                                        <div aria-hidden="true" className="w-[52px] h-[52px] rounded-full bg-[#cced00] flex items-center justify-center text-black overflow-hidden relative transition-colors duration-300 group-hover:bg-black group-hover:text-white">
                                             <ArrowUpRight
                                                 size={22}
                                                 strokeWidth={2.5}
@@ -155,7 +147,6 @@ export default function Overlay() {
                                                 className="absolute transition-all duration-300 ease-[0.76, 0, 0.24, 1] translate-y-[150%] -translate-x-[150%] group-hover:translate-y-0 group-hover:translate-x-0"
                                             />
                                         </div>
-                                    </button>
                                 </Link>
                             </div>
                         </div>
@@ -165,7 +156,7 @@ export default function Overlay() {
                     <div className="w-full max-w-[1400px] px-10 mt-20 flex flex-col gap-10">
                         <div className="flex justify-between items-end text-black font-medium">
                             <div className="flex items-center gap-2">
-                                <ArrowDown className="animate-bounce" size={20} />
+                                <ArrowDown className="motion-safe:animate-bounce" size={20} aria-hidden="true" />
                                 <span>Scroll to Explore</span>
                             </div>
                             <span>My Short Story</span>
@@ -201,7 +192,7 @@ export default function Overlay() {
                     </div>
 
                 </motion.div>
-            </div >
-        </div >
+            </div>
+        </div>
     );
 }

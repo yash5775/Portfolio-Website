@@ -6,14 +6,23 @@ import { motion, AnimatePresence } from 'framer-motion';
 export default function Preloader() {
     const [isLoading, setIsLoading] = useState(true);
 
+    // Hide once the page has loaded: at least 600ms so it doesn't flash, never more than 2s.
     useEffect(() => {
-        // Simple timeout to mimic loading or wait for resources
-        // ideally you'd verify window load state, but fixed timer is "simple" and safe
-        const timer = setTimeout(() => {
-            setIsLoading(false);
-        }, 1500); // 1.5s simplified load
+        const start = performance.now();
+        let minTimer;
+        const finish = () => {
+            const wait = Math.max(0, 600 - (performance.now() - start));
+            minTimer = setTimeout(() => setIsLoading(false), wait);
+        };
+        if (document.readyState === 'complete') finish();
+        else window.addEventListener('load', finish, { once: true });
+        const maxTimer = setTimeout(() => setIsLoading(false), 2000);
 
-        return () => clearTimeout(timer);
+        return () => {
+            window.removeEventListener('load', finish);
+            clearTimeout(minTimer);
+            clearTimeout(maxTimer);
+        };
     }, []);
 
     return (
@@ -25,6 +34,8 @@ export default function Preloader() {
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.5, ease: "easeInOut" }}
                     className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#151515] overflow-hidden"
+                    role="status"
+                    aria-label="Loading"
                 >
                     {/* Simple pulsing architectural dot/spinner */}
                     <div className="flex flex-col items-center gap-4">

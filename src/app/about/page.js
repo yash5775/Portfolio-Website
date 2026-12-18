@@ -48,6 +48,7 @@ const interests = [
 const SectionHeader = ({ title, subtitle, specialWords = [], specialClass = "" }) => (
     <div className="mb-16">
         <MaskedText
+            as="h2"
             className="text-4xl md:text-6xl font-bold text-white mb-6"
             specialWords={specialWords}
             specialClass={specialClass}
@@ -81,7 +82,7 @@ const ExperienceCard = ({ project }) => (
             )}
         </div>
 
-        {project.apps && <p className="text-white/50 text-sm mb-4">{project.apps}</p>}
+        <p className="text-white/60 text-base md:text-lg leading-relaxed mb-5">{project.description}</p>
 
         <div className="flex flex-wrap gap-2 mb-6">
             {project.techStack.map((tech) => (
@@ -153,21 +154,21 @@ export default function AboutPage() {
                                 <Phone size={18} />
                                 <span>+91 82006 47176</span>
                             </a>
-                            <a href={RESUME_URL} download className="group flex items-center gap-3 px-6 py-3 rounded-full border border-white/20 hover:border-[#cced00] hover:text-[#cced00] transition-colors">
+                            <a href={RESUME_URL} download="Yash_Chaniyara_Resume.pdf" className="group flex items-center gap-3 px-6 py-3 rounded-full border border-white/20 hover:border-[#cced00] hover:text-[#cced00] transition-colors">
                                 <Download size={18} />
                                 <span>Resume</span>
                             </a>
                         </div>
 
                         <div className="flex flex-wrap items-center gap-6 mt-8 ml-2">
-                            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-white/40 hover:text-[#cced00] transition-colors">
+                            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-white/60 hover:text-[#cced00] transition-colors">
                                 <Linkedin size={24} />
                             </a>
-                            <a href="https://github.com/yash5775" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-white/40 hover:text-[#cced00] transition-colors">
+                            <a href="https://github.com/yash5775" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-white/60 hover:text-[#cced00] transition-colors">
                                 <Github size={24} />
                             </a>
-                            <span className="flex items-center gap-2 text-white/40">
-                                <MapPin size={20} />
+                            <span className="flex items-center gap-2 text-white/60">
+                                <MapPin size={20} aria-hidden="true" />
                                 <span>Ahmedabad, Gujarat, India</span>
                             </span>
                         </div>
@@ -200,12 +201,12 @@ export default function AboutPage() {
                     <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
                         <div>
                             <h3 className="text-3xl md:text-4xl font-bold text-white">
-                                FewTone <span className="text-white/40 font-normal text-xl md:text-2xl">· Ahmedabad, India</span>
+                                FewTone <span className="text-white/50 font-normal text-xl md:text-2xl">· Ahmedabad, India</span>
                             </h3>
                             <p className="text-white/60 mt-3">
-                                Developer <span className="text-white/40">(Jun 2026 – Present)</span>
+                                Developer <span className="text-white/50">(Jun 2026 – Present)</span>
                                 <span className="text-white/20"> · </span>
-                                Developer Intern <span className="text-white/40">(Jan 2026 – Jun 2026)</span>
+                                Developer Intern <span className="text-white/50">(Jan 2026 – Jun 2026)</span>
                             </p>
                         </div>
                         <span className="text-[#cced00] font-mono font-bold">Jan 2026 – Present</span>

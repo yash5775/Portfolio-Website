@@ -4,13 +4,13 @@ import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import Image from 'next/image';
 
-const RevealedText = ({ text, className, specialWords = [], specialClass = "" }) => {
+const RevealedText = ({ as: Tag = "p", text, className, specialWords = [], specialClass = "" }) => {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-10%" });
     const words = text.split(" ");
 
     return (
-        <p ref={ref} className={className}>
+        <Tag ref={ref} className={className}>
             {words.map((word, i) => {
                 const isSpecial = specialWords.some(special => word.includes(special));
                 return (
@@ -26,7 +26,7 @@ const RevealedText = ({ text, className, specialWords = [], specialClass = "" })
                     </span>
                 );
             })}
-        </p>
+        </Tag>
     );
 };
 
@@ -37,9 +37,9 @@ const Counter = ({ value, label }) => {
     return (
         <div ref={ref} className="border-t border-white/20 pt-6">
             <p className="text-xs sm:text-sm uppercase tracking-wider mb-4 sm:mb-6 text-white/60">{label}</p>
-            <h3 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white">
+            <p className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white">
                 {value}
-            </h3>
+            </p>
         </div>
     );
 };
@@ -48,18 +48,15 @@ export default function ProfileAboutSection() {
     return (
         <div className="w-full flex flex-col items-center relative z-20 pb-20">
 
-            {/* Profile Photo - Matches 'profile-photo' class */}
-
-
-            {/* More About Me - Matches 'more-about-me' class */}
             <div className="w-full max-w-[1400px] px-6 md:px-12 lg:px-24">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 mb-16 lg:mb-24">
 
                     {/* Left: Main Headline */}
                     <div>
                         <RevealedText
+                            as="h2"
                             text="Building marketplaces end to end, from the database to the App Store."
-                            className="text-3xl lg:text-4xl font-medium text-white leading-[1.1]"
+                            className="text-3xl lg:text-4xl font-medium text-white leading-[1.1] text-knockout"
                             specialWords={["marketplaces", "database", "App", "Store."]}
                             specialClass="font-serif italic text-[#cced00]"
                         />
@@ -69,7 +66,7 @@ export default function ProfileAboutSection() {
                     <div className="flex items-center">
                         <RevealedText
                             text="I care most about the parts users never see: row-level security, caching, queues, and deploys that can roll back."
-                            className="text-lg md:text-xl text-white/60 leading-relaxed font-light"
+                            className="text-lg md:text-xl text-[#a1a1a1] leading-relaxed font-light text-knockout"
                             specialWords={["security", "caching", "queues", "roll"]}
                             specialClass="font-serif italic text-white"
                         />

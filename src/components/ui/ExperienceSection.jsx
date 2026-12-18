@@ -49,11 +49,10 @@ export default function ExperienceSection() {
     const scaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
     const sparkTop = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
-    // Color transition - Dark to Light - Starts late (between 2nd and 3rd item) and moves slowly
-    const backgroundColor = useTransform(scrollYProgress, [0.6, 0.9], ["#151515", "#ffffff"]);
-    const textColor = useTransform(scrollYProgress, [0.7, 0.8], ["#ffffff", "#000000"]);
-    // Invert accent color for visibility on white? Yellow (#cced00) is okay on white for sleek look, but maybe darken slightly?
-    // Let's keep yellow for now as requested.
+    // Dark-to-white fade into the footer. It starts once the last entry has scrolled away
+    // (the bottom padding below the entries gives it room), so no entry sits on a half-faded background.
+    const backgroundColor = useTransform(scrollYProgress, [0.86, 1], ["#151515", "#ffffff"]);
+    const textColor = useTransform(scrollYProgress, [0.9, 0.96], ["#ffffff", "#000000"]);
 
     return (
         <motion.section
@@ -63,7 +62,7 @@ export default function ExperienceSection() {
         >
 
             {/* 1. The Curvy Line (Background) - Full Screen Width - Extended into Footer */}
-            <div className="absolute top-0 left-0 w-full h-[115%] pointer-events-none z-30 overflow-hidden">
+            <div aria-hidden="true" className="absolute top-0 left-0 w-full h-[115%] pointer-events-none z-[25] overflow-hidden">
                 <svg width="100%" height="100%" viewBox="0 0 1000 3000" preserveAspectRatio="none">
                     <motion.path
                         d="M -15 0 C 400 600, 700 1000, 200 1500 S 500 2400, 1000 3000"
@@ -77,8 +76,9 @@ export default function ExperienceSection() {
                 </svg>
             </div>
 
-            {/* Creative Split Header */}
-            <div className="relative z-20 flex flex-col w-full max-w-7xl mx-auto items-center justify-center mb-16 pt-0">
+            {/* Creative Split Header: one heading for screen readers, the split words are visual only */}
+            <h2 className="sr-only">My journey and experience</h2>
+            <div aria-hidden="true" className="relative z-30 flex flex-col w-full max-w-7xl mx-auto items-center justify-center mb-16 pt-0">
 
                 {/* Row 1: MY JOURNEY */}
                 <div className="flex w-full items-center justify-center gap-8">
@@ -88,9 +88,9 @@ export default function ExperienceSection() {
                         transition={{ duration: 0.8, ease: "easeOut" }}
                         className="flex-1 text-right"
                     >
-                        <h2 className="text-[8vw] md:text-[8rem] font-black leading-none tracking-tighter font-serif italic">
+                        <p className="text-[8vw] md:text-[8rem] font-black leading-none tracking-tighter font-serif italic">
                             MY
-                        </h2>
+                        </p>
                     </motion.div>
 
                     <motion.div
@@ -106,9 +106,9 @@ export default function ExperienceSection() {
                         transition={{ duration: 0.8, ease: "easeOut" }}
                         className="flex-1 text-left"
                     >
-                        <h2 className="text-[8vw] md:text-[8rem] font-black opacity-50 leading-none tracking-tighter">
+                        <p className="text-[8vw] md:text-[8rem] font-black opacity-50 leading-none tracking-tighter">
                             JOURNEY
-                        </h2>
+                        </p>
                     </motion.div>
                 </div>
 
@@ -120,9 +120,9 @@ export default function ExperienceSection() {
                         transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
                         className="flex-1 text-right"
                     >
-                        <h2 className="text-[8vw] md:text-[8rem] font-black text-[#cced00] leading-none tracking-tighter">
+                        <p className="text-[8vw] md:text-[8rem] font-black text-[#cced00] leading-none tracking-tighter">
                             &
-                        </h2>
+                        </p>
                     </motion.div>
 
                     <div className="w-4 h-4 opacity-0" /> {/* Spacer for alignment */}
@@ -133,14 +133,14 @@ export default function ExperienceSection() {
                         transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
                         className="flex-1 text-left"
                     >
-                        <h2 className="text-[8vw] md:text-[8rem] font-black opacity-80 leading-none tracking-tighter font-serif italic">
+                        <p className="text-[8vw] md:text-[8rem] font-black opacity-80 leading-none tracking-tighter font-serif italic">
                             EXPERIENCE
-                        </h2>
+                        </p>
                     </motion.div>
                 </div>
 
             </div>{/* Main Content Area */}
-            <div className="relative max-w-7xl mx-auto min-h-[4000px] flex">
+            <div className="relative max-w-7xl mx-auto flex">
 
 
 
@@ -161,11 +161,11 @@ export default function ExperienceSection() {
                         />
                     </div>
 
-                    <div className="w-full flex flex-col gap-[60vh] md:gap-[80vh] pl-[60px] md:pl-0 z-10 pt-20 pb-40">
+                    <div className="w-full flex flex-col gap-[35vh] md:gap-[45vh] pl-[60px] md:pl-0 z-30 pt-20 pb-[90vh]">
                         {experiences.map((exp, index) => {
                             const isEven = index % 2 === 0;
                             return (
-                                <div key={index} className={`relative w-full md:w-1/2 ${isEven ? "md:ml-auto md:pl-24" : "md:mr-auto md:pr-24"} group`}>
+                                <div key={exp.period} className={`relative w-full md:w-1/2 ${isEven ? "md:ml-auto md:pl-24" : "md:mr-auto md:pr-24"} group`}>
 
                                     {/* Timeline Dot (Target Focus Style) */}
                                     <motion.div
@@ -179,7 +179,7 @@ export default function ExperienceSection() {
                                         `}
                                     >
                                         {/* Outer Pulse Ring */}
-                                        <div className="absolute w-full h-full rounded-full border border-[#cced00] opacity-0 group-hover:opacity-100 animate-ping" />
+                                        <div className="absolute w-full h-full rounded-full border border-[#cced00] opacity-0 group-hover:opacity-100 motion-safe:animate-ping" />
                                         {/* Main Dot */}
                                         <div className="w-4 h-4 rounded-full bg-[#111] border-2 border-[#cced00] shadow-[0_0_10px_#cced00]" />
                                     </motion.div>
@@ -193,13 +193,13 @@ export default function ExperienceSection() {
                                         className={`flex flex-col relative ${isEven ? "items-start text-left" : "items-start text-left md:items-end md:text-right"}`}
                                     >
                                         {/* Ghost Index Number */}
-                                        <span className={`absolute -top-20 text-[10rem] font-bold opacity-[0.03] select-none leading-none pointer-events-none z-0 
+                                        <span aria-hidden="true" className={`absolute -top-20 text-[10rem] font-bold opacity-[0.03] select-none leading-none pointer-events-none z-0 
                                             -left-12 ${isEven ? "" : "md:left-auto md:-right-12"}
                                         `}>
                                             0{index + 1}
                                         </span>
 
-                                        <div className="relative z-10">
+                                        <div className="relative z-10 text-knockout">
                                             <h3 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight leading-none group-hover:text-[#cced00] transition-colors duration-300">
                                                 {exp.company}
                                             </h3>
@@ -218,9 +218,9 @@ export default function ExperienceSection() {
                                                             content.forEach(part => {
                                                                 if (typeof part === 'string') {
                                                                     const parts = part.split(new RegExp(`(${escapeRegExp(highlight)})`, 'gi'));
-                                                                    newContent.push(...parts.map(p =>
+                                                                    newContent.push(...parts.map((p, i) =>
                                                                         p.toLowerCase() === highlight.toLowerCase()
-                                                                            ? <span key={Math.random()} className="font-serif italic opacity-100">{p}</span>
+                                                                            ? <span key={`${highlight}-${i}`} className="font-serif italic opacity-100">{p}</span>
                                                                             : p
                                                                     ));
                                                                 } else {
