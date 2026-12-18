@@ -14,13 +14,15 @@ const ScrollStoryCard = () => {
 
     const scale = useTransform(scrollYProgress, [0, 1], [0.60, 1]);
     const y = useTransform(scrollYProgress, [0, 1], [100, 0]);
-    const borderRadius = useTransform(scrollYProgress, [0, 1], [40, 0]);
+    // --corner-scale is 1, or Apple's 1.5287 where the browser draws continuous corners (globals.css).
+    const borderRadius = useTransform(scrollYProgress, [0, 1], [40, 0], { clamp: true });
+    const radius = useTransform(borderRadius, (r) => `calc(${r}px * var(--corner-scale, 1))`);
 
     return (
         <div ref={containerRef} className="w-full mt-20">
             <motion.div
-                style={{ scale, y, borderRadius }}
-                className="w-full overflow-hidden"
+                style={{ scale, y, borderRadius: radius }}
+                className="w-full overflow-hidden corner-continuous"
             >
                 <StorySection />
             </motion.div>
@@ -80,11 +82,20 @@ export default function Overlay() {
                         <MaskedText as="span" className="text-xl md:text-2xl font-medium text-white/80 mb-10 tracking-wide justify-center">
                             Hi! I’m Yash
                         </MaskedText>
-                        <MaskedText as="span" className="text-6xl md:text-[5rem] lg:text-[7rem] font-bold text-white leading-[1.0] tracking-tight justify-center">
+                        {/* Fluid size so the longest line ("& AI Builder.") fits a phone without wrapping */}
+                        <MaskedText as="span" className="text-[clamp(2.75rem,11vw,7rem)] font-bold text-white leading-[1.0] tracking-tight justify-center">
                             Full-Stack
                         </MaskedText>
-                        <MaskedText as="span" className="text-6xl md:text-[5rem] lg:text-[7rem] font-light text-white leading-[1.0] tracking-tight italic font-serif justify-center">
-                            Developer.
+                        <MaskedText as="span" className="text-[clamp(2.75rem,11vw,7rem)] font-light text-white leading-[1.0] tracking-tight italic font-serif justify-center">
+                            Developer
+                        </MaskedText>
+                        <MaskedText
+                            as="span"
+                            className="text-[clamp(2.75rem,11vw,7rem)] font-bold text-white leading-[1.0] tracking-tight justify-center"
+                            specialWords={["&"]}
+                            specialClass="font-serif italic font-light text-[#cced00]"
+                        >
+                            & AI Builder.
                         </MaskedText>
                     </h1>
                     <div className="absolute bottom-12 left-1/2 -translate-x-1/2" aria-hidden="true">
@@ -153,7 +164,7 @@ export default function Overlay() {
                     </div>
 
                     {/* Bottom Layout: Scroll Text, Line, Story Text */}
-                    <div className="w-full max-w-[1400px] px-10 mt-20 flex flex-col gap-10">
+                    <div className="w-full max-w-[1400px] mx-auto px-10 mt-20 flex flex-col gap-10">
                         <div className="flex justify-between items-end text-black font-medium">
                             <div className="flex items-center gap-2">
                                 <ArrowDown className="motion-safe:animate-bounce" size={20} aria-hidden="true" />

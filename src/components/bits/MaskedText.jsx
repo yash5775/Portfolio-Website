@@ -17,13 +17,15 @@ export default function MaskedText({ as: Tag = "div", children, className = "", 
     const words = text.split(" ");
 
     return (
-        <Tag ref={ref} className={`${className} flex flex-wrap overflow-hidden`}>
+        <Tag ref={ref} className={`${className} flex flex-wrap`}>
             {words.map((word, index) => {
                 // Words containing a special word (so "Workers." matches "Workers") get specialClass.
                 const isSpecial = specialWords.some(special => word.includes(special));
 
+                // Clip top and bottom only (for the slide-up), not the sides: italic letters lean
+                // past their box and overflow-hidden cut off their last letter ("Develope|r").
                 return (
-                    <span key={index} className="overflow-hidden relative inline-flex mr-[0.2em] pb-[0.1em] -mb-[0.1em]">
+                    <span key={index} className="[clip-path:inset(0_-0.4em)] relative inline-flex mr-[0.2em] pb-[0.1em] -mb-[0.1em]">
                         <motion.span
                             custom={index}
                             variants={animation}

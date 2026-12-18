@@ -14,7 +14,7 @@ const RevealedText = ({ as: Tag = "p", text, className, specialWords = [], speci
             {words.map((word, i) => {
                 const isSpecial = specialWords.some(special => word.includes(special));
                 return (
-                    <span key={i} className="inline-block overflow-hidden mr-[0.25em] align-top">
+                    <span key={i} className="inline-block [clip-path:inset(0_-0.4em)] mr-[0.25em] align-top">
                         <motion.span
                             className={`inline-block origin-bottom ${isSpecial ? specialClass : ""}`}
                             initial={{ y: "100%", rotateX: -15, opacity: 0 }}
@@ -46,7 +46,7 @@ const Counter = ({ value, label }) => {
 
 export default function ProfileAboutSection() {
     return (
-        <div className="w-full flex flex-col items-center relative z-20 pb-20">
+        <div className="w-full flex flex-col items-center relative z-40 pb-20">
 
             <div className="w-full max-w-[1400px] px-6 md:px-12 lg:px-24">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 mb-16 lg:mb-24">

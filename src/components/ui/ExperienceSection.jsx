@@ -2,6 +2,14 @@
 
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
+import { useScaledRoute } from '@/lib/useScaledRoute';
+
+// The curvy line's route on a 1000 x 3000 grid, as two cubic curves:
+// top-left -> right -> back left -> bottom-right.
+const EXPERIENCE_SEGMENTS = [
+    [[-15, 0], [400, 600], [700, 1000], [200, 1500]],
+    [[200, 1500], [-300, 2000], [500, 2400], [1000, 3000]],
+];
 
 const experiences = [
     {
@@ -44,15 +52,15 @@ export default function ExperienceSection() {
 
     // Curvy string animation - draws itself as you scroll
     const pathLength = useTransform(scrollYProgress, [0, 0.8], [0, 1]);
+    const { svgRef, d, drawn } = useScaledRoute(EXPERIENCE_SEGMENTS, 1000, 3000, pathLength);
 
     // Timeline animation - exact sync with scroll
     const scaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
     const sparkTop = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
-    // Dark-to-white fade into the footer. It starts once the last entry has scrolled away
-    // (the bottom padding below the entries gives it room), so no entry sits on a half-faded background.
-    const backgroundColor = useTransform(scrollYProgress, [0.86, 1], ["#151515", "#ffffff"]);
-    const textColor = useTransform(scrollYProgress, [0.9, 0.96], ["#ffffff", "#000000"]);
+    // Dark-to-white fade into the footer
+    const backgroundColor = useTransform(scrollYProgress, [0.6, 0.9], ["#151515", "#ffffff"]);
+    const textColor = useTransform(scrollYProgress, [0.7, 0.8], ["#ffffff", "#000000"]);
 
     return (
         <motion.section
@@ -63,16 +71,18 @@ export default function ExperienceSection() {
 
             {/* 1. The Curvy Line (Background) - Full Screen Width - Extended into Footer */}
             <div aria-hidden="true" className="absolute top-0 left-0 w-full h-[115%] pointer-events-none z-[25] overflow-hidden">
-                <svg width="100%" height="100%" viewBox="0 0 1000 3000" preserveAspectRatio="none">
-                    <motion.path
-                        d="M -15 0 C 400 600, 700 1000, 200 1500 S 500 2400, 1000 3000"
-                        stroke="#cced00"
-                        strokeWidth="12"
-                        strokeLinecap="round"
-                        fill="none"
-                        style={{ pathLength }}
-                        className="drop-shadow-[0_0_15px_rgba(204,237,0,0.4)] opacity-80"
-                    />
+                <svg ref={svgRef} width="100%" height="100%">
+                    {d && (
+                        <motion.path
+                            d={d}
+                            stroke="#cced00"
+                            strokeWidth="12"
+                            strokeLinecap="round"
+                            fill="none"
+                            style={{ pathLength: drawn }}
+                            className="drop-shadow-[0_0_15px_rgba(204,237,0,0.4)] opacity-80 [stroke-width:8px] md:[stroke-width:12px]"
+                        />
+                    )}
                 </svg>
             </div>
 
@@ -140,7 +150,7 @@ export default function ExperienceSection() {
                 </div>
 
             </div>{/* Main Content Area */}
-            <div className="relative max-w-7xl mx-auto flex">
+            <div className="relative max-w-7xl mx-auto min-h-[4000px] flex">
 
 
 
@@ -161,7 +171,7 @@ export default function ExperienceSection() {
                         />
                     </div>
 
-                    <div className="w-full flex flex-col gap-[35vh] md:gap-[45vh] pl-[60px] md:pl-0 z-30 pt-20 pb-[90vh]">
+                    <div className="w-full flex flex-col gap-[60vh] md:gap-[80vh] pl-[60px] md:pl-0 z-30 pt-20 pb-40">
                         {experiences.map((exp, index) => {
                             const isEven = index % 2 === 0;
                             return (
