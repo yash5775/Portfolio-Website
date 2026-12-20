@@ -10,6 +10,9 @@ import { Moon, Sun } from 'lucide-react';
 const STORAGE_KEY = 'theme';
 const LIGHT_QUERY = '(prefers-color-scheme: light)';
 
+// The reveal now playing, if any (see toggle).
+let activeReveal = null;
+
 function appearance() {
     const chosen = document.documentElement.dataset.theme;
     if (chosen === 'light' || chosen === 'dark') return chosen;
@@ -28,19 +31,53 @@ export default function ThemeToggle() {
         return () => media.removeEventListener('change', onSystemChange);
     }, []);
 
-    const toggle = () => {
+    const toggle = (event) => {
+        const root = document.documentElement;
         const next = appearance() === 'light' ? 'dark' : 'light';
         const apply = () => {
-            document.documentElement.dataset.theme = next;
+            root.dataset.theme = next;
             try { localStorage.setItem(STORAGE_KEY, next); } catch { /* private mode: still switches */ }
             flushSync(() => setTheme(next));
         };
-        // Crossfade the whole page between the two appearances (the browser's default 0.25s
-        // fade), instead of every colour jumping at once. Instant with reduced motion, or where
-        // view transitions aren't supported.
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (document.startViewTransition && !reduceMotion) document.startViewTransition(apply);
-        else apply();
+
+        // No view transitions (older browsers): switch at once.
+        if (!document.startViewTransition) {
+            apply();
+            return;
+        }
+        // Reduced motion: no moving edge, just the browser's default crossfade (0.25s), so the
+        // brightness still eases instead of jumping.
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.startViewTransition(apply);
+            return;
+        }
+
+        // The new appearance grows as a circle from where the button was pressed (its centre when
+        // pressed with the keyboard) until it covers the screen, the same in both directions.
+        const button = event.currentTarget.getBoundingClientRect();
+        const pointer = event.detail > 0;
+        const x = pointer ? event.clientX : button.left + button.width / 2;
+        const y = pointer ? event.clientY : button.top + button.height / 2;
+        const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+        // data-theme-reveal turns off the default crossfade for this transition (globals.css).
+        root.dataset.themeReveal = '';
+        const transition = document.startViewTransition(apply);
+        activeReveal = transition;
+        transition.ready
+            .then(() => {
+                root.animate(
+                    { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+                    // Timing measured from the reference recording: 425ms, ease-out on the radius.
+                    { duration: 425, easing: 'ease-out', pseudoElement: '::view-transition-new(root)' },
+                );
+            })
+            .catch(() => { /* skipped, e.g. by a second press: the page has already switched */ });
+        // A second press mid-reveal starts a new one; only the latest may clear the attribute.
+        const done = () => {
+            if (activeReveal === transition) delete root.dataset.themeReveal;
+        };
+        transition.finished.then(done, done);
     };
 
     return (

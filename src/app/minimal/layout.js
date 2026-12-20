@@ -6,6 +6,7 @@ import AppleMotion from '@/components/minimal/AppleMotion';
 import AppleNav from '@/components/minimal/AppleNav';
 import AppleFooter from '@/components/minimal/AppleFooter';
 import ContactSection from '@/components/minimal/ContactSection';
+import FollowAppearance from '@/components/minimal/FollowAppearance';
 
 const siteTitle = 'Yash Chaniyara | Full-Stack Developer';
 const siteDescription = 'Full-stack developer at FewTone in Ahmedabad, primary developer of three marketplace and directory products. Strongest on the backend: PostgreSQL, payments and Cloudflare Workers.';
@@ -45,6 +46,7 @@ export default function MinimalLayout({ children }) {
         <>
             <ContinuousCorners />
             <RememberStyle style="minimal" />
+            <FollowAppearance />
             <AppleMotion>
                 <div className="apple-site">
                     {/* Without JavaScript nothing would fade in, so show everything. */}

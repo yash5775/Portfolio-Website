@@ -14,42 +14,40 @@ earlier freelance websites, each with its own case study.
 - Tailwind CSS 4
 - Framer Motion for animation, Lenis for smooth scrolling (Motion style)
 - lucide-react icons, Geist fonts
-- npm workspaces and [Turborepo](https://turborepo.com)
 - Hosted on Vercel
 
-## How the repository is laid out
+## How the code is laid out
 
-A monorepo holding the site's two styles as separate Next.js apps, so changes to one can't reach
-the other:
+One Next.js app, one site, in two styles:
 
-| Folder | What it is | URL |
+| Style | What it is | URL |
 | --- | --- | --- |
-| `apps/web` | The Motion style: hero video, light/dark switch, custom cursor. It also serves the domain | [yash.plyxs.in/motion](https://yash.plyxs.in/motion) |
-| `apps/apple` | The Minimal style, after apple.com, not indexed by search engines | [yash.plyxs.in/minimal](https://yash.plyxs.in/minimal) |
-| `packages/shared` | The project data both sites show (`src/projects.js`) | — |
+| Motion | Hero video, light/dark switch, custom cursor, grain | [yash.plyxs.in/motion](https://yash.plyxs.in/motion) |
+| Minimal | After apple.com, not indexed by search engines | [yash.plyxs.in/minimal](https://yash.plyxs.in/minimal) |
 
-Each app has its own layout, CSS, components and `public/` folder. The only thing they share is the
-project data.
+Each style has its own layout, CSS and components, so a change to one can't reach the other. They
+share the project data, the `public/` folder and the root layout.
 
 ```
-apps/
-  web/src/
-    app/motion/              Motion pages (served under /motion)
-    app/                     Root layout, sitemap.js, robots.js, manifest.js, not-found.js
-    components/ui/           Sections, navbar, preloader, cursor, theme toggle
-    components/case-study/   Pieces of the /motion/work/<slug> case studies
-    components/bits/         Small effects: hero video, masked text, continuous corners
-    lib/site.js              Site URL, contact links, the styles' paths (pagePath)
-  apple/src/
-    app/                     Minimal pages and apple.css (served under /minimal)
-    components/apple/        Nav, footer, animations, page text (content.js)
-packages/
-  shared/src/projects.js     Every project, used by both sites
+src/
+  app/
+    layout.js                Root layout: <html>, fonts, icons, light/dark script. No CSS
+    motion/                  Motion pages, layout.js and globals.css (served under /motion)
+    minimal/                 Minimal pages, layout.js, globals.css and minimal.css (under /minimal)
+    not-found.js             404 page for both styles, with its own inline styles
+    sitemap.js, robots.js, manifest.js
+  components/
+    ui/, bits/, case-study/  Motion: sections, navbar, preloader, cursor, small effects
+    minimal/                 Minimal: nav, footer, animations, page text (content.js)
+    RememberStyle.jsx        Remembers which style the visitor opened last
+  data/projects.js           Every project, used by both styles
+  lib/site.js                Site URL, contact links, Motion's paths (pagePath)
+public/                      Images, project mockups, icons, the hero video and the resume PDF
 ```
 
 ## Pages
 
-**Motion (`apps/web`, under `/motion`)**
+**Motion (under `/motion`)**
 
 | Page | What's on it |
 | --- | --- |
@@ -62,7 +60,7 @@ packages/
 
 It also has a loading screen, a custom cursor, a grain overlay and a light/dark switch.
 
-**Minimal (`apps/apple`, under `/minimal`)**
+**Minimal (under `/minimal`)**
 
 The sections follow apple.com rather than copying the Motion style.
 
@@ -89,13 +87,13 @@ The sections follow apple.com rather than copying the Motion style.
 
 ### Adding or editing a project
 
-Everything about a project lives in `packages/shared/src/projects.js`, so both sites, their case
-studies and the sitemap pick it up from one place. The comment at the top of that file lists every
+Everything about a project lives in `src/data/projects.js`, so both styles, their project pages
+and the sitemap pick it up from one place. The comment at the top of that file lists every
 field (slug, colours, tagline, role, platforms, overview, metrics, features, challenges, flows and
 stack). Leave a list empty when it doesn't apply, and the pages leave that part out. Set
 `featured: true` to show it on the home pages.
 
-The project's picture goes in **both** apps' `public/` folders, at the path given in `image`.
+The project's picture goes in `public/`, at the path given in `image`.
 
 ## Getting started
 
@@ -106,16 +104,16 @@ npm install
 npm run dev
 ```
 
-`npm run dev` starts both apps. Open [localhost:3000](http://localhost:3000), as on the live
-domain: Motion is at [localhost:3000/motion](http://localhost:3000/motion), and Minimal at
-[localhost:3000/minimal](http://localhost:3000/minimal), passed on to its own dev server
-([localhost:3001/minimal](http://localhost:3001/minimal)).
+Open [localhost:3000](http://localhost:3000): Motion is at
+[localhost:3000/motion](http://localhost:3000/motion) and Minimal at
+[localhost:3000/minimal](http://localhost:3000/minimal).
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Start both sites (`npm run dev:web` or `npm run dev:apple` for one) |
-| `npm run build` | Build both for production (`build:web` or `build:apple` for one) |
-| `npm run lint` | Run ESLint on both |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
 
 `.npmrc` sets `legacy-peer-deps`, which the Lenis package needs to install with React 19.
 
@@ -126,50 +124,42 @@ domain: Motion is at [localhost:3000/motion](http://localhost:3000/motion), and 
 - Structured data (JSON-LD): Person and WebSite on every page, linking the LinkedIn and GitHub
   profiles, plus ProfilePage, CollectionPage, CreativeWork, ContactPage and BreadcrumbList where
   they fit.
-- `apps/web` generates `sitemap.xml`, `robots.txt` and a web app manifest.
+- `src/app` generates `sitemap.xml` (Motion's pages), `robots.txt` and a web app manifest.
 - The Minimal style is `noindex`, and its canonical URLs point at the matching Motion pages, so
   search engines only index one copy.
 - The site is also served at [yash-chaniyara.vercel.app](https://yash-chaniyara.vercel.app); its
   canonical URLs point search engines at yash.plyxs.in.
-- The domain is written in four places: `apps/web/src/lib/site.js`, `apps/web/src/app/layout.js`,
-  `apps/web/src/app/robots.js` and `apps/apple/src/app/layout.js`. Change all four if it moves.
+- The domain is written in four places: `src/lib/site.js`, `src/app/layout.js`,
+  `src/app/motion/layout.js` and `src/app/robots.js`. Change all four if it moves.
 
 ## How the two styles work
 
 **Which style opens.** yash.plyxs.in opens the style the visitor opened last, or Motion on a first
-visit. A temporary redirect in `apps/web/next.config.mjs` reads the `site-style` cookie, which each
-style sets when one of its pages opens (`RememberStyle.jsx` in each app). To make Minimal the first
-visit's style, change the last `source: '/'` redirect there.
+visit. A temporary redirect in `next.config.mjs` reads the `site-style` cookie, which each style's
+layout sets when one of its pages opens (`RememberStyle.jsx`). To make Minimal the first visit's
+style, change the last `source: '/'` redirect there.
 
 **Switching.** Each footer has a link to the same page in the other style ("Switch to Minimal",
 "Switch to Motion"). Where the other style has no such page, it goes to the nearest one: Motion's
 Stack opens Minimal's About, and Minimal's Compare opens Motion's Work.
 
-**Serving.** `apps/web` serves the domain. Its pages live in `src/app/motion`, and links to them are
-written with `pagePath('/work')` from `src/lib/site.js`. The resume, icons, `robots.txt` and the
-sitemap stay at the root. The Minimal app is built with `basePath: '/minimal'`, and `apps/web`
-passes every `/minimal` request on to it (a Next.js
-[multi-zone](https://nextjs.org/docs/app/guides/multi-zones) rewrite), reading its address from the
-`APPLE_ORIGIN` environment variable at build time. Without `APPLE_ORIGIN`, Motion works as usual and
-`/minimal` returns a 404.
+**Keeping the styles apart.** The root layout loads no CSS; each style's layout loads its own. So
+a page carries only its style's CSS. For the same reason, links between the styles are plain `<a>`
+links (a full page load), never `next/link`, and `app/not-found.js` keeps its styles inline: CSS
+imported there would load on every page.
 
-Inside `apps/apple`, `next/link` adds the `/minimal` by itself, so page links are written without
-it (`href="/work"`). Images and plain `<a>` links to files need it written out: use
-`asset('/path')` from `src/components/apple/content.js`.
+**Paths.** Motion's links are written with `pagePath('/work')` from `src/lib/site.js`, Minimal's with
+`minimalPath('/work')` from `src/components/minimal/content.js`. The resume, icons, `robots.txt` and
+the sitemap stay at the root.
 
 **Old addresses.** Links from before the styles had names (`/work`, `/work/<slug>`, `/about`,
 `/stack`, `/contact`, and everything under `/2`) redirect permanently to their new place.
 
-**Renaming a style.** Its path is written in `apps/web/next.config.mjs`, `apps/web/src/lib/site.js`,
-`apps/apple/next.config.mjs` and `apps/apple/src/components/apple/content.js`; Motion's is also the
-`src/app/motion` folder name. Keep a redirect from the old name.
+**Renaming a style.** Its path is its folder name in `src/app`, and is also written in
+`next.config.mjs`, `src/lib/site.js` and `src/components/minimal/content.js`. Keep a redirect from the
+old name.
 
 ## Deploying on Vercel
 
-Two Vercel projects, both connected to this repository:
-
-1. **The existing project** (yash.plyxs.in): Settings → Build and Deployment → Root Directory: `apps/web`.
-   Add the environment variable `APPLE_ORIGIN` = the Minimal project's address
-   (for example `https://yash-minimal.vercel.app`), then redeploy.
-2. **A new project** for the Minimal style: Root Directory `apps/apple`. Its own address redirects
-   to `/minimal`.
+One Vercel project, connected to this repository, builds the whole site from the repository root
+with the default Next.js settings. Every push to `main` deploys to yash.plyxs.in.

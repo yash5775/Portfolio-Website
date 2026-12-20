@@ -104,6 +104,15 @@
   --footer: #151515;
 }
 
+/* Switching appearance with the header button (ThemeToggle.jsx): the new appearance grows as a
+   circle over the old one, so the default crossfade is turned off and both snapshots stay fully
+   opaque. The circle itself is animated from ThemeToggle.jsx, which knows where it starts. */
+:root[data-theme-reveal]::view-transition-old(root),
+:root[data-theme-reveal]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 /* Utility names for the colours above: bg-page, text-ink/60, border-accent/30 and so on. */
 @theme inline {
   --color-page: var(--page);
