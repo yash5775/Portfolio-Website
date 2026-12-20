@@ -9,7 +9,7 @@ import PillLink from '@/components/bits/PillLink';
 import JsonLd from '@/components/JsonLd';
 import CaseHeroImage from '@/components/case-study/CaseHeroImage';
 import FlowDiagram from '@/components/case-study/FlowDiagram';
-import { SITE_NAME, SITE_URL, projectPath } from '@/lib/site';
+import { SITE_NAME, SITE_URL, pagePath, projectPath } from '@/lib/site';
 import { displayLink, figuresAsOf, getNeighbours, getProject, liveLink, projects, stackLayers } from '@portfolio/shared/projects';
 
 // One case study per project, built at build time from packages/shared/src/projects.js.
@@ -94,8 +94,8 @@ export default async function CaseStudyPage({ params }) {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-                { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE_URL}/work` },
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}${pagePath()}` },
+                { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE_URL}${pagePath('/work')}` },
                 { '@type': 'ListItem', position: 3, name: project.title, item: `${SITE_URL}${projectPath(project)}` },
             ],
         },
@@ -111,7 +111,7 @@ export default async function CaseStudyPage({ params }) {
                 <header className={`${PAGE} pt-32 md:pt-40`}>
                     <nav aria-label="Breadcrumb">
                         <ol className={`${LABEL} flex flex-wrap items-center gap-2 text-ink/60`}>
-                            <li><Link href="/work" className="hover:text-ink transition-colors">Work</Link></li>
+                            <li><Link href={pagePath('/work')} className="hover:text-ink transition-colors">Work</Link></li>
                             <li aria-hidden="true">/</li>
                             <li aria-current="page" className="text-ink">{project.title}</li>
                         </ol>
@@ -285,7 +285,7 @@ export default async function CaseStudyPage({ params }) {
                                 </span>
                             ))}
                         </div>
-                        <Link href="/stack" className="group mt-10 inline-flex items-center gap-2 text-lg font-medium text-ink/70 hover:text-ink transition-colors">
+                        <Link href={pagePath('/stack')} className="group mt-10 inline-flex items-center gap-2 text-lg font-medium text-ink/70 hover:text-ink transition-colors">
                             Everything I work with
                             <ArrowUpRight size={20} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                         </Link>
@@ -315,7 +315,7 @@ export default async function CaseStudyPage({ params }) {
                     </div>
                 </Link>
                 <div className={`${PAGE} pb-20 md:pb-28`}>
-                    <Link href="/work" className="group inline-flex items-center gap-2 text-lg font-medium text-ink/70 hover:text-ink transition-colors">
+                    <Link href={pagePath('/work')} className="group inline-flex items-center gap-2 text-lg font-medium text-ink/70 hover:text-ink transition-colors">
                         <span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-x-1">←</span>
                         All projects
                     </Link>

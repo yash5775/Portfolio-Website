@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { featuredProjects } from '@portfolio/shared/projects';
-import { CLASSIC_URL, EMAIL, GITHUB, INSTAGRAM, LINKEDIN, PHONE_DISPLAY, PHONE_LINK, RESUME_URL, WHATSAPP, projectHref } from './content';
+import StyleSwitch from './StyleSwitch';
+import { EMAIL, GITHUB, INSTAGRAM, LINKEDIN, PHONE_DISPLAY, PHONE_LINK, RESUME_URL, WHATSAPP, projectHref } from './content';
 
 const columns = [
     {
@@ -34,8 +35,8 @@ const columns = [
         ],
     },
     {
-        title: 'This site',
-        links: [{ name: 'Classic version', href: CLASSIC_URL, otherSite: true }],
+        title: 'Style',
+        links: [{ name: 'Switch to Motion', styleSwitch: true }],
     },
 ];
 
@@ -58,8 +59,8 @@ export default function AppleFooter() {
                                                 {link.name}
                                                 <span className="sr-only"> (opens in a new tab)</span>
                                             </a>
-                                        ) : link.otherSite ? (
-                                            <a href={link.href} className={linkClass}>{link.name}</a>
+                                        ) : link.styleSwitch ? (
+                                            <StyleSwitch className={linkClass} />
                                         ) : link.href.startsWith('/') ? (
                                             <Link href={link.href} className={linkClass}>{link.name}</Link>
                                         ) : (

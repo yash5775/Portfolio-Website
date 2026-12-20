@@ -1,7 +1,7 @@
 import Arrive from '@/components/apple/Arrive';
 import CompareBrowser from '@/components/apple/CompareBrowser';
 import { Breadcrumb } from '@/components/apple/bits';
-import { asset } from '@/components/apple/content';
+import { asset, motionPathFor } from '@/components/apple/content';
 import { figuresAsOf } from '@portfolio/shared/projects';
 
 const title = 'Compare projects | Yash Chaniyara';
@@ -12,8 +12,8 @@ const images = [{ url: asset('/opengraph-image.png'), alt: 'Yash Chaniyara, full
 export const metadata = {
     title,
     description,
-    // There's no compare page on the classic site; its Work page is the nearest.
-    alternates: { canonical: '/work' },
+    // The Motion style has no compare page; its Work page is the nearest.
+    alternates: { canonical: motionPathFor('/compare') },
     openGraph: { title, description, images, siteName: 'Yash Chaniyara', locale: 'en_US', type: 'website' },
     twitter: { card: 'summary_large_image', title, description, images },
 };

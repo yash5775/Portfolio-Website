@@ -1,5 +1,5 @@
-/* Apple-style version of the site, served under /2. This is its own app (apps/apple), so none
-   of these rules reach the classic site (apps/web). Rules stay scoped to .apple-site anyway.
+/* The site's Minimal style, served under /minimal. This is its own app (apps/apple), so none
+   of these rules reach the Motion style (apps/web). Rules stay scoped to .apple-site anyway.
 
    Colours are apple.com's, in light and dark, following the visitor's system setting.
    Contrast of the secondary text: #6e6e73 is 5.1:1 on white and 4.7:1 on #f5f5f7;

@@ -6,7 +6,7 @@ import LocalNav from '@/components/apple/LocalNav';
 import Highlights from '@/components/apple/Highlights';
 import { Breadcrumb, ProjectPicture } from '@/components/apple/bits';
 import { MoreLink } from '@/components/apple/links';
-import { asset, projectHref, specsHref } from '@/components/apple/content';
+import { asset, motionPathFor, projectHref, specsHref } from '@/components/apple/content';
 import { displayLink, getProject, liveLink, projects } from '@portfolio/shared/projects';
 
 // A product page for each project, built at build time. Any other slug is a 404.
@@ -26,8 +26,8 @@ export async function generateMetadata({ params }) {
     return {
         title,
         description,
-        // The classic site's page for the same project; this version isn't indexed (layout.js).
-        alternates: { canonical: projectHref(project) },
+        // The Motion style's page for the same project; this style isn't indexed (layout.js).
+        alternates: { canonical: motionPathFor(projectHref(project)) },
         openGraph: { title, description, images, siteName: 'Yash Chaniyara', locale: 'en_US', type: 'article' },
         twitter: { card: 'summary_large_image', title, description, images },
     };

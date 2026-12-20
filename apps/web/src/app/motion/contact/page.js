@@ -4,7 +4,7 @@ import LargeFooter from '@/components/ui/LargeFooter';
 import MaskedText from '@/components/bits/MaskedText';
 import LocalTime from '@/components/bits/LocalTime';
 import JsonLd from '@/components/JsonLd';
-import { EMAIL, GITHUB, LINKEDIN, PHONE_DISPLAY, PHONE_LINK, RESUME_URL, SITE_NAME, SITE_URL, WHATSAPP } from '@/lib/site';
+import { EMAIL, GITHUB, LINKEDIN, PHONE_DISPLAY, PHONE_LINK, RESUME_URL, SITE_NAME, SITE_URL, WHATSAPP, pagePath } from '@/lib/site';
 
 const title = 'Contact';
 const description = 'Get in touch with Yash Chaniyara, a full-stack developer in Ahmedabad, India, by email, WhatsApp, phone, LinkedIn or GitHub.';
@@ -12,8 +12,8 @@ const description = 'Get in touch with Yash Chaniyara, a full-stack developer in
 export const metadata = {
     title,
     description,
-    alternates: { canonical: '/contact' },
-    openGraph: { title: `${title} | ${SITE_NAME}`, description, url: '/contact', siteName: SITE_NAME, locale: 'en_US', images: ['/opengraph-image.png'], type: 'website' },
+    alternates: { canonical: pagePath('/contact') },
+    openGraph: { title: `${title} | ${SITE_NAME}`, description, url: pagePath('/contact'), siteName: SITE_NAME, locale: 'en_US', images: ['/opengraph-image.png'], type: 'website' },
     twitter: { card: 'summary_large_image', title: `${title} | ${SITE_NAME}`, description, images: ['/opengraph-image.png'] },
 };
 
@@ -38,7 +38,7 @@ const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
     name: `${title} | ${SITE_NAME}`,
-    url: `${SITE_URL}/contact`,
+    url: `${SITE_URL}${pagePath('/contact')}`,
     description,
     mainEntity: { '@id': `${SITE_URL}/#person` },
 };

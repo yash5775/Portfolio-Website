@@ -3,6 +3,7 @@
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { pagePath } from '@/lib/site';
 import { useLenis } from '@studio-freight/react-lenis';
 import RollingText from './RollingText';
 import ThemeToggle from './ThemeToggle';
@@ -64,10 +65,10 @@ export default function Navbar() {
     const showButton = isMobile || isScrolled || isOpen;
 
     const navItems = [
-        { title: 'Home', href: '/' },
-        { title: 'About', href: '/about' },
-        { title: 'Work', href: '/work' },
-        { title: 'Contact', href: '/contact' }
+        { title: 'Home', href: pagePath() },
+        { title: 'About', href: pagePath('/about') },
+        { title: 'Work', href: pagePath('/work') },
+        { title: 'Contact', href: pagePath('/contact') }
     ];
 
     const handleMobileClick = () => {
@@ -81,7 +82,7 @@ export default function Navbar() {
                 {/* Logo. The header scrolls away with the hero, so it only ever sits on the hero video
                     (home) or the top of the page; text-ink is white in dark mode and black in light. */}
                 <div className="pointer-events-auto text-ink">
-                    <Link href="/" className="text-xl font-medium tracking-tight font-sans relative z-50">
+                    <Link href={pagePath()} className="text-xl font-medium tracking-tight font-sans relative z-50">
                         YASH.
                     </Link>
                 </div>

@@ -3,7 +3,7 @@ import Navbar from '@/components/ui/Navbar';
 import LargeFooter from '@/components/ui/LargeFooter';
 import MaskedText from '@/components/bits/MaskedText';
 import JsonLd from '@/components/JsonLd';
-import { SITE_NAME, SITE_URL, projectPath } from '@/lib/site';
+import { SITE_NAME, SITE_URL, pagePath, projectPath } from '@/lib/site';
 import { siteStack, stackGroups } from '@/lib/stack';
 
 const title = 'Stack';
@@ -12,8 +12,8 @@ const description = 'The languages, frameworks, databases and platforms Yash Cha
 export const metadata = {
     title,
     description,
-    alternates: { canonical: '/stack' },
-    openGraph: { title: `${title} | ${SITE_NAME}`, description, url: '/stack', siteName: SITE_NAME, locale: 'en_US', images: ['/opengraph-image.png'], type: 'website' },
+    alternates: { canonical: pagePath('/stack') },
+    openGraph: { title: `${title} | ${SITE_NAME}`, description, url: pagePath('/stack'), siteName: SITE_NAME, locale: 'en_US', images: ['/opengraph-image.png'], type: 'website' },
     twitter: { card: 'summary_large_image', title: `${title} | ${SITE_NAME}`, description, images: ['/opengraph-image.png'] },
 };
 
@@ -25,7 +25,7 @@ const jsonLd = [
         '@context': 'https://schema.org',
         '@type': 'WebPage',
         name: `${title} | ${SITE_NAME}`,
-        url: `${SITE_URL}/stack`,
+        url: `${SITE_URL}${pagePath('/stack')}`,
         description,
         about: { '@id': `${SITE_URL}/#person` },
     },
@@ -33,8 +33,8 @@ const jsonLd = [
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-            { '@type': 'ListItem', position: 2, name: 'Stack', item: `${SITE_URL}/stack` },
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}${pagePath()}` },
+            { '@type': 'ListItem', position: 2, name: 'Stack', item: `${SITE_URL}${pagePath('/stack')}` },
         ],
     },
 ];

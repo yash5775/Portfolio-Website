@@ -2,6 +2,7 @@ import { Geist } from 'next/font/google';
 import './globals.css';
 import './apple.css';
 import ContinuousCorners from '@/components/ContinuousCorners';
+import RememberStyle from '@/components/RememberStyle';
 import AppleMotion from '@/components/apple/AppleMotion';
 import AppleNav from '@/components/apple/AppleNav';
 import AppleFooter from '@/components/apple/AppleFooter';
@@ -17,9 +18,9 @@ const geistSans = Geist({
 const siteTitle = 'Yash Chaniyara | Full-Stack Developer';
 const siteDescription = 'Full-stack developer at FewTone in Ahmedabad, primary developer of three marketplace and directory products. Strongest on the backend: PostgreSQL, payments and Cloudflare Workers.';
 
-// The Apple-style version of the site, a preview next to the classic one (apps/web), served
-// under /2. It isn't indexed: search engines keep showing the classic pages, which each page
-// here names as its canonical.
+// The site's Minimal style, next to the Motion style (apps/web), served under /minimal. It isn't
+// indexed: search engines keep showing the Motion pages, which each page here names as its
+// canonical (motionPathFor in content.js).
 export const metadata = {
     metadataBase: new URL('https://yash.plyxs.in'),
     title: siteTitle,
@@ -65,6 +66,7 @@ export default function AppleLayout({ children }) {
             </head>
             <body className={`${geistSans.variable} antialiased`} suppressHydrationWarning>
                 <ContinuousCorners />
+                <RememberStyle style="minimal" />
                 <AppleMotion>
                     <div className="apple-site">
                         {/* Without JavaScript nothing would fade in, so show everything. */}

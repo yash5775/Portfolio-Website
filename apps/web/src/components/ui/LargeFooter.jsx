@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { minimalPathFor, pagePath } from '@/lib/site';
 import { ArrowUpRight } from 'lucide-react';
 
 const TimeDisplay = () => {
@@ -28,6 +30,7 @@ const TimeDisplay = () => {
 };
 
 export default function LargeFooter() {
+    const pathname = usePathname();
     return (
         <footer className="relative w-full bg-footer text-inverse-ink pt-20 pb-8 px-6 md:px-12 overflow-hidden z-20 border-t border-inverse-ink/5">
 
@@ -70,19 +73,24 @@ export default function LargeFooter() {
                         <h3 className="text-inverse-ink/58 text-xs uppercase tracking-widest font-mono">Navigation</h3>
                         <div className="flex flex-col gap-4">
                             {[
-                                { name: 'Home', href: '/' },
-                                { name: 'About', href: '/about' },
-                                { name: 'Work', href: '/work' },
-                                { name: 'Stack', href: '/stack' },
-                                { name: 'Contact', href: '/contact' }
-                            ].map((link) => (
-                                <Link key={link.name} href={link.href} className="group w-fit">
-                                    <span className="text-lg font-light text-inverse-ink/93 relative inline-block">
-                                        {link.name}
-                                        <span className="absolute bottom-0 left-0 w-0 h-px bg-inverse-ink transition-all duration-300 group-hover:w-full" />
-                                    </span>
-                                </Link>
-                            ))}
+                                { name: 'Home', href: pagePath() },
+                                { name: 'About', href: pagePath('/about') },
+                                { name: 'Work', href: pagePath('/work') },
+                                { name: 'Stack', href: pagePath('/stack') },
+                                { name: 'Contact', href: pagePath('/contact') },
+                                // The same page in the site's other style, a separate app: a plain link.
+                                { name: 'Switch to Minimal', href: minimalPathFor(pathname), otherStyle: true }
+                            ].map((link) => {
+                                const LinkTag = link.otherStyle ? 'a' : Link;
+                                return (
+                                    <LinkTag key={link.name} href={link.href} className="group w-fit">
+                                        <span className="text-lg font-light text-inverse-ink/93 relative inline-block">
+                                            {link.name}
+                                            <span className="absolute bottom-0 left-0 w-0 h-px bg-inverse-ink transition-all duration-300 group-hover:w-full" />
+                                        </span>
+                                    </LinkTag>
+                                );
+                            })}
                         </div>
                     </div>
 

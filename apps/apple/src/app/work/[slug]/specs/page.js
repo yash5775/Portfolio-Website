@@ -4,7 +4,7 @@ import Reveal from '@/components/apple/Reveal';
 import LocalNav from '@/components/apple/LocalNav';
 import { Breadcrumb, SpecList, Specs } from '@/components/apple/bits';
 import { ExternalLink, MoreLink } from '@/components/apple/links';
-import { asset, projectHref, specsHref } from '@/components/apple/content';
+import { asset, motionPathFor, projectHref, specsHref } from '@/components/apple/content';
 import { displayLink, figuresAsOf, getProject, liveLink, projects, stackLayers } from '@portfolio/shared/projects';
 
 // apple.com's Tech Specs page, one per project.
@@ -24,8 +24,8 @@ export async function generateMetadata({ params }) {
     return {
         title,
         description,
-        // The classic site's page for the same project; this version isn't indexed (layout.js).
-        alternates: { canonical: projectHref(project) },
+        // The Motion style's page for the same project; this style isn't indexed (layout.js).
+        alternates: { canonical: motionPathFor(projectHref(project)) },
         openGraph: { title, description, images, siteName: 'Yash Chaniyara', locale: 'en_US', type: 'article' },
         twitter: { card: 'summary_large_image', title, description, images },
     };

@@ -8,13 +8,13 @@ import Highlights from '@/components/apple/Highlights';
 import { ProjectPicture } from '@/components/apple/bits';
 import { teaserRows } from '@/components/apple/compare';
 import { MoreLink } from '@/components/apple/links';
-import { RESUME_URL, asset, projectHref } from '@/components/apple/content';
+import { RESUME_URL, asset, motionPathFor, projectHref } from '@/components/apple/content';
 import { displayLink, featuredProjects, getProject, liveLink } from '@portfolio/shared/projects';
 
 export const metadata = {
     title: 'Yash Chaniyara | Full-Stack Developer',
     description: 'Full-stack developer at FewTone in Ahmedabad. Marketplace and directory products on web, iOS and Android: Anokhi Reet, Zoset, Explore AI Tools and Bricks.',
-    alternates: { canonical: '/' },
+    alternates: { canonical: motionPathFor('/') },
 };
 
 const SECTION = 'py-[100px] md:py-[140px]';

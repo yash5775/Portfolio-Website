@@ -8,7 +8,7 @@ import { ArrowUpRight } from 'lucide-react';
 import RollingText from './RollingText';
 import MaskedText from '../bits/MaskedText';
 import { featuredProjects as projects } from '@portfolio/shared/projects';
-import { projectPath } from '@/lib/site';
+import { pagePath, projectPath } from '@/lib/site';
 
 // From md the cards are 600px wide and 580px tall. In a window shorter than about 727px that
 // can't fit under the heading, so they narrow with the window height instead (never below 500px, where the longest title still fits on one line).
@@ -87,7 +87,7 @@ export default function ProjectsSection() {
                         <div className="text-center">
                             <h3 className="text-4xl md:text-6xl font-bold text-ink mb-6">See All<br />Projects</h3>
                             <Link
-                                href="/work"
+                                href={pagePath('/work')}
                                 className="group inline-block px-8 py-4 bg-[#cced00] text-black rounded-full font-bold uppercase tracking-widest hover:scale-105 transition-transform overflow-hidden"
                             >
                                 <RollingText>

@@ -1,5 +1,5 @@
 import JsonLd from '@/components/JsonLd';
-import { SITE_NAME, SITE_URL } from '@/lib/site';
+import { SITE_NAME, SITE_URL, pagePath } from '@/lib/site';
 
 // The page itself is a client component, so its metadata lives here.
 // Setting openGraph here replaces the root one, so the share image is listed again.
@@ -9,8 +9,8 @@ const description = "Experience, skills and education of Yash Chaniyara, a full-
 export const metadata = {
   title,
   description,
-  alternates: { canonical: '/about' },
-  openGraph: { title: `${title} | ${SITE_NAME}`, description, url: '/about', siteName: SITE_NAME, locale: 'en_US', images: ['/opengraph-image.png'], type: 'profile' },
+  alternates: { canonical: pagePath('/about') },
+  openGraph: { title: `${title} | ${SITE_NAME}`, description, url: pagePath('/about'), siteName: SITE_NAME, locale: 'en_US', images: ['/opengraph-image.png'], type: 'profile' },
   twitter: { card: 'summary_large_image', title: `${title} | ${SITE_NAME}`, description, images: ['/opengraph-image.png'] },
 };
 
@@ -18,8 +18,8 @@ export const metadata = {
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
-  '@id': `${SITE_URL}/about#page`,
-  url: `${SITE_URL}/about`,
+  '@id': `${SITE_URL}${pagePath('/about')}#page`,
+  url: `${SITE_URL}${pagePath('/about')}`,
   name: `${title} | ${SITE_NAME}`,
   description,
   mainEntity: { '@id': `${SITE_URL}/#person` },

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { pagePath } from '@/lib/site';
 import Navbar from '@/components/ui/Navbar';
 import MaskedText from '@/components/bits/MaskedText';
 
@@ -25,7 +26,7 @@ export default function NotFound() {
                 <p className="mt-8 max-w-xl text-xl text-ink/60">The page you were looking for doesn’t exist, or has moved.</p>
                 <div className="mt-10 flex flex-wrap gap-4">
                     <Link href="/" className="px-7 py-3.5 rounded-full bg-[#cced00] text-black font-medium text-lg hover:scale-105 transition-transform">Go home</Link>
-                    <Link href="/work" className="px-7 py-3.5 rounded-full border border-ink/20 text-ink font-medium text-lg hover:border-ink transition-colors">See the work</Link>
+                    <Link href={pagePath('/work')} className="px-7 py-3.5 rounded-full border border-ink/20 text-ink font-medium text-lg hover:border-ink transition-colors">See the work</Link>
                 </div>
             </div>
         </main>

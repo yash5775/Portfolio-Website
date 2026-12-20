@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
+import { pagePath, projectPath } from '@/lib/site';
 import Navbar from '@/components/ui/Navbar';
 import LargeFooter from '@/components/ui/LargeFooter';
 import MaskedText from '@/components/bits/MaskedText';
@@ -69,7 +70,7 @@ const ExperienceCard = ({ project }) => (
                     {project.category}{project.client ? " · Client project" : ""}
                 </span>
                 <h3 className="text-2xl md:text-3xl font-bold text-ink">
-                    <Link href={`/work/${project.slug}`} className="hover:text-accent transition-colors duration-300">{project.title}</Link>
+                    <Link href={projectPath(project)} className="hover:text-accent transition-colors duration-300">{project.title}</Link>
                 </h3>
             </div>
             {project.link && !project.hideLink && (
@@ -273,7 +274,7 @@ export default function AboutPage() {
                         ))}
                     </dl>
 
-                    <Link href="/stack" className="group mt-10 inline-flex items-center gap-2 text-lg font-medium text-ink/70 hover:text-ink transition-colors">
+                    <Link href={pagePath('/stack')} className="group mt-10 inline-flex items-center gap-2 text-lg font-medium text-ink/70 hover:text-ink transition-colors">
                         The whole stack, and where I used it
                         <ArrowUpRight size={20} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                     </Link>

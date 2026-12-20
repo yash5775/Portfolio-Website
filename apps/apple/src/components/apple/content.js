@@ -1,14 +1,28 @@
-// Text for the Apple-style version (/2). Projects, and every fact on the project pages, come from
-// the shared package (packages/shared/src/projects.js); the rest is copied from the classic site
-// (apps/web) so its files stay untouched. If a fact changes, update it in both places.
+// Text for the site's Minimal style (/minimal). Projects, and every fact on the project pages, come
+// from the shared package (packages/shared/src/projects.js); the rest is copied from the Motion
+// style (apps/web) so its files stay untouched. If a fact changes, update it in both places.
 
-// This app is served under /2 (basePath in next.config.mjs). next/link adds the /2 to its
-// hrefs by itself, so links to pages here are written without it. Plain <a> links and image
+// This app is served under /minimal (basePath in next.config.mjs). next/link adds the /minimal to
+// its hrefs by itself, so links to pages here are written without it. Plain <a> links and image
 // paths aren't rewritten, so they go through asset().
-export const BASE_PATH = '/2';
+export const BASE_PATH = '/minimal';
 export const asset = (path) => `${BASE_PATH}${path}`;
-// The classic site, outside this app: a plain link, which loads it as a new page.
-export const CLASSIC_URL = '/';
+
+// The site's other style, Motion (apps/web, under /motion). Links to it are plain <a> links, which
+// load it as a new page.
+export const MOTION_PATH = '/motion';
+
+// The Motion page that matches a page here (a path without /minimal, as usePathname gives it).
+// Used by the style switch in the footer, and as each page's canonical address: search engines
+// index the Motion pages only. Motion has no Tech Specs or Compare page, so those go to the
+// project's case study and to Work.
+export function motionPathFor(pathname) {
+    const project = pathname.match(/^\/work\/([\w-]+)(\/specs)?$/);
+    if (project) return `${MOTION_PATH}/work/${project[1]}`;
+    if (pathname === '/work' || pathname === '/compare') return `${MOTION_PATH}/work`;
+    if (pathname === '/about') return `${MOTION_PATH}/about`;
+    return MOTION_PATH;
+}
 export const EMAIL = 'yash.chaniyara@icloud.com';
 export const PHONE_DISPLAY = '+91 82006 47176';
 export const PHONE_LINK = 'tel:+918200647176';

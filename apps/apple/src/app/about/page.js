@@ -4,13 +4,13 @@ import Arrive from '@/components/apple/Arrive';
 import Reveal from '@/components/apple/Reveal';
 import { ProjectPicture, Specs } from '@/components/apple/bits';
 import { ExternalLink, MoreLink } from '@/components/apple/links';
-import { EMAIL, GITHUB, LINKEDIN, RESUME_URL, asset, education, interests, projectHref, skillGroups } from '@/components/apple/content';
+import { EMAIL, GITHUB, LINKEDIN, RESUME_URL, asset, education, interests, motionPathFor, projectHref, skillGroups } from '@/components/apple/content';
 import { projects } from '@portfolio/shared/projects';
 
 export const metadata = {
     title: 'About | Yash Chaniyara',
     description: 'Yash Chaniyara, full-stack developer at FewTone in Ahmedabad: roles, products, skills and education.',
-    alternates: { canonical: '/about' },
+    alternates: { canonical: motionPathFor('/about') },
 };
 
 const fewToneProjects = projects.filter((project) => project.type === 'FewTone');

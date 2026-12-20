@@ -1,5 +1,5 @@
 import JsonLd from '@/components/JsonLd';
-import { SITE_NAME, SITE_URL, projectPath } from '@/lib/site';
+import { SITE_NAME, SITE_URL, pagePath, projectPath } from '@/lib/site';
 import { projects } from '@portfolio/shared/projects';
 
 // The page itself is a client component, so its metadata lives here (the case studies under
@@ -11,8 +11,8 @@ const description = "Marketplace and directory products built at FewTone (Anokhi
 export const metadata = {
   title,
   description,
-  alternates: { canonical: '/work' },
-  openGraph: { title: `${title} | ${SITE_NAME}`, description, url: '/work', siteName: SITE_NAME, locale: 'en_US', images: ['/opengraph-image.png'], type: 'website' },
+  alternates: { canonical: pagePath('/work') },
+  openGraph: { title: `${title} | ${SITE_NAME}`, description, url: pagePath('/work'), siteName: SITE_NAME, locale: 'en_US', images: ['/opengraph-image.png'], type: 'website' },
   twitter: { card: 'summary_large_image', title: `${title} | ${SITE_NAME}`, description, images: ['/opengraph-image.png'] },
 };
 
@@ -20,8 +20,8 @@ export const metadata = {
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  '@id': `${SITE_URL}/work#page`,
-  url: `${SITE_URL}/work`,
+  '@id': `${SITE_URL}${pagePath('/work')}#page`,
+  url: `${SITE_URL}${pagePath('/work')}`,
   name: `${title} | ${SITE_NAME}`,
   description,
   isPartOf: { '@id': `${SITE_URL}/#website` },
