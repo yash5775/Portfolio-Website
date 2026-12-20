@@ -20,9 +20,6 @@ out/
 # production
 build/
 
-# turborepo
-.turbo
-
 # misc
 .DS_Store
 *.pem

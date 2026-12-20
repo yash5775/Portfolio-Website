@@ -1,9 +1,0 @@
-{
-  "name": "@portfolio/shared",
-  "version": "0.1.0",
-  "private": true,
-  "description": "Content both sites read: the project list.",
-  "exports": {
-    "./projects": "./src/projects.js"
-  }
-}

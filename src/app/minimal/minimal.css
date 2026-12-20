@@ -1,0 +1,1006 @@
+/* The site's Minimal style, served under /minimal. Only Minimal's layout (app/minimal/layout.js)
+   loads this file, so none of these rules reach the Motion style. Rules stay scoped to .apple-site anyway.
+
+   Colours are apple.com's, in light and dark, following the visitor's system setting.
+   Contrast of the secondary text: #6e6e73 is 5.1:1 on white and 4.7:1 on #f5f5f7;
+   #98989d is 7.3:1 on black, 5.9:1 on #1c1c1e and 4.8:1 on #2c2c2e. */
+
+.apple-site {
+  color-scheme: light;
+  --a-bg: #ffffff;
+  --a-bg-alt: #f5f5f7;
+  --a-tile: #f5f5f7;        /* tile on --a-bg */
+  --a-tile-alt: #ffffff;    /* tile on --a-bg-alt */
+  --a-text: #1d1d1f;
+  --a-text-2: #6e6e73;
+  --a-sep: #d2d2d7;
+  --a-link: #0066cc;
+  --a-btn: #0071e3;
+  --a-btn-hover: #0077ed;
+  --a-focus: #0071e3;
+  --a-nav: rgba(255, 255, 255, 0.72);
+  --a-segment-track: rgba(118, 118, 128, 0.12);
+  --a-segment-thumb: #ffffff;
+  --a-paddle: rgba(210, 210, 215, 0.64);
+  --a-paddle-hover: rgba(223, 223, 227, 0.7);
+  /* Apple's system colours, in the darker shades apple.com uses on white. Icons only. */
+  --a-blue: #0071e3;
+  --a-green: #248a3d;
+  --a-orange: #c93400;
+  --a-purple: #8944ab;
+  --a-pink: #d30f45;
+  --a-teal: #0071a4;
+  --a-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --a-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  min-height: 100vh;
+  background-color: var(--a-bg);
+  color: var(--a-text);
+  /* SF Pro on Apple devices; Geist everywhere else. */
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.47059;
+  font-weight: 400;
+  letter-spacing: -0.022em;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Dark: the system setting, unless the visitor chose light with the classic site's switch
+   (Motion's ThemeToggle.jsx sets data-theme on <html>). Keep the two blocks in step. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .apple-site {
+    color-scheme: dark;
+    --a-bg: #000000;
+    --a-bg-alt: #161617;
+    --a-tile: #1c1c1e;
+    --a-tile-alt: #2c2c2e;
+    --a-text: #f5f5f7;
+    --a-text-2: #98989d;
+    --a-sep: #424245;
+    --a-link: #2997ff;
+    --a-focus: #2997ff;
+    --a-nav: rgba(22, 22, 23, 0.72);
+    --a-segment-track: rgba(118, 118, 128, 0.24);
+    --a-segment-thumb: #636366;
+    --a-paddle: rgba(66, 66, 69, 0.72);
+    --a-paddle-hover: rgba(73, 73, 76, 0.72);
+    --a-blue: #2997ff;
+    --a-green: #30d158;
+    --a-orange: #ff9f0a;
+    --a-purple: #bf5af2;
+    --a-pink: #ff375f;
+    --a-teal: #64d2ff;
+  }
+}
+
+:root[data-theme="dark"] .apple-site {
+  color-scheme: dark;
+  --a-bg: #000000;
+  --a-bg-alt: #161617;
+  --a-tile: #1c1c1e;
+  --a-tile-alt: #2c2c2e;
+  --a-text: #f5f5f7;
+  --a-text-2: #98989d;
+  --a-sep: #424245;
+  --a-link: #2997ff;
+  --a-focus: #2997ff;
+  --a-nav: rgba(22, 22, 23, 0.72);
+  --a-segment-track: rgba(118, 118, 128, 0.24);
+  --a-segment-thumb: #636366;
+  --a-paddle: rgba(66, 66, 69, 0.72);
+  --a-paddle-hover: rgba(73, 73, 76, 0.72);
+  --a-blue: #2997ff;
+  --a-green: #30d158;
+  --a-orange: #ff9f0a;
+  --a-purple: #bf5af2;
+  --a-pink: #ff375f;
+  --a-teal: #64d2ff;
+}
+
+/* The page behind the content (overscroll), the cursor and anchor offsets. This version uses the
+   system cursor, with the pointer on everything clickable (Tailwind gives buttons the arrow). */
+body:has(.apple-site) {
+  background-color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body:has(.apple-site) {
+    background-color: #000000;
+  }
+}
+
+:root[data-theme="dark"] body:has(.apple-site) {
+  background-color: #000000;
+}
+
+/* No scroll-behavior: smooth here: Next.js 16 would then also glide to the top on every page
+   change. In-page links (the nav's Contact) scroll smoothly from AppleNav.jsx instead. */
+html:has(.apple-site) {
+  scroll-padding-top: 48px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body:has(.apple-site),
+  body:has(.apple-site) * {
+    cursor: auto !important;
+  }
+
+  body:has(.apple-site) :is(a[href], button, summary, label) {
+    cursor: pointer !important;
+  }
+}
+
+.apple-site :focus-visible {
+  outline: 2px solid var(--a-focus);
+  outline-offset: 3px;
+}
+
+/* A section that only receives focus from an in-page link (tabIndex -1) needs no ring. */
+.apple-site section[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+/* ---------- Type ----------
+   apple.com's scale. Tracking tightens as the size grows; body text sits at -0.022em. */
+
+.apple-site .a-hero {
+  font-size: 48px;
+  line-height: 1.08349;
+  font-weight: 600;
+  letter-spacing: -0.003em;
+}
+
+.apple-site .a-headline {
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.apple-site .a-title {
+  font-size: 28px;
+  line-height: 1.14286;
+  font-weight: 600;
+  letter-spacing: 0.007em;
+}
+
+.apple-site .a-card-title {
+  font-size: 24px;
+  line-height: 1.16667;
+  font-weight: 600;
+  letter-spacing: 0.009em;
+}
+
+.apple-site .a-statement {
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: 0.009em;
+}
+
+.apple-site .a-stat {
+  font-size: 48px;
+  line-height: 1.08349;
+  font-weight: 600;
+  letter-spacing: -0.003em;
+}
+
+.apple-site .a-subhead {
+  font-size: 21px;
+  line-height: 1.381;
+  font-weight: 400;
+  letter-spacing: 0.011em;
+}
+
+.apple-site .a-eyebrow {
+  font-size: 17px;
+  line-height: 1.23536;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+}
+
+.apple-site .a-body {
+  font-size: 17px;
+  line-height: 1.47059;
+  letter-spacing: -0.022em;
+}
+
+.apple-site .a-caption {
+  font-size: 14px;
+  line-height: 1.42859;
+  letter-spacing: -0.016em;
+}
+
+.apple-site .a-small {
+  font-size: 12px;
+  line-height: 1.33337;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 768px) {
+  .apple-site .a-hero {
+    font-size: 64px;
+    line-height: 1.0625;
+    letter-spacing: -0.009em;
+  }
+
+  .apple-site .a-headline {
+    font-size: 48px;
+    line-height: 1.08349;
+    letter-spacing: -0.003em;
+  }
+
+  .apple-site .a-title {
+    font-size: 32px;
+    line-height: 1.125;
+    letter-spacing: 0.004em;
+  }
+
+  .apple-site .a-statement {
+    font-size: 32px;
+    line-height: 1.1875;
+    letter-spacing: 0.004em;
+  }
+
+  .apple-site .a-stat {
+    font-size: 56px;
+    line-height: 1.07143;
+    letter-spacing: -0.005em;
+  }
+
+  .apple-site .a-eyebrow {
+    font-size: 21px;
+    line-height: 1.19048;
+    letter-spacing: 0.011em;
+  }
+}
+
+@media (min-width: 1024px) {
+  .apple-site .a-hero {
+    font-size: 80px;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+
+  .apple-site .a-headline {
+    font-size: 56px;
+    line-height: 1.07143;
+    letter-spacing: -0.005em;
+  }
+
+  .apple-site .a-title {
+    font-size: 40px;
+    line-height: 1.1;
+    letter-spacing: 0;
+  }
+
+  .apple-site .a-card-title {
+    font-size: 28px;
+    line-height: 1.14286;
+    letter-spacing: 0.007em;
+  }
+
+  .apple-site .a-statement {
+    font-size: 40px;
+    line-height: 1.15;
+    letter-spacing: 0;
+  }
+
+  .apple-site .a-stat {
+    font-size: 64px;
+    line-height: 1.0625;
+    letter-spacing: -0.009em;
+  }
+
+  .apple-site .a-subhead {
+    font-size: 24px;
+    line-height: 1.33341;
+    letter-spacing: 0.009em;
+  }
+}
+
+/* ---------- Tiles ----------
+   Continuous corners: corner-continuous gets Apple's curve from globals.css (Chromium) or
+   components/ContinuousCorners.jsx (Safari, Firefox); --corner-scale is set only where
+   corner-shape works. */
+
+.apple-site .a-tile {
+  border-radius: calc(28px * var(--corner-scale, 1));
+}
+
+.apple-site .a-tile-sm {
+  border-radius: calc(18px * var(--corner-scale, 1));
+}
+
+/* ---------- Buttons and links ---------- */
+
+.apple-site .a-btn,
+.apple-site .a-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 11px 22px;
+  border-radius: 980px;
+  font-size: 17px;
+  line-height: 1.17648;
+  letter-spacing: -0.022em;
+  white-space: nowrap;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 160ms var(--a-ease-out);
+}
+
+.apple-site .a-btn {
+  background-color: var(--a-btn);
+  color: #ffffff;
+}
+
+.apple-site .a-btn-secondary {
+  box-shadow: inset 0 0 0 1px var(--a-link);
+  color: var(--a-link);
+}
+
+.apple-site .a-btn-sm {
+  min-height: 36px;
+  padding: 8px 16px;
+  font-size: 14px;
+  line-height: 1.28577;
+  letter-spacing: -0.016em;
+}
+
+.apple-site .a-btn:active,
+.apple-site .a-btn-secondary:active {
+  transform: scale(0.97);
+}
+
+/* Controls with their own press feedback (scale, sliding thumb, icon morph) skip the grey box
+   iOS flashes over a tapped element. Plain text links keep it: it is their only press feedback. */
+.apple-site .a-btn,
+.apple-site .a-btn-secondary,
+.apple-site .a-segment,
+.apple-site .a-nav button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.apple-site .a-link {
+  color: var(--a-link);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apple-site .a-btn:hover {
+    background-color: var(--a-btn-hover);
+  }
+
+  .apple-site .a-btn-secondary:hover {
+    background-color: var(--a-link);
+    color: #ffffff;
+  }
+
+  .apple-site .a-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+}
+
+/* ---------- Navigation bar ---------- */
+
+.apple-site .a-nav {
+  background-color: var(--a-nav);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  transition: background-color 200ms ease;
+}
+
+/* Open on a phone: the bar turns solid to join the menu below it. The blur stays on while the
+   colour fades; switching it off at once left the bar see-through and unblurred for a moment. */
+.apple-site .a-nav[data-open="true"] {
+  background-color: var(--a-bg);
+}
+
+.apple-site .a-nav-link {
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--a-text);
+  opacity: 0.8;
+  transition: opacity 200ms ease;
+}
+
+.apple-site .a-nav-link[aria-current="page"] {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apple-site .a-nav-link:hover {
+    opacity: 1;
+  }
+}
+
+/* The two-line menu icon folds into a cross. */
+.apple-site .a-menu-line {
+  position: absolute;
+  left: 13px;
+  width: 18px;
+  height: 1.5px;
+  border-radius: 1px;
+  background-color: currentColor;
+  transition: transform 240ms var(--a-ease-out);
+}
+
+.apple-site .a-menu-line:first-child {
+  top: 18px;
+}
+
+.apple-site .a-menu-line:last-child {
+  top: 24px;
+}
+
+.apple-site [aria-expanded="true"] .a-menu-line:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+
+.apple-site [aria-expanded="true"] .a-menu-line:last-child {
+  transform: translateY(-3px) rotate(-45deg);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .apple-site .a-nav {
+    background-color: var(--a-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ---------- Segmented control (Work page filter) ----------
+   Equal 96px segments, so the thumb moves by whole segment widths: translateX(100%) per step.
+   A CSS transition, not a JS layout animation, because it plays while the project grid
+   re-renders. Plain radii: these corners are too small for the continuous curve to show. */
+
+.apple-site .a-segmented {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 96px;
+  padding: 2px;
+  border-radius: 9px;
+  background-color: var(--a-segment-track);
+}
+
+.apple-site .a-segment {
+  position: relative;
+  height: 32px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.006em;
+  color: var(--a-text);
+}
+
+.apple-site .a-segment-thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: 96px;
+  border-radius: 7px;
+  background-color: var(--a-segment-thumb);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04);
+  transition: transform 250ms var(--a-ease-in-out);
+}
+
+/* ---------- Scroll reveal ----------
+   Sections fade up once as they come into view (Reveal.jsx, which sets any stagger delay
+   inline). With reduced motion they only fade, without moving (rules at the end). */
+
+/* hidden → shown. The text arrives faster than the movement settles, so it can be read while
+   the card is still easing into place. Only opacity and transform change, which the browser
+   animates on the GPU without redrawing the card. */
+.apple-site [data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.apple-site [data-reveal="shown"] {
+  transition:
+    opacity 500ms var(--a-ease-out),
+    transform 700ms var(--a-ease-out);
+}
+
+/* ---------- Arrive on load ----------
+   The same slide and fade for content already on screen when the page opens (Arrive.jsx): a CSS
+   animation, so it starts with the first paint instead of after the page's script loads.
+   Backwards fill only: it holds the start state through the stagger delay, then the element's
+   normal styles take over. (apple.com's own reveals use easeInOutQuad over 0.9s; its slow start
+   made cards look late while scrolling, so both here ease out instead.) */
+
+@keyframes a-arrive-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes a-arrive-rise {
+  from {
+    transform: translateY(24px);
+  }
+}
+
+.apple-site .a-arrive {
+  animation:
+    a-arrive-fade 500ms var(--a-ease-out) backwards,
+    a-arrive-rise 700ms var(--a-ease-out) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apple-site [data-reveal="hidden"] {
+    transform: none;
+  }
+
+  /* globals.css cuts every transition to 0.01ms for these visitors, which makes sections pop in.
+     A short fade with no movement is gentler. Longhands, so the inline stagger delay still applies. */
+  .apple-site [data-reveal="shown"] {
+    transition-property: opacity !important;
+    transition-duration: 300ms !important;
+  }
+
+  .apple-site .a-arrive {
+    animation-name: a-arrive-fade !important;
+    animation-duration: 300ms !important;
+  }
+
+  /* The hero portrait stays at full size (rules below). */
+  .apple-site .a-hero-portrait {
+    animation: none !important;
+  }
+}
+
+/* ---------- Hero portrait ----------
+   Grows from 90% to full size between the moment its top enters the window and the moment its
+   centre reaches the window's centre, following the scroll (HeroPortrait.jsx). The track wrapper
+   names the timeline, so the scaling picture doesn't move the range it is measured by.
+   `animation-timeline` comes after the `animation` shorthand, which would reset it. */
+@keyframes a-portrait-grow {
+  from {
+    transform: scale(0.9);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .apple-site .a-hero-portrait-track {
+    view-timeline-name: --a-portrait;
+  }
+
+  .apple-site .a-hero-portrait {
+    animation: a-portrait-grow linear both;
+    animation-timeline: --a-portrait;
+    animation-range: cover 0% cover 50%;
+  }
+}
+
+/* ---------- Project colour tiles ----------
+   A project's tile takes the background of its own picture (projects.js `color`, set inline as
+   --t-bg), so the picture blends into it, as on apple.com's home page. data-on says whether text
+   on it is light or dark. Both pairs keep 4.5:1 or more on every project colour, and the tiles
+   look the same in light and dark appearance, like the pictures. */
+
+.apple-site [data-on] {
+  background-color: var(--t-bg);
+  color: var(--t-text);
+}
+
+.apple-site [data-on="light"] {
+  --t-text: #ffffff;
+  --t-text-2: rgba(255, 255, 255, 0.82);
+}
+
+.apple-site [data-on="dark"] {
+  --t-text: #1d1d1f;
+  --t-text-2: #424245;
+}
+
+.apple-site [data-on] :focus-visible {
+  outline-color: var(--t-text);
+}
+
+/* Buttons on a colour tile: a pill in the text colour, lettered in the tile colour, and an
+   outline. The site's blue would disappear on Bricks' blue and is under 3:1 on the light tiles. */
+.apple-site .a-tile-btn,
+.apple-site .a-tile-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 22px;
+  border-radius: 980px;
+  font-size: 17px;
+  line-height: 1.17648;
+  letter-spacing: -0.022em;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    opacity 200ms ease,
+    transform 160ms var(--a-ease-out);
+}
+
+.apple-site .a-tile-btn {
+  background-color: var(--t-text);
+  color: var(--t-bg);
+}
+
+.apple-site .a-tile-btn-secondary {
+  box-shadow: inset 0 0 0 1px var(--t-text);
+  color: var(--t-text);
+}
+
+.apple-site .a-tile-btn:active,
+.apple-site .a-tile-btn-secondary:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apple-site .a-tile-btn:hover {
+    opacity: 0.86;
+  }
+
+  .apple-site .a-tile-btn-secondary:hover {
+    background-color: var(--t-text);
+    color: var(--t-bg);
+  }
+}
+
+/* A text link on a colour tile, underlined so it doesn't rely on colour alone. */
+.apple-site .a-tile-link {
+  color: var(--t-text);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* ---------- Highlights gallery ----------
+   apple.com's "Get the highlights": a row of cards that scrolls sideways and snaps, starting in
+   line with the page content and running off the right edge. The paddles (Highlights.jsx) page
+   through it; a hidden scrollbar keeps touch, trackpad and keyboard scrolling. */
+
+.apple-site .a-gallery {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* In line with the 1200px content column (max-w-[1200px] with 22px padding). */
+  padding-inline: max(22px, calc((100% - 1156px) / 2));
+  scroll-padding-inline: max(22px, calc((100% - 1156px) / 2));
+}
+
+.apple-site .a-gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.apple-site .a-gallery > * {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.apple-site .a-gallery-card {
+  width: 280px;
+  min-height: 400px;
+}
+
+@media (min-width: 768px) {
+  .apple-site .a-gallery-card {
+    width: 340px;
+    min-height: 440px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .apple-site .a-gallery-card {
+    width: 372px;
+    min-height: 480px;
+  }
+}
+
+.apple-site .a-gallery-value {
+  font-size: 64px;
+  line-height: 1.0625;
+  font-weight: 600;
+  letter-spacing: -0.009em;
+}
+
+@media (min-width: 1024px) {
+  .apple-site .a-gallery-value {
+    font-size: 80px;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* The round previous/next buttons under a gallery. */
+.apple-site .a-paddle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--a-paddle);
+  color: var(--a-text);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 200ms ease,
+    opacity 200ms ease;
+}
+
+/* At either end. aria-disabled rather than disabled, so a paddle that was just pressed
+   keeps keyboard focus when it greys out. */
+.apple-site .a-paddle[aria-disabled="true"] {
+  opacity: 0.42;
+  cursor: default !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apple-site .a-paddle:not([aria-disabled="true"]):hover {
+    background-color: var(--a-paddle-hover);
+  }
+}
+
+/* ---------- Local navigation (project pages) ----------
+   apple.com's product-page bar: the project's name and its pages, under the global bar, and it
+   stays there while the page scrolls. The Visit pill keeps a 44px tap area around its 28px. */
+
+.apple-site .a-localnav {
+  position: sticky;
+  top: 48px;
+  z-index: 40;
+  background-color: var(--a-nav);
+  box-shadow: inset 0 -1px 0 var(--a-sep);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+.apple-site .a-localnav-title {
+  font-size: 17px;
+  line-height: 1.23536;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+}
+
+@media (min-width: 768px) {
+  .apple-site .a-localnav-title {
+    font-size: 21px;
+    line-height: 1.14286;
+    letter-spacing: 0.011em;
+  }
+}
+
+.apple-site .a-localnav-link {
+  font-size: 12px;
+  line-height: 1.33337;
+  letter-spacing: -0.01em;
+  color: var(--a-text);
+  white-space: nowrap;
+}
+
+/* The page being shown: grey, and not a link. */
+.apple-site .a-localnav-link[aria-current="page"] {
+  color: var(--a-text-2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apple-site a.a-localnav-link:hover {
+    color: var(--a-link);
+  }
+}
+
+.apple-site .a-localnav-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 11px;
+  border-radius: 980px;
+  background-color: var(--a-btn);
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1.33337;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 200ms ease;
+}
+
+.apple-site .a-localnav-btn::after {
+  content: "";
+  position: absolute;
+  inset: -8px -4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apple-site .a-localnav-btn:hover {
+    background-color: var(--a-btn-hover);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .apple-site .a-localnav {
+    background-color: var(--a-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ---------- Steps (How it works) ----------
+   Numbered steps joined by a hairline: down the page on phones, across it from 768px. */
+
+.apple-site .a-steps {
+  display: grid;
+  gap: 20px;
+}
+
+.apple-site .a-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.apple-site .a-step-num {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--a-text);
+  color: var(--a-bg);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.016em;
+}
+
+.apple-site .a-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 15.5px;
+  top: 32px;
+  bottom: -20px;
+  width: 1px;
+  background-color: var(--a-sep);
+}
+
+@media (min-width: 768px) {
+  .apple-site .a-steps {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .apple-site .a-step {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .apple-site .a-step:not(:last-child)::after {
+    left: 44px;
+    right: -4px;
+    top: 15.5px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+}
+
+/* ---------- Compare ----------
+   Each project is a column, read top to bottom. The columns share their rows (subgrid), so the
+   same spec lines up across all of them however long each entry is. --rows is set inline. */
+
+/* position: relative keeps absolutely placed children (the sr-only text in links) inside the
+   scroller; otherwise they escape it and widen the page on phones. Same for the gallery. */
+.apple-site .a-compare {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(var(--rows), auto);
+  column-gap: 24px;
+}
+
+.apple-site .a-compare-col {
+  display: grid;
+  grid-row: span var(--rows);
+  grid-template-rows: subgrid;
+}
+
+/* Home page: one column per project, side by side, scrolling sideways when they don't fit. */
+.apple-site .a-compare-scroll {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(232px, 1fr);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  padding-bottom: 8px;
+}
+
+.apple-site .a-compare-scroll > * {
+  scroll-snap-align: start;
+}
+
+/* Compare page: two columns, three from 1024px (the third picker is hidden below that). */
+.apple-site .a-compare-fixed {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .apple-site .a-compare-fixed {
+    column-gap: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .apple-site .a-compare-fixed {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* A spec in a compare column: a hairline above, the label small and grey. */
+.apple-site .a-compare-cell {
+  border-top: 1px solid var(--a-sep);
+  padding-block: 16px;
+}
+
+/* Native select, dressed as apple.com's compare picker. The chevron is drawn over it. */
+.apple-site .a-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 40px 10px 14px;
+  border-radius: 12px;
+  background-color: var(--a-bg);
+  box-shadow: inset 0 0 0 1px var(--a-sep);
+  color: var(--a-text);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.23536;
+  letter-spacing: -0.022em;
+  text-overflow: ellipsis;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.apple-site .a-select-chevron {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* The third compare column shows from 1024px only. */
+.apple-site .a-compare-col[data-wide-only] {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .apple-site .a-compare-col[data-wide-only] {
+    display: grid;
+  }
+}
+
+/* A gallery card that is a link draws its focus ring inside, since the card's continuous-corner
+   clip (Safari, Firefox) would cut off a ring drawn outside it. */
+.apple-site .a-gallery-card > a:focus-visible {
+  outline-offset: -4px;
+}
