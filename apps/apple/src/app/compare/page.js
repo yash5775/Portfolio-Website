@@ -1,4 +1,4 @@
-import Reveal from '@/components/apple/Reveal';
+import Arrive from '@/components/apple/Arrive';
 import CompareBrowser from '@/components/apple/CompareBrowser';
 import { Breadcrumb } from '@/components/apple/bits';
 import { asset } from '@/components/apple/content';
@@ -23,16 +23,16 @@ export default function ComparePage() {
         <>
             <section className="pb-[100px] pt-[104px] md:pb-[140px] md:pt-[128px]">
                 <div className="mx-auto max-w-[1200px] px-[22px]">
-                    <Reveal className="mx-auto max-w-[760px] text-center">
+                    <Arrive className="mx-auto max-w-[760px] text-center">
                         <h1 className="a-hero">Compare projects.</h1>
                         <p className="a-subhead mt-4 text-(--a-text-2)">
                             Choose projects to see them side by side, from the platforms down to the database.
                         </p>
-                    </Reveal>
-                    <Reveal className="mt-12 md:mt-16">
+                    </Arrive>
+                    <Arrive step={1} className="mt-12 md:mt-16">
                         <CompareBrowser />
                         <p className="a-small mt-8 text-(--a-text-2)">Figures as of {figuresAsOf}.</p>
-                    </Reveal>
+                    </Arrive>
                 </div>
             </section>
             <Breadcrumb

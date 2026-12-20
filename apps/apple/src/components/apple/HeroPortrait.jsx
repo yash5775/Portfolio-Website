@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Reveal from './Reveal';
+import Arrive from './Arrive';
 import { asset } from './content';
 
 // The page's one scroll moment: the portrait grows to full size as it rises into view, and it
@@ -7,10 +7,11 @@ import { asset } from './content';
 //
 // It is a CSS scroll-driven animation (apple.css, "Hero portrait"), which the browser runs off
 // the main thread with no JavaScript on scroll, and which is right from the first paint.
-// Browsers without scroll-driven animations show the portrait at full size; so does reduced motion.
+// Browsers without scroll-driven animations show the portrait at full size; so does reduced
+// motion. It fades in last in the hero's opening sequence.
 export default function HeroPortrait() {
     return (
-        <Reveal delay={240} className="mx-auto mt-14 max-w-[1200px] px-3 md:mt-20 md:px-[22px]">
+        <Arrive step={3} className="mx-auto mt-14 max-w-[1200px] px-3 md:mt-20 md:px-[22px]">
             <div className="a-hero-portrait-track">
                 <div className="a-hero-portrait a-tile corner-continuous relative aspect-[4/5] overflow-hidden bg-(--a-tile) sm:aspect-[16/10] lg:aspect-[16/9]">
                     <Image
@@ -23,6 +24,6 @@ export default function HeroPortrait() {
                     />
                 </div>
             </div>
-        </Reveal>
+        </Arrive>
     );
 }

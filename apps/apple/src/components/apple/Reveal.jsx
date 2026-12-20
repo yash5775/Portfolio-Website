@@ -1,8 +1,10 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { STAGGER_MS } from './Arrive';
 
-// Fades its content up once, the first time it comes into view (styles in app/apple.css).
+// Fades its content up once, the first time it comes into view (styles in app/apple.css,
+// "Scroll reveal"). For content already on screen when the page opens, use Arrive.
 //
 // Built to stay smooth while the page scrolls:
 // - One IntersectionObserver watches every Reveal on the page, and it flips the element's
@@ -14,11 +16,11 @@ import { useEffect, useRef } from 'react';
 // - It starts as the element is just inside the window, so the reader doesn't scroll past an
 //   empty space waiting for it.
 //
-// `delay` sets a fixed start for the page's opening sequence (hero text, then buttons, then the
-// picture). Leave it out everywhere else; the stagger above takes care of groups.
+// `step` fixes an element's place in an authored sequence instead (STAGGER_MS apart, as in
+// Arrive), for an element that follows an Arrive sequence. Leave it out everywhere else.
 
-const STAGGER = 60;
-const MAX_STAGGER = 240;
+const BATCH_STAGGER = 60;
+const MAX_BATCH_STAGGER = 240;
 
 let observer = null;
 
@@ -36,11 +38,13 @@ function getObserver() {
                 .map((entry) => entry.target)
                 // Reading order: whatever comes first in the page goes first.
                 .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
-            let step = 0;
+            let batchStep = 0;
             for (const el of arriving) {
                 observer.unobserve(el);
-                const fixed = Number(el.dataset.revealDelay);
-                const delay = fixed > 0 ? fixed : Math.min(step++ * STAGGER, MAX_STAGGER);
+                const step = Number(el.dataset.revealStep);
+                const delay = step > 0
+                    ? step * STAGGER_MS
+                    : Math.min(batchStep++ * BATCH_STAGGER, MAX_BATCH_STAGGER);
                 show(el, delay);
             }
         },
@@ -50,7 +54,7 @@ function getObserver() {
     return observer;
 }
 
-export default function Reveal({ as: Tag = 'div', delay = 0, className, children, ...rest }) {
+export default function Reveal({ as: Tag = 'div', step = 0, className, children, ...rest }) {
     const ref = useRef(null);
 
     useEffect(() => {
@@ -69,7 +73,7 @@ export default function Reveal({ as: Tag = 'div', delay = 0, className, children
         <Tag
             ref={ref}
             data-reveal="hidden"
-            data-reveal-delay={delay || undefined}
+            data-reveal-step={step || undefined}
             className={className}
             {...rest}
         >

@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import Arrive from '@/components/apple/Arrive';
 import Reveal from '@/components/apple/Reveal';
 import LocalNav from '@/components/apple/LocalNav';
 import { Breadcrumb, SpecList, Specs } from '@/components/apple/bits';
@@ -59,16 +60,16 @@ export default async function ProjectSpecs({ params }) {
 
             <section className="pb-[100px] pt-14 md:pb-[140px] md:pt-20">
                 <div className="mx-auto max-w-[980px] px-[22px]">
-                    <Reveal>
+                    <Arrive>
                         <p className="a-eyebrow text-(--a-text-2)">{project.title}</p>
                         <h1 className="a-hero mt-3">Tech Specs</h1>
-                    </Reveal>
-                    <Reveal className="mt-12 md:mt-16">
+                    </Arrive>
+                    <Arrive step={1} className="mt-12 md:mt-16">
                         <Specs rows={rows} large />
                         {project.metrics.length > 0 && (
                             <p className="a-small mt-6 text-(--a-text-2)">Figures as of {figuresAsOf}.</p>
                         )}
-                    </Reveal>
+                    </Arrive>
                     <Reveal className="mt-12 flex flex-wrap gap-x-8 gap-y-3">
                         <MoreLink href={projectHref(project)} className="a-body">{project.title} overview</MoreLink>
                         <MoreLink href="/compare" className="a-body">Compare with other projects</MoreLink>

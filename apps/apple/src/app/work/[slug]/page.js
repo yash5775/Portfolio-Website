@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import Arrive from '@/components/apple/Arrive';
 import Reveal from '@/components/apple/Reveal';
 import LocalNav from '@/components/apple/LocalNav';
 import Highlights from '@/components/apple/Highlights';
@@ -64,12 +65,12 @@ export default async function ProjectPage({ params }) {
             {/* Hero */}
             <section className="overflow-hidden pb-3 pt-14 text-center md:pt-20">
                 <div className="mx-auto max-w-[980px] px-[22px]">
-                    <Reveal>
+                    <Arrive>
                         <p className="a-eyebrow text-(--a-text-2)">{project.category}</p>
                         <h1 className="a-hero mt-3">{project.title}</h1>
                         <p className="a-subhead mx-auto mt-4 max-w-[640px] text-(--a-text-2)">{project.tagline}</p>
-                    </Reveal>
-                    <Reveal delay={80} className="mt-8 flex flex-wrap items-center justify-center gap-4">
+                    </Arrive>
+                    <Arrive step={1} className="mt-8 flex flex-wrap items-center justify-center gap-4">
                         {live && (
                             <a href={live} target="_blank" rel="noopener noreferrer" className="a-btn">
                                 Visit {displayLink(live)}
@@ -77,13 +78,13 @@ export default async function ProjectPage({ params }) {
                             </a>
                         )}
                         <Link href={specsHref(project)} className="a-btn-secondary">Tech specs</Link>
-                    </Reveal>
+                    </Arrive>
                 </div>
-                <Reveal delay={160} className="mx-auto mt-12 max-w-[1200px] px-3 md:mt-16 md:px-[22px]">
+                <Arrive step={2} className="mx-auto mt-12 max-w-[1200px] px-3 md:mt-16 md:px-[22px]">
                     <div className="a-tile corner-continuous overflow-hidden">
                         <ProjectPicture project={project} priority sizes="(max-width: 1200px) 100vw, 1200px" />
                     </div>
-                </Reveal>
+                </Arrive>
             </section>
 
             {/* Overview */}

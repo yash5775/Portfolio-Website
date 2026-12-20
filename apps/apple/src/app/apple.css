@@ -510,6 +510,31 @@ html:has(.apple-site) {
     transform 700ms var(--a-ease-out);
 }
 
+/* ---------- Arrive on load ----------
+   The same slide and fade for content already on screen when the page opens (Arrive.jsx): a CSS
+   animation, so it starts with the first paint instead of after the page's script loads.
+   Backwards fill only: it holds the start state through the stagger delay, then the element's
+   normal styles take over. (apple.com's own reveals use easeInOutQuad over 0.9s; its slow start
+   made cards look late while scrolling, so both here ease out instead.) */
+
+@keyframes a-arrive-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes a-arrive-rise {
+  from {
+    transform: translateY(24px);
+  }
+}
+
+.apple-site .a-arrive {
+  animation:
+    a-arrive-fade 500ms var(--a-ease-out) backwards,
+    a-arrive-rise 700ms var(--a-ease-out) backwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .apple-site [data-reveal="hidden"] {
     transform: none;
@@ -520,6 +545,11 @@ html:has(.apple-site) {
   .apple-site [data-reveal="shown"] {
     transition-property: opacity !important;
     transition-duration: 300ms !important;
+  }
+
+  .apple-site .a-arrive {
+    animation-name: a-arrive-fade !important;
+    animation-duration: 300ms !important;
   }
 
   /* The hero portrait stays at full size (rules below). */

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { CreditCard, Database, Layers, Rocket, ShieldCheck, Smartphone } from 'lucide-react';
+import Arrive from '@/components/apple/Arrive';
 import Reveal from '@/components/apple/Reveal';
 import HeroPortrait from '@/components/apple/HeroPortrait';
 import Highlights from '@/components/apple/Highlights';
@@ -131,23 +132,23 @@ export default function AppleHome() {
                 for the portrait's scroll-driven zoom (apple.css), and it never scrolls. */}
             <section className="overflow-clip pb-[100px] pt-[104px] text-center md:pb-[140px] md:pt-[128px]">
                 <div className="mx-auto max-w-[980px] px-[22px]">
-                    <Reveal>
+                    <Arrive>
                         <h1>
                             <span className="a-eyebrow block">Yash Chaniyara</span>
                             <span className="a-hero mt-3 block">
                                 Full-stack developer <span className="whitespace-nowrap">& AI builder.</span>
                             </span>
                         </h1>
-                    </Reveal>
-                    <Reveal delay={80}>
+                    </Arrive>
+                    <Arrive step={1}>
                         <p className="a-subhead mx-auto mt-6 max-w-[640px] text-(--a-text-2)">
                             I build marketplace products end to end at FewTone in Ahmedabad, from the database to the App Store.
                         </p>
-                    </Reveal>
-                    <Reveal delay={160} className="mt-8 flex flex-wrap items-center justify-center gap-4">
+                    </Arrive>
+                    <Arrive step={2} className="mt-8 flex flex-wrap items-center justify-center gap-4">
                         <Link href="/work" className="a-btn">See my work</Link>
                         <a href={RESUME_URL} download="Yash_Chaniyara_Resume.pdf" className="a-btn-secondary">Download resume</a>
-                    </Reveal>
+                    </Arrive>
                 </div>
                 <HeroPortrait />
             </section>

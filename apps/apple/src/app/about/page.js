@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import Arrive from '@/components/apple/Arrive';
 import Reveal from '@/components/apple/Reveal';
 import { ProjectPicture, Specs } from '@/components/apple/bits';
 import { ExternalLink, MoreLink } from '@/components/apple/links';
@@ -45,7 +46,7 @@ export default function AppleAbout() {
             {/* Profile */}
             <section className="pb-[100px] pt-[104px] md:pb-[140px] md:pt-[128px]">
                 <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-[22px] lg:grid-cols-2 lg:gap-16">
-                    <Reveal>
+                    <Arrive>
                         <p className="a-eyebrow text-(--a-text-2)">About</p>
                         <h1 className="a-hero mt-3">Yashkumar Chaniyara.</h1>
                         <p className="a-subhead mt-6 text-(--a-text-2)">
@@ -60,8 +61,8 @@ export default function AppleAbout() {
                             <ExternalLink href={GITHUB}>GitHub</ExternalLink>
                             <span className="text-(--a-text-2)">Ahmedabad, India</span>
                         </p>
-                    </Reveal>
-                    <Reveal delay={80} className="a-tile corner-continuous relative aspect-[4/5] overflow-hidden bg-(--a-tile) lg:aspect-[4/5]">
+                    </Arrive>
+                    <Reveal step={1} className="a-tile corner-continuous relative aspect-[4/5] overflow-hidden bg-(--a-tile) lg:aspect-[4/5]">
                         <Image
                             src={asset('/images/profile-yash-v4.jpg')}
                             alt="Yash Chaniyara sitting on a white chair, black and white portrait"

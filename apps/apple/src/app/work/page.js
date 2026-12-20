@@ -1,4 +1,4 @@
-import Reveal from '@/components/apple/Reveal';
+import Arrive from '@/components/apple/Arrive';
 import WorkBrowser from '@/components/apple/WorkBrowser';
 
 export const metadata = {
@@ -11,12 +11,12 @@ export default function AppleWork() {
     return (
         <section className="pb-[100px] pt-[104px] md:pb-[140px] md:pt-[128px]">
             <div className="mx-auto max-w-[1200px] px-3 md:px-[22px]">
-                <Reveal className="max-w-[760px] px-[10px] md:px-0">
+                <Arrive className="max-w-[760px] px-[10px] md:px-0">
                     <h1 className="a-hero">Work.</h1>
                     <p className="a-subhead mt-4 text-(--a-text-2)">
                         Marketplace and directory products I build at FewTone, plus earlier freelance websites for a college, a coaching class and a manufacturer.
                     </p>
-                </Reveal>
+                </Arrive>
                 <div className="mt-10 md:mt-12">
                     <WorkBrowser />
                 </div>
