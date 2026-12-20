@@ -22,9 +22,9 @@ const roles = [
 const SECTION = 'py-[100px] md:py-[140px]';
 
 // apple.com's lineup row: each product small, with its name, my role and a link to its page.
-function Product({ project, index }) {
+function Product({ project }) {
     return (
-        <Reveal as="li" delay={(index % 4) * 60} className="flex flex-col">
+        <Reveal as="li" className="flex flex-col">
             <Link href={projectHref(project)} tabIndex={-1} aria-hidden="true" className="a-tile-sm corner-continuous block overflow-hidden">
                 <ProjectPicture project={project} decorative sizes="(max-width: 768px) 50vw, 280px" />
             </Link>
@@ -91,8 +91,8 @@ export default function AppleAbout() {
                         </ul>
                     </Reveal>
                     <ul className="grid grid-cols-2 gap-x-3 gap-y-10 px-[10px] md:gap-x-6 md:px-0 lg:grid-cols-4">
-                        {fewToneProjects.map((project, index) => (
-                            <Product key={project.slug} project={project} index={index} />
+                        {fewToneProjects.map((project) => (
+                            <Product key={project.slug} project={project} />
                         ))}
                     </ul>
                 </div>

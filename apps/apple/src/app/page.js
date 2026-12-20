@@ -127,8 +127,9 @@ function Promo({ project, wide }) {
 export default function AppleHome() {
     return (
         <>
-            {/* Hero */}
-            <section className="overflow-hidden pb-[100px] pt-[104px] text-center md:pb-[140px] md:pt-[128px]">
+            {/* Hero. overflow-clip, not overflow-hidden: a hidden section would count as the scroller
+                for the portrait's scroll-driven zoom (apple.css), and it never scrolls. */}
+            <section className="overflow-clip pb-[100px] pt-[104px] text-center md:pb-[140px] md:pt-[128px]">
                 <div className="mx-auto max-w-[980px] px-[22px]">
                     <Reveal>
                         <h1>
@@ -182,13 +183,12 @@ export default function AppleHome() {
                         </p>
                     </Reveal>
                     <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-                        {reasons.map(({ Icon, color, title, body, slug }, index) => {
+                        {reasons.map(({ Icon, color, title, body, slug }) => {
                             const project = getProject(slug);
                             return (
                                 <Reveal
                                     as="li"
                                     key={title}
-                                    delay={(index % 3) * 60}
                                     className="a-tile corner-continuous flex flex-col bg-(--a-tile) p-8 md:p-10"
                                 >
                                     <Icon size={40} strokeWidth={1.5} aria-hidden="true" style={{ color: `var(--a-${color})` }} />

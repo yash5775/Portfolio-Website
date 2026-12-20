@@ -143,7 +143,6 @@ export default async function ProjectPage({ params }) {
                                 <Reveal
                                     as="li"
                                     key={feature.title}
-                                    delay={(index % 2) * 60}
                                     className={`a-tile corner-continuous bg-(--a-tile) p-8 md:p-12 ${wide ? 'md:col-span-2' : ''}`}
                                 >
                                     <h3 className={wide ? 'a-title' : 'a-card-title'}>{feature.title}</h3>
@@ -243,8 +242,8 @@ export default async function ProjectPage({ params }) {
                         <MoreLink href="/work" className="a-body pb-2">See all projects</MoreLink>
                     </Reveal>
                     <ul className="grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-3 md:gap-x-6 md:gap-y-12">
-                        {others.map((other, index) => (
-                            <Reveal as="li" key={other.slug} delay={(index % 3) * 60}>
+                        {others.map((other) => (
+                            <Reveal as="li" key={other.slug}>
                                 <Link href={projectHref(other)} className="group block">
                                     <div className="a-tile-sm corner-continuous overflow-hidden">
                                         <ProjectPicture project={other} decorative sizes="(max-width: 768px) 50vw, 380px" />

@@ -496,15 +496,18 @@ html:has(.apple-site) {
    Sections fade up once as they come into view (Reveal.jsx, which sets any stagger delay
    inline). With reduced motion they only fade, without moving (rules at the end). */
 
-.apple-site [data-reveal] {
-  transition:
-    opacity 800ms var(--a-ease-out),
-    transform 800ms var(--a-ease-out);
-}
-
+/* hidden → shown. The text arrives faster than the movement settles, so it can be read while
+   the card is still easing into place. Only opacity and transform change, which the browser
+   animates on the GPU without redrawing the card. */
 .apple-site [data-reveal="hidden"] {
   opacity: 0;
   transform: translateY(24px);
+}
+
+.apple-site [data-reveal="shown"] {
+  transition:
+    opacity 500ms var(--a-ease-out),
+    transform 700ms var(--a-ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -514,15 +517,41 @@ html:has(.apple-site) {
 
   /* globals.css cuts every transition to 0.01ms for these visitors, which makes sections pop in.
      A short fade with no movement is gentler. Longhands, so the inline stagger delay still applies. */
-  .apple-site [data-reveal] {
+  .apple-site [data-reveal="shown"] {
     transition-property: opacity !important;
     transition-duration: 300ms !important;
   }
 
-  /* The hero portrait's scale follows the scroll (HeroPortrait.jsx). Here it stays at full size;
-     !important beats the inline transform the script writes. */
+  /* The hero portrait stays at full size (rules below). */
   .apple-site .a-hero-portrait {
-    transform: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- Hero portrait ----------
+   Grows from 90% to full size between the moment its top enters the window and the moment its
+   centre reaches the window's centre, following the scroll (HeroPortrait.jsx). The track wrapper
+   names the timeline, so the scaling picture doesn't move the range it is measured by.
+   `animation-timeline` comes after the `animation` shorthand, which would reset it. */
+@keyframes a-portrait-grow {
+  from {
+    transform: scale(0.9);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .apple-site .a-hero-portrait-track {
+    view-timeline-name: --a-portrait;
+  }
+
+  .apple-site .a-hero-portrait {
+    animation: a-portrait-grow linear both;
+    animation-timeline: --a-portrait;
+    animation-range: cover 0% cover 50%;
   }
 }
 

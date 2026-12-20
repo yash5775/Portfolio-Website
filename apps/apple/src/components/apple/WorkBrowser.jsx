@@ -14,13 +14,12 @@ function projectNote(project) {
     return 'FewTone';
 }
 
-function ProjectCard({ project, index }) {
+function ProjectCard({ project }) {
     const live = liveLink(project);
     return (
         <Reveal
             as="li"
             id={project.slug}
-            delay={(index % 2) * 60}
             className="a-tile corner-continuous flex scroll-mt-[72px] flex-col overflow-hidden bg-(--a-tile)"
         >
             {/* The picture leads to the project's page too; the title link below names it. */}
@@ -72,8 +71,8 @@ export default function WorkBrowser() {
                 {shown.length} projects shown
             </p>
             <ul className="mt-10 grid gap-3 md:mt-12 md:grid-cols-2">
-                {shown.map((project, index) => (
-                    <ProjectCard key={project.id} project={project} index={index} />
+                {shown.map((project) => (
+                    <ProjectCard key={project.id} project={project} />
                 ))}
             </ul>
         </>
