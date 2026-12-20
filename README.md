@@ -82,8 +82,8 @@ The sections follow apple.com rather than copying the classic site.
 | Zoset | Resale marketplace for pre-owned traditional outfits | Not public yet |
 | Explore AI Tools | Directory of AI tools on Cloudflare Workers and D1 | [exploreaitool.com](https://www.exploreaitool.com) |
 | Bricks | AI news app for iOS and Android, with a website | [bricks.fewtone.com](https://bricks.fewtone.com) |
-| PVM BCA College | College website (freelance) | [pvm-bca-college.vercel.app](https://pvm-bca-college.vercel.app/) |
-| Vrundavan Computer Class | Coaching class website (freelance) | [vrundavancomputerclass.vercel.app](https://vrundavancomputerclass.vercel.app) |
+| PVM BCA College | College website (freelance) | [bcakeshod.com](https://www.bcakeshod.com) |
+| Vrundavan Computer Class | Coaching class website (freelance) | [vckguj.com](https://vckguj.com) |
 | KARAM PET Strap Industries | Manufacturing company website (freelance) | [karam-pet-strap-industries-1992.vercel.app](https://karam-pet-strap-industries-1992.vercel.app/) |
 
 ### Adding or editing a project
