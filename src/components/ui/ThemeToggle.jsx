@@ -10,8 +10,19 @@ import { Moon, Sun } from 'lucide-react';
 const STORAGE_KEY = 'theme';
 const LIGHT_QUERY = '(prefers-color-scheme: light)';
 
-// The reveal now playing, if any (see toggle).
-let activeReveal = null;
+// The circle reveal now playing (see toggle): { animation, back }.
+let reveal = null;
+// The latest reveal's view transition; only it may clear data-theme-reveal when it ends.
+let latestTransition = null;
+
+// Pressed again while the circle is still moving: send it back the way it came, from where it is
+// now, instead of jumping to the end and starting over. Each press flips it. Returns whether it did.
+function sendRevealBack() {
+    if (reveal?.animation.playState !== 'running') return false;
+    reveal.back = !reveal.back;
+    reveal.animation.reverse();
+    return true;
+}
 
 function appearance() {
     const chosen = document.documentElement.dataset.theme;
@@ -33,22 +44,26 @@ export default function ThemeToggle() {
 
     const toggle = (event) => {
         const root = document.documentElement;
-        const next = appearance() === 'light' ? 'dark' : 'light';
-        const apply = () => {
-            root.dataset.theme = next;
-            try { localStorage.setItem(STORAGE_KEY, next); } catch { /* private mode: still switches */ }
-            flushSync(() => setTheme(next));
+        const setAppearance = (value) => {
+            root.dataset.theme = value;
+            try { localStorage.setItem(STORAGE_KEY, value); } catch { /* private mode: still switches */ }
+            flushSync(() => setTheme(value));
         };
+
+        if (sendRevealBack()) return;
+
+        const from = appearance();
+        const next = from === 'light' ? 'dark' : 'light';
 
         // No view transitions (older browsers): switch at once.
         if (!document.startViewTransition) {
-            apply();
+            setAppearance(next);
             return;
         }
         // Reduced motion: no moving edge, just the browser's default crossfade (0.25s), so the
         // brightness still eases instead of jumping.
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            document.startViewTransition(apply);
+            document.startViewTransition(() => setAppearance(next));
             return;
         }
 
@@ -60,22 +75,40 @@ export default function ThemeToggle() {
         const y = pointer ? event.clientY : button.top + button.height / 2;
         const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
 
+        // While the transition plays, the browser shows snapshots of the page and every press lands
+        // on <html> instead of the button. Catch the ones that land on the button, so a second
+        // press can still send the circle back. (Keyboard presses reach the focused button.)
+        const onPagePress = (press) => {
+            const onButton = press.clientX >= button.left && press.clientX <= button.right
+                && press.clientY >= button.top && press.clientY <= button.bottom;
+            if (press.target === root && onButton) sendRevealBack();
+        };
+        root.addEventListener('click', onPagePress);
+
         // data-theme-reveal turns off the default crossfade for this transition (globals.css).
         root.dataset.themeReveal = '';
-        const transition = document.startViewTransition(apply);
-        activeReveal = transition;
+        const transition = document.startViewTransition(() => setAppearance(next));
+        latestTransition = transition;
+        const current = { animation: null, back: false };
         transition.ready
             .then(() => {
-                root.animate(
+                current.animation = root.animate(
                     { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
                     // Timing measured from the reference recording: 425ms, ease-out on the radius.
                     { duration: 425, easing: 'ease-out', pseudoElement: '::view-transition-new(root)' },
                 );
+                reveal = current;
+                // Sent back: the circle has shrunk away, so return to the previous appearance.
+                // This runs before the browser removes the transition's overlay, so nothing flashes.
+                current.animation.finished.then(() => {
+                    if (current.back) setAppearance(from);
+                }, () => { /* cancelled by a newer switch */ });
             })
-            .catch(() => { /* skipped, e.g. by a second press: the page has already switched */ });
-        // A second press mid-reveal starts a new one; only the latest may clear the attribute.
+            .catch(() => { /* skipped by a newer switch: the page has already switched */ });
         const done = () => {
-            if (activeReveal === transition) delete root.dataset.themeReveal;
+            root.removeEventListener('click', onPagePress);
+            if (reveal === current) reveal = null;
+            if (latestTransition === transition) delete root.dataset.themeReveal;
         };
         transition.finished.then(done, done);
     };

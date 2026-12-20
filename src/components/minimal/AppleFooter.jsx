@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { featuredProjects } from '@/data/projects';
 import StyleSwitch from './StyleSwitch';
-import { EMAIL, GITHUB, INSTAGRAM, LINKEDIN, PHONE_DISPLAY, PHONE_LINK, RESUME_URL, WHATSAPP, minimalPath, projectHref } from './content';
+import { EMAIL, GITHUB, INSTAGRAM, LINKEDIN, PHONE_DISPLAY, PHONE_LINK, WHATSAPP, minimalPath, projectHref } from './content';
 
 const columns = [
     {
@@ -10,8 +10,9 @@ const columns = [
             { name: 'Home', href: minimalPath() },
             { name: 'Work', href: minimalPath('/work') },
             { name: 'Compare', href: minimalPath('/compare') },
+            { name: 'Stack', href: minimalPath('/stack') },
             { name: 'About', href: minimalPath('/about') },
-            { name: 'Resume (PDF)', href: RESUME_URL, external: true },
+            { name: 'Resume', href: minimalPath('/resume') },
         ],
     },
     {

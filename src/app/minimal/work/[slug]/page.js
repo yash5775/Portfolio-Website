@@ -165,12 +165,13 @@ export default async function ProjectPage({ params }) {
                         <div className="grid gap-3">
                             {project.flows.map((flow) => (
                                 <Reveal key={flow.title} className="a-tile corner-continuous bg-(--a-tile-alt) p-8 md:p-12">
-                                    <h3 className="a-card-title">{flow.title}</h3>
-                                    <ol className="a-steps mt-8 md:mt-10">
+                                    <h3 className="a-title">{flow.title}</h3>
+                                    {/* role="list": Safari drops list semantics from a list without bullets. */}
+                                    <ol role="list" className="a-flow mt-8 md:mt-12">
                                         {flow.steps.map((step, index) => (
-                                            <li key={step} className="a-step">
-                                                <span className="a-step-num" aria-hidden="true">{index + 1}</span>
-                                                <span className="a-body">{step}</span>
+                                            <li key={step} className="a-flow-step a-card-title">
+                                                <span className="a-flow-num" aria-hidden="true">{index + 1}</span>
+                                                <span>{step}</span>
                                             </li>
                                         ))}
                                     </ol>

@@ -68,6 +68,7 @@ export default function Navbar() {
         { title: 'Home', href: pagePath() },
         { title: 'About', href: pagePath('/about') },
         { title: 'Work', href: pagePath('/work') },
+        { title: 'Resume', href: pagePath('/resume') },
         { title: 'Contact', href: pagePath('/contact') }
     ];
 

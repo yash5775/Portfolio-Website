@@ -55,7 +55,9 @@ public/                      Images, project mockups, icons, the hero video and 
 | [`/motion/work`](https://yash.plyxs.in/motion/work) | Every project, filterable by FewTone and freelance |
 | `/motion/work/<slug>` | A case study: the brief, key numbers, what was built, problems solved, user flows, the stack layer by layer, and the next project |
 | [`/motion/about`](https://yash.plyxs.in/motion/about) | Contact details, experience at FewTone, skills and education |
+| `/motion/compare` | Pick three projects and compare them side by side, from the platforms down to the database |
 | `/motion/stack` | Every tool, grouped by layer, linked to the projects that use it |
+| `/motion/resume` | The resume as a page, word for word, with the PDF to download |
 | `/motion/contact` | Email, WhatsApp, phone, LinkedIn, GitHub, local time and the resume |
 
 It also has a loading screen, a custom cursor, a grain overlay and a light/dark switch.
@@ -71,7 +73,9 @@ The sections follow apple.com rather than copying the Motion style.
 | `/minimal/work/<slug>` | A product page with a sticky local nav: overview, highlights, features, how it works, problems solved |
 | `/minimal/work/<slug>/specs` | Tech Specs for the project, layer by layer |
 | `/minimal/compare` | Pick projects and compare them side by side |
+| `/minimal/stack` | Every tool, grouped by layer, linked to the projects that use it |
 | [`/minimal/about`](https://yash.plyxs.in/minimal/about) | Background, the product lineup, skills, education and interests |
+| `/minimal/resume` | The resume as a page, laid out like Tech Specs, with the PDF to download |
 
 ## Projects on the site
 
@@ -94,6 +98,11 @@ stack). Leave a list empty when it doesn't apply, and the pages leave that part 
 `featured: true` to show it on the home pages.
 
 The project's picture goes in `public/`, at the path given in `image`.
+
+### Updating the resume
+
+The Resume pages read `src/data/resume.js`, the PDF word for word. When the PDF in `public/`
+changes, change that file to match.
 
 ## Getting started
 
@@ -141,7 +150,8 @@ style, change the last `source: '/'` redirect there.
 
 **Switching.** Each footer has a link to the same page in the other style ("Switch to Minimal",
 "Switch to Motion"). Where the other style has no such page, it goes to the nearest one: Motion's
-Stack opens Minimal's About, and Minimal's Compare opens Motion's Work.
+Contact opens Minimal's contact section, and a project's Tech Specs in Minimal open its case study
+in Motion.
 
 **Keeping the styles apart.** The root layout loads no CSS; each style's layout loads its own. So
 a page carries only its style's CSS. For the same reason, links between the styles are plain `<a>`

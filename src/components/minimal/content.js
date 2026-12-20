@@ -12,14 +12,13 @@ export const MOTION_PATH = '/motion';
 
 // The Motion page that matches a page here (with or without the /minimal in front).
 // Used by the style switch in the footer, and as each page's canonical address: search engines
-// index the Motion pages only. Motion has no Tech Specs or Compare page, so those go to the
-// project's case study and to Work.
+// index the Motion pages only. Motion has no Tech Specs page, so a project's specs go to its
+// case study.
 export function motionPathFor(pathname) {
     const path = pathname.startsWith(MINIMAL_PATH) ? pathname.slice(MINIMAL_PATH.length) || '/' : pathname;
     const project = path.match(/^\/work\/([\w-]+)(\/specs)?$/);
     if (project) return `${MOTION_PATH}/work/${project[1]}`;
-    if (path === '/work' || path === '/compare') return `${MOTION_PATH}/work`;
-    if (path === '/about') return `${MOTION_PATH}/about`;
+    if (/^\/(work|compare|stack|about|resume)$/.test(path)) return `${MOTION_PATH}${path}`;
     return MOTION_PATH;
 }
 
@@ -35,8 +34,9 @@ export const INSTAGRAM = 'https://www.instagram.com/yash_chaniyara__/';
 export const navItems = [
     { title: 'Work', href: minimalPath('/work') },
     { title: 'Compare', href: minimalPath('/compare') },
+    { title: 'Stack', href: minimalPath('/stack') },
     { title: 'About', href: minimalPath('/about') },
-    { title: 'Resume', href: RESUME_URL, external: true },
+    { title: 'Resume', href: minimalPath('/resume') },
     { title: 'Contact', href: '#contact' },
 ];
 

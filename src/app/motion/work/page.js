@@ -9,7 +9,7 @@ import Image from 'next/image';
 import RollingText from '@/components/ui/RollingText';
 import Link from 'next/link';
 import { projects as allProjects, projectTabs as tabs } from '@/data/projects';
-import { projectPath } from '@/lib/site';
+import { pagePath, projectPath } from '@/lib/site';
 
 // "Case Study" and "Live Site" under each project: rolling text with an arrow that slides out.
 function ProjectLink({ href, external = false, label, children }) {
@@ -53,6 +53,12 @@ export default function WorkPage() {
                         <p className="text-ink/60 text-lg md:text-xl leading-relaxed">
                             Marketplace and directory products I build at FewTone, plus earlier freelance websites for a college, a coaching class and a manufacturer.
                         </p>
+                        <Link href={pagePath('/compare')} className="group mt-6 inline-flex items-center gap-2 text-lg font-medium text-ink/70 hover:text-ink transition-colors">
+                            Compare them side by side
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+                                <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                        </Link>
                     </div>
                 </div>
 

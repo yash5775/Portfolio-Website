@@ -840,68 +840,39 @@ html:has(.apple-site) {
   }
 }
 
-/* ---------- Steps (How it works) ----------
-   Numbered steps joined by a hairline: down the page on phones, across it from 768px. */
+/* ---------- Flows (How it works) ----------
+   apple.com's two-tone type instead of a stepper: each step's number and name share one size,
+   the number in the secondary grey and the name in the text colour. The numbers carry the order,
+   so there are no circles or connecting lines. A numbered list on phones; from 768px, one row of
+   equal columns, read left to right. */
 
-.apple-site .a-steps {
+.apple-site .a-flow {
   display: grid;
-  gap: 20px;
+  gap: 14px;
 }
 
-.apple-site .a-step {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 16px;
+.apple-site .a-flow-step {
+  display: grid;
+  grid-template-columns: 1.25em minmax(0, 1fr);
+  column-gap: 10px;
 }
 
-.apple-site .a-step-num {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background-color: var(--a-text);
-  color: var(--a-bg);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: -0.016em;
-}
-
-.apple-site .a-step:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: 15.5px;
-  top: 32px;
-  bottom: -20px;
-  width: 1px;
-  background-color: var(--a-sep);
+.apple-site .a-flow-num {
+  color: var(--a-text-2);
+  font-variant-numeric: tabular-nums;
 }
 
 @media (min-width: 768px) {
-  .apple-site .a-steps {
+  .apple-site .a-flow {
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: 24px;
   }
 
-  .apple-site .a-step {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-  }
-
-  .apple-site .a-step:not(:last-child)::after {
-    left: 44px;
-    right: -4px;
-    top: 15.5px;
-    bottom: auto;
-    width: auto;
-    height: 1px;
+  .apple-site .a-flow-step {
+    grid-template-columns: none;
+    align-content: start;
+    row-gap: 4px;
   }
 }
 

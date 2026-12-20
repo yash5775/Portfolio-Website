@@ -76,7 +76,9 @@ export default function LargeFooter() {
                                 { name: 'Home', href: pagePath() },
                                 { name: 'About', href: pagePath('/about') },
                                 { name: 'Work', href: pagePath('/work') },
+                                { name: 'Compare', href: pagePath('/compare') },
                                 { name: 'Stack', href: pagePath('/stack') },
+                                { name: 'Resume', href: pagePath('/resume') },
                                 { name: 'Contact', href: pagePath('/contact') },
                                 // The same page in the site's other style, a separate app: a plain link.
                                 { name: 'Switch to Minimal', href: minimalPathFor(pathname), otherStyle: true }

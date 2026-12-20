@@ -24,12 +24,11 @@ export const pagePath = (path = '/') => (path === '/' ? MOTION_PATH : `${MOTION_
 // The case study of a project.
 export const projectPath = (project) => pagePath(`/work/${project.slug}`);
 
-// The same page in the Minimal style, for the switch in the footer. Stack and Contact have no
-// page there: the skills are on its About page, and its contact details end every page.
+// The same page in the Minimal style, for the switch in the footer. Contact has no page there:
+// its contact details end every page.
 export function minimalPathFor(pathname) {
     const path = pathname.startsWith(MOTION_PATH) ? pathname.slice(MOTION_PATH.length) : pathname;
-    if (path === '/stack') return `${MINIMAL_PATH}/about`;
     if (path === '/contact') return `${MINIMAL_PATH}#contact`;
-    if (/^\/(work(\/[\w-]+)?|about)$/.test(path)) return `${MINIMAL_PATH}${path}`;
+    if (/^\/(work(\/[\w-]+)?|about|compare|stack|resume)$/.test(path)) return `${MINIMAL_PATH}${path}`;
     return MINIMAL_PATH;
 }

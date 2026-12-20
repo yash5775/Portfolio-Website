@@ -12,7 +12,6 @@ const images = [{ url: '/opengraph-image.png', alt: 'Yash Chaniyara, full-stack 
 export const metadata = {
     title,
     description,
-    // The Motion style has no compare page; its Work page is the nearest.
     alternates: { canonical: motionPathFor('/compare') },
     openGraph: { title, description, images, siteName: 'Yash Chaniyara', locale: 'en_US', type: 'website' },
     twitter: { card: 'summary_large_image', title, description, images },
