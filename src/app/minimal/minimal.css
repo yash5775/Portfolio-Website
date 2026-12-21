@@ -19,10 +19,15 @@
   --a-btn-hover: #0077ed;
   --a-focus: #0071e3;
   --a-nav: rgba(255, 255, 255, 0.72);
-  --a-segment-track: rgba(118, 118, 128, 0.12);
-  --a-segment-thumb: #ffffff;
   --a-paddle: rgba(210, 210, 215, 0.64);
   --a-paddle-hover: rgba(223, 223, 227, 0.7);
+  /* The Apple Store's own values, from its stylesheet ("Store" below). */
+  --a-paddle-active: rgba(194, 194, 199, 0.654);
+  --a-paddle-icon: rgba(0, 0, 0, 0.56);
+  --a-paddle-icon-hover: rgba(0, 0, 0, 0.64);
+  --a-card-button: #e8e8ed;
+  --a-card-button-icon: rgba(0, 0, 0, 0.56);
+  --a-chiclet-hover: #000000;
   /* Apple's system colours, in the darker shades apple.com uses on white. Icons only. */
   --a-blue: #0071e3;
   --a-green: #248a3d;
@@ -32,6 +37,8 @@
   --a-teal: #0071a4;
   --a-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --a-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  /* easeOutQuad: the curve apple.com's Mac pages bring sections in with. */
+  --a-ease-reveal: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
   min-height: 100vh;
   background-color: var(--a-bg);
@@ -61,10 +68,14 @@
     --a-link: #2997ff;
     --a-focus: #2997ff;
     --a-nav: rgba(22, 22, 23, 0.72);
-    --a-segment-track: rgba(118, 118, 128, 0.24);
-    --a-segment-thumb: #636366;
     --a-paddle: rgba(66, 66, 69, 0.72);
     --a-paddle-hover: rgba(73, 73, 76, 0.72);
+    --a-paddle-active: rgba(57, 57, 60, 0.742);
+    --a-paddle-icon: rgba(255, 255, 255, 0.8);
+    --a-paddle-icon-hover: #ffffff;
+    --a-card-button: #48484a;
+    --a-card-button-icon: #f5f5f7;
+    --a-chiclet-hover: #ffffff;
     --a-blue: #2997ff;
     --a-green: #30d158;
     --a-orange: #ff9f0a;
@@ -86,10 +97,14 @@
   --a-link: #2997ff;
   --a-focus: #2997ff;
   --a-nav: rgba(22, 22, 23, 0.72);
-  --a-segment-track: rgba(118, 118, 128, 0.24);
-  --a-segment-thumb: #636366;
   --a-paddle: rgba(66, 66, 69, 0.72);
   --a-paddle-hover: rgba(73, 73, 76, 0.72);
+  --a-paddle-active: rgba(57, 57, 60, 0.742);
+  --a-paddle-icon: rgba(255, 255, 255, 0.8);
+  --a-paddle-icon-hover: #ffffff;
+  --a-card-button: #48484a;
+  --a-card-button-icon: #f5f5f7;
+  --a-chiclet-hover: #ffffff;
   --a-blue: #2997ff;
   --a-green: #30d158;
   --a-orange: #ff9f0a;
@@ -357,11 +372,10 @@ html:has(.apple-site) {
   transform: scale(0.97);
 }
 
-/* Controls with their own press feedback (scale, sliding thumb, icon morph) skip the grey box
-   iOS flashes over a tapped element. Plain text links keep it: it is their only press feedback. */
+/* Controls with their own press feedback (scale, icon morph) skip the grey box iOS flashes over
+   a tapped element. Plain text links keep it: it is their only press feedback. */
 .apple-site .a-btn,
 .apple-site .a-btn-secondary,
-.apple-site .a-segment,
 .apple-site .a-nav button {
   -webkit-tap-highlight-color: transparent;
 }
@@ -455,67 +469,45 @@ html:has(.apple-site) {
   }
 }
 
-/* ---------- Segmented control (Work page filter) ----------
-   Equal 96px segments, so the thumb moves by whole segment widths: translateX(100%) per step.
-   A CSS transition, not a JS layout animation, because it plays while the project grid
-   re-renders. Plain radii: these corners are too small for the continuous curve to show. */
-
-.apple-site .a-segmented {
-  position: relative;
-  display: inline-grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 96px;
-  padding: 2px;
-  border-radius: 9px;
-  background-color: var(--a-segment-track);
-}
-
-.apple-site .a-segment {
-  position: relative;
-  height: 32px;
-  border-radius: 7px;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: -0.006em;
-  color: var(--a-text);
-}
-
-.apple-site .a-segment-thumb {
-  position: absolute;
-  top: 2px;
-  bottom: 2px;
-  left: 2px;
-  width: 96px;
-  border-radius: 7px;
-  background-color: var(--a-segment-thumb);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04);
-  transition: transform 250ms var(--a-ease-in-out);
-}
-
 /* ---------- Scroll reveal ----------
    Sections fade up once as they come into view (Reveal.jsx, which sets any stagger delay
    inline). With reduced motion they only fade, without moving (rules at the end). */
 
-/* hidden → shown. The text arrives faster than the movement settles, so it can be read while
-   the card is still easing into place. Only opacity and transform change, which the browser
-   animates on the GPU without redrawing the card. */
+/* hidden → shown, timed from a recording of apple.com's Mac page in Safari: the card rises 24px
+   and settles in 500ms while its fade runs on to 700ms, both on easeOutQuad. That curve starts
+   gently (about a quarter of the fade in the first 100ms), so if the browser needs a frame or two
+   to get going, the card is still faint instead of half there and then popping in. Only opacity
+   and transform change, which the browser animates on the GPU without redrawing the card.
+   Hidden at 0.001, not 0: still invisible (it rounds to nothing on screen), but WebKit doesn't
+   paint an element at opacity 0 at all, so a card with a large picture was painted in the first
+   frame of its fade, and Safari stalled there. Measured in WebKit over six scrolls of the home
+   page: 5 stalls in all instead of 21. */
 .apple-site [data-reveal="hidden"] {
-  opacity: 0;
+  opacity: 0.001;
   transform: translateY(24px);
 }
 
 .apple-site [data-reveal="shown"] {
   transition:
-    opacity 500ms var(--a-ease-out),
-    transform 700ms var(--a-ease-out);
+    opacity 700ms var(--a-ease-reveal),
+    transform 500ms var(--a-ease-reveal);
+}
+
+/* Set by Reveal.jsx from half a window before the element arrives until its fade ends, as
+   apple.com does: the browser gives it its own layer, so its fade runs on the GPU from the first
+   frame. In WebKit that matters most for a delayed fade (the second and third card of a row):
+   without a layer of its own it stood still while the page was busy, then popped in. */
+.apple-site [data-reveal-ready] {
+  will-change: opacity, transform;
 }
 
 /* ---------- Arrive on load ----------
    The same slide and fade for content already on screen when the page opens (Arrive.jsx): a CSS
    animation, so it starts with the first paint instead of after the page's script loads.
    Backwards fill only: it holds the start state through the stagger delay, then the element's
-   normal styles take over. (apple.com's own reveals use easeInOutQuad over 0.9s; its slow start
-   made cards look late while scrolling, so both here ease out instead.) */
+   normal styles take over. Same timing as the scroll reveal. (apple.com's AirPods page uses
+   easeInOutQuad over 0.9s, whose slow start made cards look late while scrolling; its Mac pages
+   ease out, as both do here.) */
 
 @keyframes a-arrive-fade {
   from {
@@ -531,8 +523,8 @@ html:has(.apple-site) {
 
 .apple-site .a-arrive {
   animation:
-    a-arrive-fade 500ms var(--a-ease-out) backwards,
-    a-arrive-rise 700ms var(--a-ease-out) backwards;
+    a-arrive-fade 700ms var(--a-ease-reveal) backwards,
+    a-arrive-rise 500ms var(--a-ease-reveal) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -545,6 +537,10 @@ html:has(.apple-site) {
   .apple-site [data-reveal="shown"] {
     transition-property: opacity !important;
     transition-duration: 300ms !important;
+  }
+
+  .apple-site [data-reveal-ready] {
+    will-change: opacity;
   }
 
   .apple-site .a-arrive {
@@ -726,20 +722,29 @@ html:has(.apple-site) {
   }
 }
 
-/* The round previous/next buttons under a gallery. */
+/* The round previous/next buttons under a gallery or shelf: 36px across, 20px apart, colours and
+   timing from the Apple Store's stylesheet (.paddlenav). The ::after keeps a 44px area to tap. */
 .apple-site .a-paddle {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background-color: var(--a-paddle);
-  color: var(--a-text);
+  color: var(--a-paddle-icon);
   -webkit-tap-highlight-color: transparent;
   transition:
-    background-color 200ms ease,
-    opacity 200ms ease;
+    background-color 100ms linear,
+    color 100ms linear,
+    opacity 100ms linear;
+}
+
+.apple-site .a-paddle::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
 }
 
 /* At either end. aria-disabled rather than disabled, so a paddle that was just pressed
@@ -752,7 +757,345 @@ html:has(.apple-site) {
 @media (hover: hover) and (pointer: fine) {
   .apple-site .a-paddle:not([aria-disabled="true"]):hover {
     background-color: var(--a-paddle-hover);
+    color: var(--a-paddle-icon-hover);
   }
+}
+
+.apple-site .a-paddle:not([aria-disabled="true"]):active {
+  background-color: var(--a-paddle-active);
+  color: var(--a-paddle-icon-hover);
+}
+
+/* ---------- Store ----------
+   Pieces of the Apple Store page (apple.com/store), measured frame by frame from a screen
+   recording of it in Safari on a 1460px-wide window and checked against the store's own
+   stylesheet (store-home.css), whose values are used where it has them (StoreCards.jsx, Shelf.jsx):
+   - Its content runs 1180px wide, 140px in from each side at that width.
+   - Shelves: a heading, 24px, a row of cards 20px apart, 20px, two 36px paddles at the right,
+     then 64px to the next heading.
+   - Cards (.rf-ccard-content): 400 by 500, text 28px in. At rest 2px 4px 12px at 8% black.
+     Under the pointer or keyboard focus the card grows 1% from its centre (to 404 by 505) and its
+     shadow deepens to 2px 4px 16px at 16%, 20% on a dark card, over 0.3s on
+     cubic-bezier(0, 0, 0.5, 1). The recording shows 400 to 404 on these cards; the one card that
+     grows 2% there ("Customise their Mac") is a card nested in a card, both scaling 1%. */
+
+.apple-site {
+  --a-store-inset: max(22px, calc((100% - 1180px) / 2));
+  --a-shelf-shadow: 2px 4px 12px rgba(0, 0, 0, 0.08);
+  --a-shelf-shadow-hover: 2px 4px 16px rgba(0, 0, 0, 0.16);
+  --a-shelf-shadow-hover-dark: 2px 4px 16px rgba(0, 0, 0, 0.2);
+  --a-shelf-ease: cubic-bezier(0, 0, 0.5, 1);
+}
+
+/* The page's opening: the title on the left, a two-line headline and links on the right. */
+.apple-site .a-store-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px 40px;
+  padding-inline: var(--a-store-inset);
+}
+
+.apple-site .a-store-title {
+  font-size: 56px;
+  line-height: 1.07143;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.apple-site .a-store-aside-title {
+  max-width: 300px;
+  font-size: 24px;
+  line-height: 1.16667;
+  font-weight: 600;
+  letter-spacing: 0.009em;
+  text-wrap: balance;
+}
+
+.apple-site .a-store-links {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.42859;
+  letter-spacing: -0.016em;
+}
+
+@media (min-width: 768px) {
+  .apple-site .a-store-title {
+    font-size: 80px;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+
+  .apple-site .a-store-aside {
+    padding-top: 6px;
+    text-align: right;
+  }
+
+  .apple-site .a-store-aside-title {
+    max-width: 280px;
+    margin-left: auto;
+    font-size: 28px;
+    line-height: 1.14286;
+    letter-spacing: 0.007em;
+  }
+
+  .apple-site .a-store-links {
+    justify-items: end;
+  }
+}
+
+/* The row of pictures with names under them (Mac, iPhone, iPad... on the store). 136px each,
+   10px apart, a 120 by 78 picture and a 14px name; the name darkens under the pointer. */
+.apple-site .a-chiclets {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-inline: var(--a-store-inset);
+}
+
+.apple-site .a-chiclets::-webkit-scrollbar {
+  display: none;
+}
+
+.apple-site .a-chiclets-list {
+  display: flex;
+  gap: 10px;
+  width: max-content;
+}
+
+.apple-site .a-chiclet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 136px;
+  padding-block: 4px;
+  text-align: center;
+}
+
+.apple-site .a-chiclet-picture {
+  position: relative;
+  display: block;
+  width: 120px;
+  height: 78px;
+  overflow: hidden;
+  border-radius: calc(10px * var(--corner-scale, 1));
+}
+
+.apple-site .a-chiclet-label {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.28577;
+  font-weight: 600;
+  letter-spacing: -0.016em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apple-site .a-chiclet:hover .a-chiclet-label {
+    color: var(--a-chiclet-hover);
+  }
+}
+
+/* "The latest. Wonderful and colourful choices." */
+.apple-site .a-shelf-heading {
+  padding-inline: var(--a-store-inset);
+  margin-bottom: 24px;
+  font-size: 24px;
+  line-height: 1.16667;
+  font-weight: 600;
+  letter-spacing: 0.009em;
+}
+
+@media (min-width: 768px) {
+  .apple-site .a-shelf-heading {
+    font-size: 28px;
+    line-height: 1.14286;
+    letter-spacing: 0.007em;
+  }
+}
+
+.apple-site .a-shelf-heading-line {
+  color: var(--a-text-2);
+}
+
+/* The row. It scrolls, so it would clip a card's growth and shadow: it keeps room for them in
+   its padding, and the negative margins give that room back to the spacing around it. */
+.apple-site .a-shelf {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 24px var(--a-store-inset) 40px;
+  margin-block: -24px -40px;
+  scroll-padding-inline: var(--a-store-inset);
+}
+
+.apple-site .a-shelf::-webkit-scrollbar {
+  display: none;
+}
+
+.apple-site .a-shelf > * {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+/* In line with the site's 1200px column (max-w-[1200px] with 22px padding) instead. */
+.apple-site .a-shelf-site {
+  --a-store-inset: max(22px, calc((100% - 1156px) / 2));
+}
+
+.apple-site .a-shelf-paddles {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  margin-top: 20px;
+  padding-inline: var(--a-store-inset);
+}
+
+/* A card. The shadow and the growth sit on the <li>, which isn't clipped: in Safari and Firefox
+   the card inside is clipped to its continuous corners, which would cut a shadow off. */
+.apple-site .a-shelf-item {
+  position: relative;
+  display: flex;
+  width: 309px;
+  height: 450px;
+  border-radius: 28px;
+  box-shadow: var(--a-shelf-shadow);
+  transition:
+    transform 300ms var(--a-shelf-ease),
+    box-shadow 300ms var(--a-shelf-ease);
+}
+
+@media (min-width: 768px) {
+  .apple-site .a-shelf-item {
+    width: 400px;
+    height: 500px;
+  }
+}
+
+/* Keyboard focus lifts the card too, as the store's :focus-within does. */
+.apple-site .a-shelf-item:has(> a:focus-visible) {
+  transform: scale(1.01);
+  box-shadow: var(--a-shelf-shadow-hover);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apple-site .a-shelf-item:has(> a):hover {
+    transform: scale(1.01);
+    box-shadow: var(--a-shelf-shadow-hover);
+  }
+}
+
+.apple-site .a-shelf-item:has(> a[data-on="light"]:focus-visible) {
+  box-shadow: var(--a-shelf-shadow-hover-dark);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apple-site .a-shelf-item:has(> a[data-on="light"]):hover {
+    box-shadow: var(--a-shelf-shadow-hover-dark);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apple-site .a-shelf-item:has(> a):hover,
+  .apple-site .a-shelf-item:has(> a:focus-visible) {
+    transform: none;
+  }
+}
+
+.apple-site .a-shelf-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Drawn inside: the card's corner clip (Safari, Firefox) would cut a ring drawn outside it. */
+.apple-site .a-shelf-card:focus-visible {
+  outline-offset: -4px;
+}
+
+.apple-site .a-shelf-card-text {
+  padding: 28px 28px 0;
+}
+
+.apple-site .a-shelf-card-eyebrow {
+  font-size: 12px;
+  line-height: 1.33337;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--t-text-2);
+}
+
+/* Phone sizes first (the store's own for phones: 309 by 450 cards, a 21px name, 14px line). */
+.apple-site .a-shelf-card-title {
+  margin-top: 7px;
+  font-size: 21px;
+  line-height: 1.19048;
+  font-weight: 600;
+  letter-spacing: 0.011em;
+}
+
+.apple-site .a-shelf-card-line {
+  padding-top: 6px;
+  padding-right: 40px;
+  font-size: 14px;
+  line-height: 1.28577;
+  letter-spacing: -0.016em;
+}
+
+@media (min-width: 768px) {
+  .apple-site .a-shelf-card-title {
+    margin-top: 8px;
+    font-size: 28px;
+    line-height: 1.14286;
+    letter-spacing: 0.007em;
+  }
+
+  .apple-site .a-shelf-card-line {
+    padding-top: 10px;
+    font-size: 17px;
+    line-height: 1.23536;
+    letter-spacing: -0.022em;
+  }
+}
+
+/* The picture fills the bottom of the card, on the card's colour (the picture's own). */
+.apple-site .a-shelf-card-media {
+  position: relative;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin-top: auto;
+}
+
+/* The store's round button in a card's corner: 36px, 20px in from the bottom and right. */
+.apple-site .a-card-button {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--a-card-button);
+  color: var(--a-card-button-icon);
+}
+
+/* On a project's colour the card looks the same in light and dark appearance, like its picture. */
+.apple-site [data-on] .a-card-button {
+  background-color: #e8e8ed;
+  color: rgba(0, 0, 0, 0.56);
 }
 
 /* ---------- Local navigation (project pages) ----------

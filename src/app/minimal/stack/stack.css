@@ -1,0 +1,667 @@
+/* The Stack page, Minimal style. Imported by app/minimal/stack/page.js only, so none of this
+   reaches another page. Colours come from minimal.css's tokens; the greys this page adds are set
+   for light and dark appearance just below. Keyframes a-arrive-fade comes from minimal.css. */
+
+.apple-site .stk,
+.apple-site .stx {
+  /* The exploded stack */
+  --stk-top: #f5f5f7;
+  --stk-edge: #d2d2d7;
+  --stk-side: #dcdce1;
+  --stk-shadow: rgba(0, 0, 0, 0.05);
+  --stk-glyph: #6e6e73;
+  /* The explorer: chips on the translucent bar, icons on the grey panel. Faded chip text
+     (#6e6e73) is 4.57:1 on the chip. */
+  --stx-chip: #f2f2f4;
+  --stx-chip-hover: #e8e8ed;
+  --stx-icon: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .apple-site .stk,
+  :root:not([data-theme="light"]) .apple-site .stx {
+    --stk-top: #1c1c1e;
+    --stk-edge: #48484a;
+    --stk-side: #111112;
+    --stk-shadow: transparent;
+    --stk-glyph: #98989d;
+    --stx-chip: #2c2c2e;
+    --stx-chip-hover: #3a3a3c;
+    --stx-icon: #2c2c2e;
+  }
+}
+
+:root[data-theme="dark"] .apple-site .stk,
+:root[data-theme="dark"] .apple-site .stx {
+  --stk-top: #1c1c1e;
+  --stk-edge: #48484a;
+  --stk-side: #111112;
+  --stk-shadow: transparent;
+  --stk-glyph: #98989d;
+  --stx-chip: #2c2c2e;
+  --stx-chip-hover: #3a3a3c;
+  --stx-icon: #2c2c2e;
+}
+
+/* ---------- Exploded stack (StackLayers.jsx) ----------
+   On load the layers start pressed against the middle one and spread to their places: one
+   explanatory moment, so it may run longer than a UI transition (1.1s, strong ease-out). A CSS
+   animation, so it starts with the first paint and runs off the main thread. Only transform and
+   opacity move, and each layer is its own box, so nothing is redrawn while it plays. */
+
+@keyframes stk-spread {
+  from {
+    transform: translateY(var(--stk-from));
+  }
+}
+
+.apple-site .stk {
+  position: relative;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .apple-site .stk {
+    translate: var(--stk-centre) 0;
+  }
+}
+
+.apple-site .stk-layer {
+  position: absolute;
+  pointer-events: none;
+  transform: translateY(var(--stk-lift, 0px));
+  transition: transform 300ms var(--a-ease-out);
+  animation:
+    stk-spread 1100ms var(--a-ease-out) var(--stk-delay) backwards,
+    a-arrive-fade 500ms var(--a-ease-reveal) var(--stk-delay) backwards;
+}
+
+.apple-site .stk-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.apple-site .stk-shadow {
+  fill: var(--stk-shadow);
+}
+
+.apple-site .stk-side {
+  fill: var(--stk-side);
+}
+
+/* Only the layer's own shape answers the pointer, not its whole box. */
+.apple-site .stk-top {
+  fill: var(--stk-top);
+  stroke: var(--stk-edge);
+  stroke-width: 1;
+  pointer-events: visiblePainted;
+}
+
+.apple-site .stk-glyphs {
+  color: var(--stk-glyph);
+  pointer-events: none;
+  transition: color 200ms ease;
+}
+
+.apple-site .stk-labels {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.apple-site .stk-label {
+  position: absolute;
+  pointer-events: auto;
+  transform: translateY(calc(-50% + var(--stk-lift, 0px)));
+  transition: transform 300ms var(--a-ease-out);
+  animation: a-arrive-fade 600ms var(--a-ease-reveal) var(--stk-delay) backwards;
+}
+
+.apple-site .stk-label-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--stk-name, var(--a-text));
+  transition: color 200ms ease;
+}
+
+.apple-site .stk-leader {
+  flex: none;
+  width: 18px;
+  height: 1px;
+  background-color: var(--stk-leader, var(--a-sep));
+  transition: background-color 200ms ease;
+}
+
+.apple-site .stk-label-name {
+  display: block;
+  font-size: 13px;
+  line-height: 1.23;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.apple-site .stk-label-count {
+  display: block;
+  margin-top: 1px;
+  font-size: 12px;
+  line-height: 1.33337;
+  letter-spacing: -0.01em;
+  color: var(--a-text-2);
+}
+
+@media (min-width: 768px) {
+  .apple-site .stk-leader {
+    width: 36px;
+  }
+
+  .apple-site .stk-label-link {
+    gap: 12px;
+  }
+
+  .apple-site .stk-label-name {
+    font-size: 17px;
+    line-height: 1.23536;
+    letter-spacing: -0.022em;
+  }
+
+  .apple-site .stk-label-count {
+    font-size: 14px;
+    line-height: 1.42859;
+    letter-spacing: -0.016em;
+  }
+}
+
+/* Pointing at a layer or its label (or tabbing to the label) lifts that layer and its label
+   together, and colours its logos and line. Each selector pairs a layer with its own label. */
+@media (hover: hover) and (pointer: fine) {
+  .apple-site .stk:has([data-layer="0"]:hover) [data-layer="0"],
+  .apple-site .stk:has([data-layer="1"]:hover) [data-layer="1"],
+  .apple-site .stk:has([data-layer="2"]:hover) [data-layer="2"],
+  .apple-site .stk:has([data-layer="3"]:hover) [data-layer="3"],
+  .apple-site .stk:has([data-layer="4"]:hover) [data-layer="4"] {
+    --stk-lift: -10px;
+    --stk-glyph: var(--a-blue);
+    --stk-leader: var(--a-blue);
+    --stk-name: var(--a-link);
+  }
+}
+
+.apple-site .stk:has([data-layer="0"] :focus-visible) [data-layer="0"],
+.apple-site .stk:has([data-layer="1"] :focus-visible) [data-layer="1"],
+.apple-site .stk:has([data-layer="2"] :focus-visible) [data-layer="2"],
+.apple-site .stk:has([data-layer="3"] :focus-visible) [data-layer="3"],
+.apple-site .stk:has([data-layer="4"] :focus-visible) [data-layer="4"] {
+  --stk-lift: -10px;
+  --stk-glyph: var(--a-blue);
+  --stk-leader: var(--a-blue);
+  --stk-name: var(--a-link);
+}
+
+/* ---------- Most used: a meter list ----------
+   One row per tool: its name, a bar against all seven projects, and the figure. One hue (the
+   site's blue) on a lighter step of itself. Each bar slides in from the left once the list
+   comes into view (Reveal.jsx), one after another. */
+
+/* No margin here: this file isn't in a cascade layer, so it would beat the page's Tailwind
+   margin utilities (mt-12) on the same element. */
+.apple-site .stm {
+  padding: 8px 24px;
+  list-style: none;
+  background-color: var(--a-tile-alt);
+}
+
+.apple-site .stm-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "glyph name figure"
+    ". track track";
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 10px;
+  padding-block: 16px;
+  border-top: 1px solid var(--a-sep);
+}
+
+.apple-site .stm-row:first-child {
+  border-top: 0;
+}
+
+.apple-site .stm-glyph {
+  grid-area: glyph;
+  width: 24px;
+  height: 24px;
+}
+
+.apple-site .stm-name {
+  grid-area: name;
+  font-weight: 600;
+}
+
+.apple-site .stm-figure {
+  grid-area: figure;
+  color: var(--a-text-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.apple-site .stm-track {
+  grid-area: track;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--a-blue) 16%, transparent);
+}
+
+.apple-site .stm-fill {
+  display: block;
+  width: var(--stm-share);
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--a-blue);
+  transform: translateX(-101%);
+  transition: transform 900ms var(--a-ease-out) var(--stm-delay);
+}
+
+.apple-site [data-reveal="shown"] .stm-fill {
+  transform: none;
+}
+
+@media (min-width: 768px) {
+  .apple-site .stm {
+    padding: 12px 48px;
+  }
+
+  .apple-site .stm-row {
+    grid-template-columns: 28px 200px minmax(0, 1fr) 64px;
+    grid-template-areas: "glyph name track figure";
+    column-gap: 20px;
+    padding-block: 20px;
+  }
+
+  .apple-site .stm-glyph {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* ---------- Explorer (StackExplorer.jsx) ---------- */
+
+/* The projects and the caption, held under the nav while the tools scroll by. Translucent like
+   the nav itself; its bottom line shows only once it is stuck. */
+.apple-site .stx-bar {
+  position: sticky;
+  top: 48px;
+  z-index: 20;
+  padding-block: 12px 14px;
+  background-color: var(--a-nav);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 1px 0 transparent;
+  transition: box-shadow 200ms ease;
+}
+
+.apple-site .stx-bar[data-stuck] {
+  box-shadow: 0 1px 0 var(--a-sep);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .apple-site .stx-bar {
+    background-color: var(--a-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.apple-site .stx-bar-inner,
+.apple-site .stx-panel-wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 22px;
+}
+
+.apple-site .stx-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* A phone keeps the projects on one line that scrolls sideways. */
+@media (max-width: 767px) {
+  .apple-site .stx-chips {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    margin-inline: -22px;
+    padding: 2px 22px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .apple-site .stx-chips::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.apple-site .stx-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  background-color: var(--stx-chip);
+  color: var(--a-text);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.016em;
+  white-space: nowrap;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 120ms ease-out;
+}
+
+.apple-site .stx-chip:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apple-site .stx-chip:hover {
+    background-color: var(--stx-chip-hover);
+  }
+}
+
+.apple-site .stx-chip[aria-pressed="true"] {
+  background-color: var(--a-text);
+  color: var(--a-bg);
+}
+
+/* A tool is chosen: projects that use it get a blue dot, the others step back. */
+.apple-site .stx-chip[data-uses="false"] {
+  color: var(--a-text-2);
+}
+
+.apple-site .stx-chip-dot {
+  display: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--a-blue);
+}
+
+.apple-site .stx-chip[data-uses="true"] .stx-chip-dot {
+  display: block;
+}
+
+/* Tall enough for its longest text, so the tools below never jump when it changes. */
+.apple-site .stx-caption {
+  max-width: 680px;
+  min-height: calc(4 * 1.42859em);
+  margin: 12px auto 0;
+  color: var(--a-text-2);
+  font-size: 14px;
+  line-height: 1.42859;
+  letter-spacing: -0.016em;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .apple-site .stx-caption {
+    min-height: calc(2 * 1.47059em);
+    font-size: 17px;
+    line-height: 1.47059;
+    letter-spacing: -0.022em;
+  }
+}
+
+.apple-site .stx-panel-wrap {
+  margin-top: 20px;
+}
+
+.apple-site .stx-panel {
+  padding: 4px 20px;
+  background-color: var(--a-tile);
+}
+
+/* Links from the drawing land here, clear of the nav and the bar. */
+.apple-site .stx-group {
+  display: grid;
+  gap: 18px;
+  padding-block: 28px;
+  border-top: 1px solid var(--a-sep);
+  scroll-margin-top: 200px;
+}
+
+.apple-site .stx-group:first-child {
+  border-top: 0;
+}
+
+.apple-site .stx-tools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .apple-site .stx-panel {
+    padding: 8px 40px;
+  }
+
+  .apple-site .stx-group {
+    scroll-margin-top: 170px;
+  }
+
+  .apple-site .stx-tools {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .apple-site .stx-group {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 24px;
+    padding-block: 40px;
+  }
+}
+
+/* A tool, laid out like an app on the Home Screen. */
+.apple-site .stx-tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding-block: 4px;
+  text-align: center;
+}
+
+.apple-site .stx-icon-wrap {
+  position: relative;
+}
+
+/* An app icon's proportions: the corner is 22.4% of the side. */
+.apple-site .stx-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: calc(12.5px * var(--corner-scale, 1));
+  background-color: var(--stx-icon);
+  color: var(--a-text);
+  transition:
+    opacity 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 120ms ease-out;
+}
+
+.apple-site .stx-glyph {
+  width: 28px;
+  height: 28px;
+}
+
+.apple-site .stx-tool:active .stx-icon {
+  transform: scale(0.95);
+}
+
+.apple-site .stx-name {
+  margin-top: 8px;
+  color: var(--a-text);
+  font-size: 13px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: color 200ms ease;
+}
+
+.apple-site .stx-count {
+  margin-top: 2px;
+  color: var(--a-text-2);
+  font-size: 12px;
+  line-height: 1.33337;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 768px) {
+  .apple-site .stx-name {
+    font-size: 14px;
+  }
+}
+
+/* Not part of the choice: the icon fades; the name stays readable in the secondary grey. */
+.apple-site .stx-tool[data-state="off"] .stx-icon {
+  opacity: 0.3;
+}
+
+.apple-site .stx-tool[data-state="off"] .stx-name {
+  color: var(--a-text-2);
+}
+
+.apple-site .stx-tool[data-state="chosen"] .stx-icon {
+  background-color: var(--a-blue);
+  color: #ffffff;
+}
+
+/* The check on a tool the chosen project uses. Its ring is the panel's colour, so it reads as
+   sitting on top of the icon's corner. */
+.apple-site .stx-check {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 22px;
+  height: 22px;
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+  transition:
+    opacity 150ms ease-out,
+    transform 200ms var(--a-ease-out);
+}
+
+.apple-site .stx-check-disc {
+  fill: var(--a-blue);
+  stroke: var(--a-tile);
+  stroke-width: 2;
+}
+
+.apple-site .stx-check-mark {
+  stroke: #ffffff;
+}
+
+.apple-site .stx-tool[data-state="on"] .stx-check {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- And this site: the About This Mac window ---------- */
+
+/* The shadow sits on a plain rounded box behind the window: Safari clips the window itself to
+   the continuous curve (ContinuousCorners.jsx), which would cut a shadow off. */
+.apple-site .sta-frame {
+  border-radius: calc(16px * 1.5287);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.22);
+}
+
+.apple-site .sta {
+  border-radius: calc(16px * var(--corner-scale, 1));
+  background-color: var(--a-tile-alt);
+}
+
+.apple-site .sta-bar {
+  display: flex;
+  gap: 8px;
+  padding: 16px 18px 0;
+}
+
+.apple-site .sta-bar span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #ff5f57;
+}
+
+.apple-site .sta-bar span:nth-child(2) {
+  background-color: #febc2e;
+}
+
+.apple-site .sta-bar span:nth-child(3) {
+  background-color: #28c840;
+}
+
+.apple-site .sta-icon {
+  width: 112px;
+  height: 112px;
+  border-radius: calc(25px * var(--corner-scale, 1));
+}
+
+.apple-site .sta-specs {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 4px 12px;
+  margin-top: 24px;
+  font-size: 14px;
+  line-height: 1.42859;
+  letter-spacing: -0.016em;
+  text-align: left;
+}
+
+.apple-site .sta-specs dt {
+  color: var(--a-text);
+  font-weight: 600;
+  text-align: right;
+}
+
+.apple-site .sta-specs dd {
+  margin: 0;
+  color: var(--a-text-2);
+}
+
+/* ---------- Reduced motion ----------
+   The stack fades in where it stands; bars are drawn at once. globals.css shortens every
+   animation to nothing for these visitors, so a short fade is set back on purpose. */
+@media (prefers-reduced-motion: reduce) {
+  .apple-site .stk-layer {
+    animation: a-arrive-fade 300ms var(--a-ease-reveal) var(--stk-delay) backwards !important;
+  }
+
+  .apple-site .stk-label {
+    animation-duration: 300ms !important;
+  }
+
+  .apple-site .stm-fill {
+    transform: none;
+    transition: none;
+  }
+}

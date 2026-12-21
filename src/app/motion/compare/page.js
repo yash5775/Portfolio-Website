@@ -6,7 +6,6 @@ import MaskedText from '@/components/bits/MaskedText';
 import CompareProjects from '@/components/ui/CompareProjects';
 import JsonLd from '@/components/JsonLd';
 import { SITE_NAME, SITE_URL, pagePath } from '@/lib/site';
-import { figuresAsOf } from '@/data/projects';
 
 const title = 'Compare projects';
 const description = 'Compare Yash Chaniyara’s projects side by side: platforms, role, the tech in every layer, and a key figure for each.';
@@ -20,7 +19,6 @@ export const metadata = {
 };
 
 const PAGE = 'px-4 md:px-12 lg:px-20 max-w-[1600px] mx-auto';
-const LABEL = 'font-mono text-xs md:text-sm uppercase tracking-widest';
 
 const jsonLd = [
     {
@@ -59,15 +57,14 @@ export default function ComparePage() {
                     Side by side.
                 </MaskedText>
                 <p className="mt-8 md:mt-10 max-w-2xl text-xl md:text-2xl leading-relaxed text-ink/60">
-                    Pick a project for each column and compare them, from the platforms down to the database.
+                    Pick a project for each column and compare them, from the key figures down to the database.
                 </p>
             </section>
 
-            {/* The columns */}
-            <section aria-label="Compare projects" className={`${PAGE} pt-16 md:pt-24`}>
+            {/* The comparison */}
+            <div className={`${PAGE} pt-16 md:pt-24`}>
                 <CompareProjects />
-                <p className={`${LABEL} mt-6 text-ink/60`}>Figures as of {figuresAsOf}</p>
-            </section>
+            </div>
 
             {/* Back to the work */}
             <section className={`${PAGE} py-24 md:py-40`}>

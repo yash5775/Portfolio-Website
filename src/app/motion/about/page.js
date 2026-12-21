@@ -1,21 +1,26 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useId, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { pagePath, projectPath } from '@/lib/site';
+import { EMAIL, GITHUB, LINKEDIN, PHONE_DISPLAY, PHONE_LINK, pagePath, projectPath } from '@/lib/site';
 import Navbar from '@/components/ui/Navbar';
 import LargeFooter from '@/components/ui/LargeFooter';
 import MaskedText from '@/components/bits/MaskedText';
-import { ArrowUpRight, Github, Linkedin, Mail, Phone, Download, MapPin } from 'lucide-react';
-import { projects } from '@/data/projects';
+import { ArrowUpRight, ChevronDown, Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
+import { displayLink, liveLink, projects } from '@/data/projects';
 
-// Content mirrors the resume (Dec 2026).
-
-const LINKEDIN_URL = "https://www.linkedin.com/in/yashkumar-chaniyara-80252b253/";
-const RESUME_URL = "/Yash_Chaniyara_Resume.pdf";
+// Content mirrors the resume (Dec 2026). The full resume bullets are one tap away under each
+// product ("What I built") and on the Resume page.
 
 const fewToneProjects = projects.filter((project) => project.type === "FewTone" && project.highlights);
+
+// Oldest first, so the timeline reads as a promotion.
+const roles = [
+    { title: "Developer Intern", period: "Jan 2026 – Jun 2026" },
+    { title: "Developer", period: "Jun 2026 – Present", current: true },
+];
 
 const skillGroups = [
     { label: "Languages", items: ["TypeScript", "JavaScript", "SQL", "Swift", "HTML", "CSS"] },
@@ -45,6 +50,10 @@ const interests = [
     { title: "Servers", detail: "Linux, self-hosting" },
 ];
 
+const LABEL = "font-mono text-xs md:text-sm uppercase tracking-widest";
+const CHIP = "px-3 py-1 rounded-full border border-ink/10 bg-ink/5 text-sm text-ink/80";
+const EASE = [0.16, 1, 0.3, 1];
+
 // --- Components for this page ---
 
 const SectionHeader = ({ title, subtitle, specialWords = [], specialClass = "" }) => (
@@ -62,65 +71,144 @@ const SectionHeader = ({ title, subtitle, specialWords = [], specialClass = "" }
     </div>
 );
 
-const ExperienceCard = ({ project }) => (
-    <article className="flex flex-col p-8 md:p-10 border border-ink/10 rounded-2xl bg-ink/5 hover:bg-ink/[0.07] transition-colors duration-300">
-        <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
-            <div>
-                <span className="text-accent font-mono text-xs tracking-widest uppercase mb-2 block">
-                    {project.category}{project.client ? " · Client project" : ""}
-                </span>
-                <h3 className="text-2xl md:text-3xl font-bold text-ink">
-                    <Link href={projectPath(project)} className="hover:text-accent transition-colors duration-300">{project.title}</Link>
-                </h3>
-            </div>
-            {project.link && !project.hideLink && (
-                <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center gap-1 text-sm text-ink/60 hover:text-accent transition-colors"
-                >
-                    {project.link.replace(/^https?:\/\/(www\.)?/, '')}
-                    <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-            )}
-        </div>
-
-        <p className="text-ink/60 text-base md:text-lg leading-relaxed mb-5">{project.description}</p>
-
-        <div className="flex flex-wrap gap-2 mb-6">
-            {project.techStack.map((tech) => (
+// Intern, then developer: two stops on a lime line, the current role filled.
+const RoleTimeline = () => (
+    <ol aria-label="Roles at FewTone" className="grid grid-cols-2 w-full max-w-xl">
+        {roles.map((role, index) => (
+            <li key={role.title} className="relative pt-7 pr-6">
+                {index < roles.length - 1 && (
+                    <span aria-hidden="true" className="absolute left-3 right-0 top-[5px] h-0.5 bg-accent/40" />
+                )}
                 <span
-                    key={tech}
-                    className="px-3 py-1 text-[10px] md:text-xs font-medium uppercase tracking-wider text-subtle border border-ink/10 rounded-full bg-ink/5"
-                >
-                    {tech}
-                </span>
-            ))}
-        </div>
-
-        <ul className="space-y-3 text-ink/70 leading-relaxed text-sm md:text-base">
-            {project.highlights.map((point) => (
-                <li key={point} className="flex gap-3">
-                    <span className="mt-[0.6em] h-1.5 w-1.5 flex-none rounded-full bg-[#cced00]" />
-                    <span>{point}</span>
-                </li>
-            ))}
-        </ul>
-    </article>
+                    aria-hidden="true"
+                    className={`absolute left-0 top-0 h-3 w-3 rounded-full ${role.current ? "bg-accent" : "border-2 border-accent bg-page"}`}
+                />
+                <p className="text-lg md:text-xl font-bold text-ink">{role.title}</p>
+                <p className={`${LABEL} mt-1 ${role.current ? "text-accent" : "text-ink/60"}`}>
+                    {role.period}
+                    {role.current && <span className="sr-only"> (current role)</span>}
+                </p>
+            </li>
+        ))}
+    </ol>
 );
 
-const EducationItem = ({ degree, school, year, score }) => (
-    <div className="flex flex-col md:flex-row justify-between items-start md:items-center py-8 border-b border-ink/5 last:border-0 hover:bg-ink/5 px-4 rounded-xl transition-colors">
-        <div>
-            <h4 className="text-xl font-bold text-ink">{degree}</h4>
-            <p className="text-ink/60 mt-1">{school}</p>
-        </div>
-        <div className="flex flex-col md:items-end mt-4 md:mt-0">
-            <span className="text-accent font-mono font-bold">{year}</span>
-            <span className="text-faint text-sm mt-1">{score}</span>
-        </div>
-    </div>
+// One product: its picture, what it is, three key figures, the stack, and the resume bullets
+// behind a "What I built" toggle.
+const ProductRow = ({ project }) => {
+    const [open, setOpen] = useState(false);
+    const detailsId = useId();
+    const live = liveLink(project);
+
+    return (
+        <li className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-8 lg:gap-14 border-t border-ink/10 py-12 md:py-16">
+            <Link
+                href={projectPath(project)}
+                tabIndex={-1}
+                aria-hidden="true"
+                className="group relative block aspect-[16/10] self-start overflow-hidden rounded-2xl md:rounded-3xl border border-ink/10"
+                style={{ backgroundColor: project.color }}
+            >
+                <Image
+                    src={project.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+            </Link>
+
+            <div className="min-w-0">
+                <p className={`${LABEL} text-accent`}>
+                    {project.category}{project.client ? " · Client project" : ""}
+                </p>
+                <h4 className="mt-2 text-3xl md:text-5xl font-bold leading-tight tracking-tight text-ink">
+                    <Link href={projectPath(project)} className="hover:text-accent transition-colors duration-300">{project.title}</Link>
+                </h4>
+                <p className="mt-4 max-w-2xl text-lg md:text-xl leading-relaxed text-ink/60">{project.description}</p>
+
+                <ul className="mt-8 grid grid-cols-3 gap-4 md:gap-8 border-t border-ink/10 pt-6">
+                    {project.metrics.slice(0, 3).map((metric) => (
+                        <li key={metric.label} className="min-w-0">
+                            <span className="block text-3xl md:text-4xl font-bold leading-none tracking-tight text-accent">{metric.value}</span>
+                            <span className="mt-2 block text-sm leading-snug text-ink/60">{metric.label}</span>
+                        </li>
+                    ))}
+                </ul>
+
+                <h5 className="sr-only">Stack</h5>
+                <ul className="mt-8 flex flex-wrap gap-2">
+                    {project.techStack.map((tech) => (
+                        <li key={tech} className={CHIP}>{tech}</li>
+                    ))}
+                </ul>
+
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                    <Link
+                        href={projectPath(project)}
+                        className="group inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-2.5 font-medium text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-page"
+                    >
+                        Case study<span className="sr-only">: {project.title}</span>
+                        <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </Link>
+                    {live && (
+                        <a href={live} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1 text-base text-ink/70 underline decoration-ink/20 underline-offset-4 transition-colors hover:text-ink hover:decoration-accent">
+                            {displayLink(live)}
+                            <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                            <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                    )}
+                </div>
+
+                {/* The resume bullets */}
+                <div className="mt-8 border-t border-ink/10">
+                    <button
+                        type="button"
+                        aria-expanded={open}
+                        aria-controls={detailsId}
+                        onClick={() => setOpen((value) => !value)}
+                        className="group flex w-full items-center justify-between gap-4 py-4 text-left text-base md:text-lg font-medium text-ink/80 hover:text-ink transition-colors"
+                    >
+                        <span>
+                            What I built <span className="text-ink/60">· {project.highlights.length} {project.highlights.length === 1 ? "point" : "points"}</span>
+                        </span>
+                        <ChevronDown aria-hidden="true" className={`h-5 w-5 flex-none text-ink/60 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+                    </button>
+                    <div id={detailsId}>
+                        <AnimatePresence initial={false}>
+                            {open && (
+                                <motion.div
+                                    key="details"
+                                    initial={{ height: 0, opacity: 0 }}
+                                    animate={{ height: "auto", opacity: 1 }}
+                                    exit={{ height: 0, opacity: 0 }}
+                                    transition={{ duration: 0.35, ease: EASE }}
+                                    className="overflow-hidden"
+                                >
+                                    <ul className="flex flex-col gap-3 pb-2 text-base md:text-lg leading-relaxed text-ink/70">
+                                        {project.highlights.map((point) => (
+                                            <li key={point} className="flex gap-3">
+                                                <span aria-hidden="true" className="mt-[0.65em] h-1.5 w-1.5 flex-none rounded-full bg-accent" />
+                                                <span>{point}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+                    </div>
+                </div>
+            </div>
+        </li>
+    );
+};
+
+// A text link with the site's arrow.
+const ArrowLink = ({ href, children }) => (
+    <Link href={href} className="group inline-flex items-center gap-2 text-lg font-medium text-ink/70 hover:text-ink transition-colors">
+        {children}
+        <ArrowUpRight size={20} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+    </Link>
 );
 
 // --- Main Page Component ---
@@ -145,7 +233,7 @@ export default function AboutPage() {
                             it 24px clear of the portrait: half the window, less the padding and gap, plus the gap, less 24px. */}
                         <h1 className="text-5xl md:text-7xl lg:text-[length:min(6rem,calc((50vw-64px)/5.5))] font-bold leading-[1.1] tracking-tight text-ink mb-8">
                             Yashkumar <br />
-                            <span className="text-ink/20 italic font-serif">Chaniyara</span>
+                            <span className="text-subtle italic font-serif">Chaniyara</span>
                         </h1>
 
                         <p className="text-xl text-ink/70 leading-relaxed max-w-xl mb-12">
@@ -153,39 +241,45 @@ export default function AboutPage() {
                         </p>
 
                         <div className="flex flex-wrap gap-4">
-                            <a href="mailto:yash.chaniyara@icloud.com" className="group flex items-center gap-3 px-6 py-3 rounded-full bg-ink text-page font-medium hover:bg-[#cced00] hover:text-black transition-colors">
-                                <Mail size={18} />
-                                <span>yash.chaniyara@icloud.com</span>
+                            <a href={`mailto:${EMAIL}`} className="group flex items-center gap-3 px-6 py-3 rounded-full bg-ink text-page font-medium hover:bg-[#cced00] hover:text-black transition-colors">
+                                <Mail size={18} aria-hidden="true" />
+                                <span>{EMAIL}</span>
                             </a>
-                            <a href="tel:+918200647176" className="group flex items-center gap-3 px-6 py-3 rounded-full border border-ink/20 hover:border-accent hover:text-accent transition-colors">
-                                <Phone size={18} />
-                                <span>+91 82006 47176</span>
+                            <a href={PHONE_LINK} className="group flex items-center gap-3 px-6 py-3 rounded-full border border-ink/20 hover:border-accent hover:text-accent transition-colors">
+                                <Phone size={18} aria-hidden="true" />
+                                <span>{PHONE_DISPLAY}</span>
                             </a>
-                            <a href={RESUME_URL} download="Yash_Chaniyara_Resume.pdf" className="group flex items-center gap-3 px-6 py-3 rounded-full border border-ink/20 hover:border-accent hover:text-accent transition-colors">
-                                <Download size={18} />
+                            <Link href={pagePath('/resume')} className="group flex items-center gap-2 px-6 py-3 rounded-full border border-ink/20 hover:border-accent hover:text-accent transition-colors">
                                 <span>Resume</span>
-                            </a>
+                                <ArrowUpRight size={18} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                            </Link>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-6 mt-8 ml-2">
-                            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-ink/60 hover:text-accent transition-colors">
-                                <Linkedin size={24} />
-                            </a>
-                            <a href="https://github.com/yash5775" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-ink/60 hover:text-accent transition-colors">
-                                <Github size={24} />
-                            </a>
-                            <span className="flex items-center gap-2 text-ink/60">
+                        <ul className="flex flex-wrap items-center gap-x-8 gap-y-3 mt-8 text-ink/60">
+                            <li>
+                                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-accent transition-colors">
+                                    <Linkedin size={20} aria-hidden="true" />
+                                    LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-accent transition-colors">
+                                    <Github size={20} aria-hidden="true" />
+                                    GitHub<span className="sr-only"> (opens in a new tab)</span>
+                                </a>
+                            </li>
+                            <li className="flex items-center gap-2">
                                 <MapPin size={20} aria-hidden="true" />
-                                <span>Ahmedabad, Gujarat, India</span>
-                            </span>
-                        </div>
+                                Ahmedabad, Gujarat, India
+                            </li>
+                        </ul>
                     </div>
 
                     {/* Right: Portrait */}
                     <div className="relative h-[400px] lg:h-[600px] w-full rounded-3xl overflow-hidden bg-ink/5 border border-ink/10 flex items-center justify-center group">
                         <Image
                             src="/images/profile-yash-v4.jpg"
-                            alt="Yashkumar Chaniyara"
+                            alt="Yash Chaniyara sitting on a white chair, black and white portrait"
                             fill
                             sizes="(max-width: 1024px) 100vw, 50vw"
                             className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -205,25 +299,19 @@ export default function AboutPage() {
                         specialClass="font-serif italic text-accent"
                     />
 
-                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div className="grid grid-cols-1 lg:grid-cols-[1fr_minmax(0,36rem)] gap-10 items-end mb-12 md:mb-16">
                         <div>
-                            <h3 className="text-3xl md:text-4xl font-bold text-ink">
-                                FewTone <span className="text-subtle font-normal text-xl md:text-2xl">· Ahmedabad, India</span>
-                            </h3>
-                            <p className="text-ink/60 mt-3">
-                                Developer <span className="text-subtle">(Jun 2026 – Present)</span>
-                                <span className="text-ink/20"> · </span>
-                                Developer Intern <span className="text-subtle">(Jan 2026 – Jun 2026)</span>
-                            </p>
+                            <h3 className="text-5xl md:text-7xl font-bold tracking-tight text-ink">FewTone</h3>
+                            <p className={`${LABEL} mt-4 text-ink/60`}>Ahmedabad, India · Jan 2026 – Present</p>
                         </div>
-                        <span className="text-accent font-mono font-bold">Jan 2026 – Present</span>
+                        <RoleTimeline />
                     </div>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <ul>
                         {fewToneProjects.map((project) => (
-                            <ExperienceCard key={project.id} project={project} />
+                            <ProductRow key={project.id} project={project} />
                         ))}
-                    </div>
+                    </ul>
                 </div>
             </section>
 
@@ -231,13 +319,13 @@ export default function AboutPage() {
             <section className="py-20 px-6 md:px-20 bg-page-alt">
                 <div className="max-w-[1400px] mx-auto">
                     <SectionHeader
-                        title="Technical Arsenal"
+                        title="The toolkit."
                         subtitle="What I use day to day, from the database to the app stores."
-                        specialWords={["Arsenal"]}
+                        specialWords={["toolkit."]}
                         specialClass="font-serif italic text-accent"
                     />
 
-                    <div className="flex flex-col gap-8 overflow-hidden mb-20">
+                    <div className="flex flex-col gap-8 overflow-hidden mb-20" aria-hidden="true">
                         {marqueeRows.map((row, rowIndex) => (
                             <div key={rowIndex} className="flex relative items-center">
                                 <div className="absolute left-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-r from-page-alt to-transparent pointer-events-none" />
@@ -274,43 +362,43 @@ export default function AboutPage() {
                         ))}
                     </dl>
 
-                    <Link href={pagePath('/stack')} className="group mt-10 inline-flex items-center gap-2 text-lg font-medium text-ink/70 hover:text-ink transition-colors">
-                        The whole stack, and where I used it
-                        <ArrowUpRight size={20} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                    </Link>
+                    <div className="mt-10">
+                        <ArrowLink href={pagePath('/stack')}>The whole stack, and where I used it</ArrowLink>
+                    </div>
                 </div>
             </section>
 
             {/* 4. Education & Interests */}
-            <section className="py-20 px-6 md:px-20 bg-page">
-                <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20">
+            <section className="py-20 md:py-32 px-6 md:px-20 bg-page">
+                <div className="max-w-[1400px] mx-auto">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
+                        <article aria-labelledby="education-heading" className="flex flex-col rounded-3xl border border-ink/10 bg-card p-8 md:p-12">
+                            <h2 id="education-heading" className={`${LABEL} text-accent`}>Education</h2>
+                            <p className="mt-8 text-3xl md:text-4xl font-bold leading-tight tracking-tight text-ink">B.E. Computer Engineering</p>
+                            <p className="mt-3 text-lg text-ink/60">LDRP Institute of Technology & Research, Gandhinagar</p>
+                            <ul className="mt-auto flex flex-wrap gap-2 pt-10">
+                                <li className={CHIP}>Jun 2022 – Apr 2026</li>
+                                <li className={CHIP}>CGPA 7.17/10</li>
+                            </ul>
+                        </article>
 
-                    {/* Education */}
-                    <div>
-                        <h3 className="text-3xl font-bold text-ink mb-10 border-l-4 border-[#cced00] pl-6">Education</h3>
-                        <div className="flex flex-col gap-2">
-                            <EducationItem
-                                degree="B.E. Computer Engineering"
-                                school="LDRP Institute of Technology & Research, Gandhinagar"
-                                year="Jun 2022 – Apr 2026"
-                                score="CGPA 7.17/10"
-                            />
-                        </div>
+                        <article aria-labelledby="interests-heading" className="rounded-3xl border border-ink/10 bg-card p-8 md:p-12">
+                            <h2 id="interests-heading" className={`${LABEL} text-accent`}>Interests</h2>
+                            <ul className="mt-4 divide-y divide-ink/10">
+                                {interests.map((interest) => (
+                                    <li key={interest.title} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-5 last:pb-0">
+                                        <span className="text-2xl font-bold text-ink">{interest.title}</span>
+                                        <span className="text-lg text-ink/60">{interest.detail}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </article>
                     </div>
 
-                    {/* Interests */}
-                    <div>
-                        <h3 className="text-3xl font-bold text-ink mb-10 border-l-4 border-[#cced00] pl-6">Interests</h3>
-                        <div className="flex flex-col gap-2">
-                            {interests.map((interest) => (
-                                <div key={interest.title} className="flex flex-col md:flex-row justify-between items-start md:items-center py-6 border-b border-ink/5 last:border-0 px-4">
-                                    <h4 className="text-xl font-bold text-ink">{interest.title}</h4>
-                                    <p className="text-ink/60 mt-1 md:mt-0">{interest.detail}</p>
-                                </div>
-                            ))}
-                        </div>
+                    <div className="mt-16 md:mt-20 flex flex-wrap gap-x-10 gap-y-4">
+                        <ArrowLink href={pagePath('/resume')}>Read the resume</ArrowLink>
+                        <ArrowLink href={pagePath('/work')}>See all the work</ArrowLink>
                     </div>
-
                 </div>
             </section>
 

@@ -1,10 +1,15 @@
-import Link from 'next/link';
+import './stack.css';
+import { ArrowUpRight } from 'lucide-react';
 import Navbar from '@/components/ui/Navbar';
 import LargeFooter from '@/components/ui/LargeFooter';
 import MaskedText from '@/components/bits/MaskedText';
+import StackBench from '@/components/ui/StackBench';
+import StackMatrix from '@/components/ui/StackMatrix';
 import JsonLd from '@/components/JsonLd';
-import { SITE_NAME, SITE_URL, pagePath, projectPath } from '@/lib/site';
-import { siteStack, stackGroups } from '@/lib/stack';
+import ToolGlyph from '@/components/ToolGlyph';
+import { projects } from '@/data/projects';
+import { SITE_NAME, SITE_URL, minimalPathFor, pagePath, projectPath } from '@/lib/site';
+import { packageName, shortName, siteStack, stackGroups, stackTools } from '@/lib/stack';
 
 const title = 'Stack';
 const description = 'The languages, frameworks, databases and platforms Yash Chaniyara builds with, from Next.js and Supabase to Cloudflare Workers, and the projects each was used on.';
@@ -39,9 +44,87 @@ const jsonLd = [
     },
 ];
 
-const slugOf = (label) => label.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const glyph = (tool, className) => <ToolGlyph tool={tool} className={className} />;
+
+// The table: only tools that shipped in a project here. The rest go on the bench.
+const shipped = stackGroups
+    .map((group) => ({
+        label: group.label,
+        id: group.id,
+        items: group.items
+            .filter((tool) => tool.projects.length > 0)
+            .map((tool) => ({ name: tool.name, detail: tool.detail ?? null, projects: tool.projects.map((p) => p.slug) })),
+    }))
+    .filter((group) => group.items.length > 0);
+const shippedCount = shipped.reduce((sum, group) => sum + group.items.length, 0);
+const bench = stackTools.filter((tool) => tool.projects.length === 0).map((tool) => ({ name: tool.name, glyph: glyph(tool, 'size-5') }));
+
+const matrixProjects = projects.map((project) => ({
+    slug: project.slug,
+    short: shortName(project),
+    href: projectPath(project),
+    image: project.image,
+}));
+const matrixGlyphs = Object.fromEntries(stackTools.map((tool) => [tool.name, glyph(tool, 'size-5')]));
+
+// The package.json window: the packages this site is built with, as package.json lists them.
+const packageBlocks = [
+    { key: 'dependencies', items: siteStack.filter((item) => !item.dev) },
+    { key: 'devDependencies', items: siteStack.filter((item) => item.dev) },
+].filter((block) => block.items.length > 0);
+
+function PackageJson() {
+    const lines = [];
+    lines.push(<><P>{'{'}</P></>);
+    lines.push(<>  <K>"name"</K><P>: </P><S>"{packageName}"</S><P>,</P></>);
+    packageBlocks.forEach((block, b) => {
+        lines.push(<>  <K>"{block.key}"</K><P>: {'{'}</P></>);
+        block.items.forEach((item, i) => {
+            lines.push(
+                <>
+                    {'    '}<K>"{item.pkg}"</K><P>: </P><S>"{item.range}"</S>
+                    {i < block.items.length - 1 && <P>,</P>}
+                </>,
+            );
+        });
+        lines.push(<>  <P>{'}'}{b < packageBlocks.length - 1 ? ',' : ''}</P></>);
+    });
+    lines.push(<><P>{'}'}</P></>);
+
+    return (
+        <div className="rounded-3xl border border-ink/10 bg-window shadow-[0_32px_64px_-32px_var(--shadow)] overflow-hidden">
+            <div className="flex items-center gap-2 px-5 h-12 border-b border-ink/[0.06]">
+                <span className="size-3 rounded-full bg-ink/15" />
+                <span className="size-3 rounded-full bg-ink/15" />
+                <span className="size-3 rounded-full bg-ink/15" />
+                <span className="ml-3 font-mono text-xs text-ink/60">package.json</span>
+            </div>
+            <pre className="overflow-x-auto px-5 py-6 md:px-8 md:py-8 font-mono text-[13px] md:text-[15px] leading-7">
+                <code>
+                    {lines.map((line, n) => (
+                        <span key={n} className="block whitespace-pre">
+                            <span aria-hidden="true" className="inline-block w-8 select-none text-ink/30">{n + 1}</span>
+                            {line}
+                        </span>
+                    ))}
+                </code>
+            </pre>
+        </div>
+    );
+}
+
+// Code colours: keys in the text colour, strings in the accent, punctuation quieter.
+const K = ({ children }) => <span className="text-ink">{children}</span>;
+const S = ({ children }) => <span className="text-accent">{children}</span>;
+const P = ({ children }) => <span className="text-ink/50">{children}</span>;
 
 export default function StackPage() {
+    const sections = [
+        { href: '#what-runs-where', label: 'What runs where', note: `${shippedCount} tools × ${projects.length} projects` },
+        { href: '#on-the-bench', label: 'On the bench', note: `${bench.length} more` },
+        { href: '#this-site', label: 'And this site', note: 'package.json' },
+    ];
+
     return (
         <main className="relative w-full min-h-screen bg-page text-ink">
             <JsonLd data={jsonLd} />
@@ -57,91 +140,97 @@ export default function StackPage() {
                 >
                     The stack.
                 </MaskedText>
-                <p className="mt-8 md:mt-10 max-w-2xl text-xl md:text-2xl leading-relaxed text-ink/60">
-                    Everything I build with, from the database to the app stores, and the projects I used it on.
-                </p>
-
-                {/* Jump to a group */}
-                <nav aria-label="Groups" className="mt-12 md:mt-16">
-                    <ul className="flex flex-wrap gap-2">
-                        {stackGroups.map((group) => (
-                            <li key={group.label}>
-                                <a href={`#${slugOf(group.label)}`} className="block px-5 py-2 rounded-full border border-ink/10 bg-ink/5 text-sm md:text-base text-ink/70 hover:text-ink hover:border-ink/30 transition-colors">
-                                    {group.label}
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
-                </nav>
-            </section>
-
-            {/* Groups */}
-            {stackGroups.map((group, groupIndex) => (
-                <section
-                    key={group.label}
-                    id={slugOf(group.label)}
-                    aria-labelledby={`${slugOf(group.label)}-heading`}
-                    className={`${PAGE} scroll-mt-24 ${groupIndex === 0 ? 'pt-24 md:pt-40' : 'pt-20 md:pt-32'}`}
-                >
-                    <div className="flex items-end justify-between gap-6 border-b border-ink/10 pb-6 mb-8">
-                        <h2 id={`${slugOf(group.label)}-heading`} className="text-3xl md:text-5xl font-bold text-ink tracking-tight">{group.label}</h2>
-                        <span className={`${LABEL} text-ink/60 pb-1`}>{String(group.items.length).padStart(2, '0')}</span>
-                    </div>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        {group.items.map((item) => (
-                            <li key={item.name} className="flex flex-col rounded-3xl border border-ink/10 bg-card p-6 md:p-8">
-                                <h3 className="text-2xl font-bold text-ink leading-tight">{item.name}</h3>
-                                {item.detail && <p className="mt-2 text-base text-ink/60">{item.detail}</p>}
-                                <div className="mt-auto pt-8">
-                                    {item.projects.length > 0 ? (
-                                        <>
-                                            <p className={`${LABEL} text-ink/60`}>
-                                                Used on {item.projects.length} {item.projects.length === 1 ? 'project' : 'projects'}
-                                            </p>
-                                            <ul className="mt-3 flex flex-wrap gap-2">
-                                                {item.projects.map((project) => (
-                                                    <li key={project.slug}>
-                                                        <Link
-                                                            href={projectPath(project)}
-                                                            className="block px-3 py-1 rounded-full border border-ink/10 bg-ink/5 text-sm text-ink/80 hover:border-accent hover:text-accent transition-colors"
-                                                        >
-                                                            {project.title}
-                                                        </Link>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </>
-                                    ) : (
-                                        <p className={`${LABEL} text-ink/60`}>In my toolkit</p>
-                                    )}
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
-            ))}
-
-            {/* This site */}
-            <section aria-labelledby="site-heading" className={`${PAGE} py-24 md:py-40`}>
-                <div className="rounded-3xl border border-ink/10 bg-card p-8 md:p-14 grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-10 items-center">
-                    <MaskedText
-                        as="h2"
-                        className="text-4xl md:text-6xl font-bold text-ink leading-[1.05] tracking-tight"
-                        specialWords={['site.']}
-                        specialClass="font-serif italic font-normal text-accent"
-                    >
-                        And this site.
-                    </MaskedText>
-                    <div>
-                        <p className="text-lg md:text-xl text-ink/60 leading-relaxed">
-                            One Next.js app in two styles: Motion, the one you’re on, and Minimal.
-                        </p>
-                        <ul className="mt-6 flex flex-wrap gap-2">
-                            {siteStack.map((tech) => (
-                                <li key={tech} className="px-4 py-2 rounded-full border border-ink/5 bg-chip text-ink/80 font-medium">{tech}</li>
+                <div className="mt-8 md:mt-12 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 lg:gap-16 items-end">
+                    <p className="max-w-2xl text-xl md:text-2xl leading-relaxed text-ink/60">
+                        Everything I build with, from the database to the app stores, and the projects I used it on.
+                    </p>
+                    <nav aria-label="On this page">
+                        <ul className="border-t border-ink/10">
+                            {sections.map((section) => (
+                                <li key={section.href} className="border-b border-ink/10">
+                                    <a href={section.href} className="group flex items-baseline justify-between gap-8 py-3 lg:min-w-[380px]">
+                                        <span className="text-lg md:text-xl font-medium text-ink transition-transform duration-300 group-hover:translate-x-1">
+                                            {section.label}
+                                        </span>
+                                        <span className={`${LABEL} text-ink/60 group-hover:text-accent transition-colors`}>{section.note}</span>
+                                    </a>
+                                </li>
                             ))}
                         </ul>
+                    </nav>
+                </div>
+            </section>
+
+            {/* Every tool against every project */}
+            <section id="what-runs-where" aria-labelledby="what-runs-where-heading" className={`${PAGE} scroll-mt-8 pt-28 md:pt-44`}>
+                <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6 lg:gap-16 items-end mb-10 md:mb-14">
+                    <div id="what-runs-where-heading">
+                        <MaskedText
+                            as="h2"
+                            className="text-5xl md:text-7xl font-bold leading-[0.95] tracking-tight text-ink"
+                            specialWords={['where.']}
+                            specialClass="font-serif italic font-light text-accent"
+                        >
+                            What runs where.
+                        </MaskedText>
                     </div>
+                    <p className="text-lg md:text-xl leading-relaxed text-ink/60 max-w-xl">
+                        Every tool that shipped, against every project it shipped in. A line joins the projects
+                        each one is used on; point at a project to see its whole stack.
+                    </p>
+                </div>
+                <StackMatrix groups={shipped} projects={matrixProjects} glyphs={matrixGlyphs} />
+            </section>
+
+            {/* Tools with no project here yet */}
+            <section id="on-the-bench" aria-labelledby="on-the-bench-heading" className={`${PAGE} scroll-mt-8 pt-28 md:pt-44`}>
+                <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6 lg:gap-16 items-end mb-10 md:mb-12">
+                    <div id="on-the-bench-heading">
+                        <MaskedText
+                            as="h2"
+                            className="text-5xl md:text-7xl font-bold leading-[0.95] tracking-tight text-ink"
+                            specialWords={['bench.']}
+                            specialClass="font-serif italic font-light text-accent"
+                        >
+                            On the bench.
+                        </MaskedText>
+                    </div>
+                    <p className="text-lg md:text-xl leading-relaxed text-ink/60 max-w-xl">
+                        {bench.length} more from my resume that no project on this site lists yet: the languages, tools
+                        and AI kit I work with every day.
+                    </p>
+                </div>
+                <StackBench tools={bench} />
+            </section>
+
+            {/* This site */}
+            <section id="this-site" aria-labelledby="this-site-heading" className={`${PAGE} scroll-mt-8 py-28 md:py-44`}>
+                <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-16 items-center">
+                    <div>
+                        <div id="this-site-heading">
+                            <MaskedText
+                                as="h2"
+                                className="text-5xl md:text-7xl font-bold leading-[0.95] tracking-tight text-ink"
+                                specialWords={['site.']}
+                                specialClass="font-serif italic font-light text-accent"
+                            >
+                                And this site.
+                            </MaskedText>
+                        </div>
+                        <p className="mt-6 md:mt-8 text-lg md:text-xl leading-relaxed text-ink/60 max-w-xl">
+                            One Next.js app in two styles: Motion, the one you’re on, with Framer Motion and Lenis for
+                            the movement and the scrolling, and Minimal, after apple.com.
+                        </p>
+                        {/* The other style is a full page load, never next/link, so only its own CSS loads. */}
+                        <a
+                            href={minimalPathFor('/stack')}
+                            className="group mt-8 inline-flex items-center gap-2 text-lg font-medium text-ink/70 hover:text-ink transition-colors"
+                        >
+                            See this page in Minimal
+                            <ArrowUpRight size={20} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                        </a>
+                    </div>
+                    <PackageJson />
                 </div>
             </section>
 

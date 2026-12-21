@@ -1,4 +1,5 @@
 import { Geist, Geist_Mono } from 'next/font/google';
+import ThemeScript from '@/components/ThemeScript';
 
 // One site in two styles, each with its own layout, CSS and look:
 // - Motion (app/motion, under /motion)
@@ -28,15 +29,12 @@ export const metadata = {
   },
 };
 
-// Both styles follow the visitor's saved light/dark choice (Motion's ThemeToggle.jsx), applied
-// before the first paint.
-const themeScript = "try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}";
-
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Both styles follow the visitor's saved light/dark choice, applied before the first paint. */}
+        <ThemeScript />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`} suppressHydrationWarning>
         {children}

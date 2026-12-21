@@ -4,6 +4,8 @@ import Arrive from '@/components/minimal/Arrive';
 import Reveal from '@/components/minimal/Reveal';
 import LocalNav from '@/components/minimal/LocalNav';
 import Highlights from '@/components/minimal/Highlights';
+import Shelf from '@/components/minimal/Shelf';
+import { ProjectShelfCard, ShelfHeading } from '@/components/minimal/StoreCards';
 import { Breadcrumb, ProjectPicture } from '@/components/minimal/bits';
 import { MoreLink } from '@/components/minimal/links';
 import { minimalPath, motionPathFor, projectHref, specsHref } from '@/components/minimal/content';
@@ -236,27 +238,16 @@ export default async function ProjectPage({ params }) {
                 </Reveal>
             </section>
 
-            {/* More work */}
-            <section aria-labelledby="more-heading" className={SECTION}>
-                <div className="mx-auto max-w-[1200px] px-[22px]">
-                    <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-12">
-                        <h2 id="more-heading" className="a-headline">Explore more work.</h2>
-                        <MoreLink href={minimalPath('/work')} className="a-body pb-2">See all projects</MoreLink>
-                    </Reveal>
-                    <ul className="grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-3 md:gap-x-6 md:gap-y-12">
+            {/* More work: an Apple Store shelf (StoreCards.jsx), in line with this page's column. */}
+            <section aria-labelledby="more-heading" className={`a-shelf-site ${SECTION}`}>
+                <Reveal>
+                    <ShelfHeading id="more-heading" title="More work." line="Other things I’ve built." />
+                    <Shelf id="more-work" label="More projects" align="site">
                         {others.map((other) => (
-                            <Reveal as="li" key={other.slug}>
-                                <Link href={projectHref(other)} className="group block">
-                                    <div className="a-tile-sm corner-continuous overflow-hidden">
-                                        <ProjectPicture project={other} decorative sizes="(max-width: 768px) 50vw, 380px" />
-                                    </div>
-                                    <p className="a-caption mt-4 text-(--a-text-2)">{other.category}</p>
-                                    <h3 className="a-body mt-1 font-semibold group-hover:underline">{other.title}</h3>
-                                </Link>
-                            </Reveal>
+                            <ProjectShelfCard key={other.slug} project={other} sizes="(max-width: 767px) 309px, 400px" />
                         ))}
-                    </ul>
-                </div>
+                    </Shelf>
+                </Reveal>
             </section>
 
             <Breadcrumb

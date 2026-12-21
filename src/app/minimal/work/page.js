@@ -1,6 +1,10 @@
 import Arrive from '@/components/minimal/Arrive';
-import WorkBrowser from '@/components/minimal/WorkBrowser';
-import { motionPathFor } from '@/components/minimal/content';
+import Reveal from '@/components/minimal/Reveal';
+import Shelf from '@/components/minimal/Shelf';
+import { ExternalLink, MoreLink } from '@/components/minimal/links';
+import { ProjectPictureRow, ProjectShelfCard, ShelfHeading } from '@/components/minimal/StoreCards';
+import { WHATSAPP, minimalPath, motionPathFor } from '@/components/minimal/content';
+import { projects } from '@/data/projects';
 
 export const metadata = {
     title: 'Projects | Yash Chaniyara',
@@ -8,20 +12,49 @@ export const metadata = {
     alternates: { canonical: motionPathFor('/work') },
 };
 
+// One shelf per kind of work, as the Apple Store has one per kind of product.
+const shelves = [
+    { type: 'FewTone', title: 'FewTone.', line: 'Products I build at work.' },
+    { type: 'Freelance', title: 'Freelance.', line: 'Earlier websites, built for clients.' },
+].map((shelf) => ({ ...shelf, projects: projects.filter((project) => project.type === shelf.type) }));
+
+// Laid out as the Apple Store page: its title and headline, its row of product pictures, then a
+// shelf of cards for each kind of work (StoreCards.jsx; measurements in minimal.css, "Store").
 export default function AppleWork() {
     return (
-        <section className="pb-[100px] pt-[104px] md:pb-[140px] md:pt-[128px]">
-            <div className="mx-auto max-w-[1200px] px-3 md:px-[22px]">
-                <Arrive className="max-w-[760px] px-[10px] md:px-0">
-                    <h1 className="a-hero">Work.</h1>
-                    <p className="a-subhead mt-4 text-(--a-text-2)">
-                        Marketplace and directory products I build at FewTone, plus earlier freelance websites for a college, a coaching class and a manufacturer.
-                    </p>
-                </Arrive>
-                <div className="mt-10 md:mt-12">
-                    <WorkBrowser />
+        // The store's light grey page, so the white of the picture row and the cards' shadows read.
+        <div className="bg-(--a-bg-alt) pb-[100px] pt-[96px] md:pb-[140px] md:pt-[120px]">
+            <Arrive className="a-store-hero">
+                <h1 className="a-store-title">Work</h1>
+                <div className="a-store-aside">
+                    <p className="a-store-aside-title">Find the project closest to yours.</p>
+                    <div className="a-store-links">
+                        <ExternalLink href={WHATSAPP}>Message me on WhatsApp</ExternalLink>
+                        <MoreLink href={minimalPath('/compare')}>Compare projects</MoreLink>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </Arrive>
+
+            <Arrive step={1} className="mt-14 md:mt-[76px]">
+                <ProjectPictureRow projects={projects} />
+            </Arrive>
+
+            {shelves.map((shelf, index) => (
+                <section
+                    key={shelf.type}
+                    aria-labelledby={`shelf-${shelf.type}`}
+                    className={index === 0 ? 'mt-[72px] md:mt-[94px]' : 'mt-14 md:mt-16'}
+                >
+                    <Reveal>
+                        <ShelfHeading id={`shelf-${shelf.type}`} title={shelf.title} line={shelf.line} />
+                        <Shelf id={`shelf-${shelf.type}-cards`} label={`${shelf.type} projects`}>
+                            {shelf.projects.map((project) => (
+                                <ProjectShelfCard key={project.slug} project={project} sizes="(max-width: 767px) 309px, 400px" />
+                            ))}
+                        </Shelf>
+                    </Reveal>
+                </section>
+            ))}
+        </div>
     );
 }
