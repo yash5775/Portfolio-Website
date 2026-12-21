@@ -334,13 +334,15 @@
   gap: 8px;
 }
 
-/* A phone keeps the projects on one line that scrolls sideways. */
+/* A phone keeps the projects on one line that scrolls sideways. The row then clips above and
+   below too: 6px of padding keeps a chip's focus ring (2px, 3px out) whole, and the negative
+   margin gives back the 4px added to the 2px it had, so the row sits where it did. */
 @media (max-width: 767px) {
   .apple-site .stx-chips {
     flex-wrap: nowrap;
     justify-content: flex-start;
-    margin-inline: -22px;
-    padding: 2px 22px;
+    margin: -4px -22px;
+    padding: 6px 22px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;

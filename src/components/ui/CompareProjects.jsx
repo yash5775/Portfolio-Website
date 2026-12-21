@@ -78,7 +78,7 @@ function Chip({ children, shared = { narrow: false, wide: false } }) {
     // The dot and the screen-reader note, only at the widths where the tool is shared.
     const onlyWhereShared = cx(!shared.narrow && 'max-lg:hidden', !shared.wide && 'lg:hidden');
     return (
-        <span className={cx('inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-ink/10 bg-ink/5 px-3 py-1 text-sm text-ink/80 transition-colors duration-300', sharedClasses)}>
+        <span className={cx('inline-flex max-w-full items-center gap-1.5 rounded-full border border-ink/10 bg-ink/5 px-3 py-1 text-sm text-ink/80 transition-colors duration-300', sharedClasses)}>
             {any && <span aria-hidden="true" className={cx('h-1.5 w-1.5 flex-none rounded-full bg-accent', onlyWhereShared)} />}
             {children}
             {any && <span className={cx('sr-only', onlyWhereShared)}> (shared)</span>}
@@ -87,7 +87,9 @@ function Chip({ children, shared = { narrow: false, wide: false } }) {
 }
 
 // "Supabase (PostgreSQL, RLS)" becomes a "Supabase" chip with "PostgreSQL, RLS" beside it, on a
-// line of its own, so a chip never wraps onto several lines.
+// line of its own, so a chip stays on one line. Only a chip longer than its whole column (as
+// "Deno Edge Functions" is on a 320px phone) wraps, inside its pill, instead of running past the
+// column and the edge of the screen.
 function Chips({ items, shared }) {
     return (
         <ul className="flex flex-wrap gap-1.5">
@@ -95,7 +97,7 @@ function Chips({ items, shared }) {
                 const [, tool = item, detail] = item.match(/^(.*?)\s*\((.*)\)\s*$/) ?? [];
                 const name = normalise(item);
                 return (
-                    <li key={item} className={detail ? 'flex w-full flex-wrap items-center gap-x-2 gap-y-1' : 'flex'}>
+                    <li key={item} className={detail ? 'flex w-full flex-wrap items-center gap-x-2 gap-y-1' : 'flex max-w-full'}>
                         <Chip shared={shared && { narrow: shared.narrow.has(name), wide: shared.wide.has(name) }}>{tool}</Chip>
                         {detail && <span className="text-sm leading-snug text-ink/60">{detail}</span>}
                     </li>

@@ -850,11 +850,14 @@ html:has(.apple-site) {
 
 /* The row of pictures with names under them (Mac, iPhone, iPad... on the store). 136px each,
    10px apart, a 120 by 78 picture and a 14px name; the name darkens under the pointer. */
+/* The row scrolls, so it clips above and below too: 6px of padding keeps the focus ring (2px, 3px
+   out) whole, and the negative margins give that room back, so the row sits where it did. */
 .apple-site .a-chiclets {
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
-  padding-inline: var(--a-store-inset);
+  padding: 6px var(--a-store-inset);
+  margin-block: -6px;
 }
 
 .apple-site .a-chiclets::-webkit-scrollbar {
@@ -1112,7 +1115,12 @@ html:has(.apple-site) {
   backdrop-filter: saturate(180%) blur(20px);
 }
 
+/* The name is cut off with an ellipsis when it doesn't fit, which clips everything outside the
+   box, its link's focus ring included. 6px of padding keeps the ring whole (2px, 3px out) and the
+   negative margin gives the room back, so the name stays where it was. */
 .apple-site .a-localnav-title {
+  padding: 6px;
+  margin: -6px;
   font-size: 17px;
   line-height: 1.23536;
   font-weight: 600;
