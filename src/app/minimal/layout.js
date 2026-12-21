@@ -7,6 +7,7 @@ import AppleNav from '@/components/minimal/AppleNav';
 import AppleFooter from '@/components/minimal/AppleFooter';
 import ContactSection from '@/components/minimal/ContactSection';
 import FollowAppearance from '@/components/minimal/FollowAppearance';
+import RevealScript from '@/components/minimal/RevealScript';
 
 const siteTitle = 'Yash Chaniyara | Full-Stack Developer';
 const siteDescription = 'Full-stack developer at FewTone in Ahmedabad, primary developer of three marketplace and directory products. Strongest on the backend: PostgreSQL, payments and Cloudflare Workers.';
@@ -65,6 +66,8 @@ export default function MinimalLayout({ children }) {
                         <ContactSection />
                     </main>
                     <AppleFooter />
+                    {/* Last, after everything it starts: the page's Reveals, before React loads. */}
+                    <RevealScript />
                 </div>
             </AppleMotion>
         </>

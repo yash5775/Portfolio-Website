@@ -61,12 +61,19 @@ export default function AppleWork() {
                     aria-labelledby={`shelf-${shelf.type}`}
                     className={index === 0 ? 'mt-[72px] md:mt-[94px]' : 'mt-14 md:mt-16'}
                 >
+                    {/* The heading and the row of cards arrive separately, each as it comes into
+                        view. As one piece, a shelf low on the page started with its heading while
+                        its cards were still below the window, and had finished before they came up.
+                        Then the cards come in one after another (a-cascade, minimal.css). */}
                     <Reveal>
                         <ShelfHeading id={`shelf-${shelf.type}`} title={shelf.title} line={shelf.line} />
+                    </Reveal>
+                    <Reveal className="a-cascade">
                         <Shelf id={`shelf-${shelf.type}-cards`} label={`${shelf.type} projects`}>
-                            {shelf.projects.map((project) => (
+                            {shelf.projects.map((project, cardIndex) => (
                                 <ProjectShelfCard
                                     key={project.slug}
+                                    index={cardIndex}
                                     id={cardId(project)}
                                     project={project}
                                     split={shelf.split}

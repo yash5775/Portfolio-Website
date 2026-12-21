@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { STAGGER_MS } from './Arrive';
 import Chevron from './Chevron';
 import { projectHref } from './content';
 
@@ -26,10 +27,13 @@ export function ShelfHeading({ id, title, line, as: Tag = 'h2', className = '' }
 // `shelf`): a light top, a band of colour from partway down the picture, and the devices on a
 // transparent background so they sit across the line, as the store's products do. Each card sets
 // its own line, so along the row it falls at a different height in each, as on the store.
-export function ProjectShelfCard({ project, sizes = '400px', id, split = false }) {
+//
+// `index` is the card's place in its shelf: inside an a-cascade Reveal the cards arrive one after
+// another, STAGGER_MS apart (minimal.css, "Cascade").
+export function ProjectShelfCard({ project, sizes = '400px', id, split = false, index = 0 }) {
     const tones = split ? project.shelf : null;
     return (
-        <li id={id} className="a-shelf-item">
+        <li id={id} className="a-shelf-item a-cascade-item" style={{ '--a-item-delay': `${index * STAGGER_MS}ms` }}>
             <Link
                 href={projectHref(project)}
                 data-on={tones ? 'dark' : project.onColor}

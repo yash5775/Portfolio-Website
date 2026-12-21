@@ -53,7 +53,8 @@ export default function Shelf({ id, label, focusable = false, align = 'store', c
             <ul ref={scrollerRef} id={id} aria-label={label} tabIndex={focusable ? 0 : undefined} className="a-shelf">
                 {children}
             </ul>
-            <div className="a-shelf-paddles">
+            {/* a-cascade-item: in an a-cascade Reveal, the paddles arrive with the first card. */}
+            <div className="a-shelf-paddles a-cascade-item">
                 <button type="button" className="a-paddle" aria-controls={id} aria-disabled={atStart} onClick={() => !atStart && page(-1)}>
                     <Chevron direction="previous" />
                     <span className="sr-only">Previous</span>

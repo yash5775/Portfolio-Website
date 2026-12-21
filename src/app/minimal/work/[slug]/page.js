@@ -235,11 +235,14 @@ export default async function ProjectPage({ params }) {
 
             {/* More work: an Apple Store shelf (StoreCards.jsx), in line with this page's column. */}
             <section aria-labelledby="more-heading" className={`a-shelf-site ${SECTION}`}>
+                {/* Heading and cards arrive separately, each as it comes into view (as on Work). */}
                 <Reveal>
                     <ShelfHeading id="more-heading" title="More work." line="Other things I’ve built." />
+                </Reveal>
+                <Reveal className="a-cascade">
                     <Shelf id="more-work" label="More projects" align="site">
-                        {others.map((other) => (
-                            <ProjectShelfCard key={other.slug} project={other} sizes="(max-width: 767px) 309px, 400px" />
+                        {others.map((other, index) => (
+                            <ProjectShelfCard key={other.slug} index={index} project={other} sizes="(max-width: 767px) 309px, 400px" />
                         ))}
                     </Shelf>
                 </Reveal>

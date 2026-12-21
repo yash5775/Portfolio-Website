@@ -630,63 +630,76 @@ html:has(.apple-site) {
   }
 }
 
-/* ---------- Scroll reveal ----------
-   Sections fade up once as they come into view (Reveal.jsx, which sets any stagger delay
-   inline). With reduced motion they only fade, without moving (rules at the end). */
+/* ---------- Arrive ----------
+   How content comes in, everywhere on Minimal: it rises 30px and fades in, both on easeInOutQuad,
+   the rise settling over 700ms while the fade runs to 850ms (the shared tokens, --a-arrive-fade
+   and --a-arrive-rise). Timed frame by frame from a Safari recording of apple.com/mac loading.
 
-/* hidden → shown: exactly the hero's arrival (Arrive on load, below), the same 30px rise, the
-   same durations and the same curve, so every section comes in the way the page's opening does.
-   Only opacity and transform change, which the browser animates on the GPU without redrawing the
-   card. Hidden at 0.001, not 0: still invisible (it rounds to nothing on screen), but WebKit
-   doesn't paint an element at opacity 0 at all, so a card with a large picture was painted in the
-   first frame of its fade, and Safari stalled there. The 30px must match a-arrive-rise's. */
-.apple-site [data-reveal="hidden"] {
-  opacity: 0.001;
-  transform: translateY(30px);
-}
-
-.apple-site [data-reveal="shown"] {
-  transition:
-    opacity var(--a-arrive-fade) var(--a-ease-in-out-quad),
-    transform var(--a-arrive-rise) var(--a-ease-in-out-quad);
-}
-
-/* Every Reveal has its own layer from the first paint and keeps it, so nothing about layers
-   changes while the page scrolls. Giving a card a layer, or taking it away, redraws the whole card
-   on the main thread. Done during a scroll, that work landed on the fades: on a fast scroll in
-   Safari a card held faint for about 300ms, then jumped most of the way up and in at once. With
-   the layer already there, a fade only changes opacity and transform, on the GPU, at any scroll
-   speed. The hint is transform alone: one on opacity would also stop a backdrop-filter inside it
-   (the Stack page's sticky project bar) from blurring what lies behind the card. A layer far
-   from the window costs next to nothing, because the browser only draws the parts near it. */
-.apple-site [data-reveal] {
-  will-change: transform;
-}
-
-/* ---------- Arrive on load ----------
-   The slide and fade for content already on screen when the page opens (Arrive.jsx): a CSS
-   animation, so it starts with the first paint instead of after the page's script loads.
-   Backwards fill only: it holds the start state through the stagger delay, then the element's
-   normal styles take over. Timing from the shared tokens (--a-arrive-fade, --a-arrive-rise),
-   so it matches the scroll reveal above. */
+   Two ways in, one animation. Content already on screen when the page opens has the a-arrive
+   class (Arrive.jsx) and starts with the first paint. Everything else is a Reveal (Reveal.jsx),
+   which starts as its top reaches the bottom of the window: it waits in the hidden state, then
+   gets the very same animation when data-reveal turns to shown. Both set any stagger delay inline.
+   It is a CSS animation, not a transition, and no element keeps a layer of its own: exactly how
+   the hero comes in, which runs smoothly in Safari even while the page is still loading. Sections
+   that faded with transitions on permanent layers froze part way in a fast scroll, then jumped.
+   Backwards fill only: the start state holds through the stagger delay, then the element's
+   normal styles take over.
+   From 0.001, not 0: still invisible (it rounds to nothing on screen), but WebKit doesn't paint
+   an element at opacity 0 at all, which would leave a large picture to be drawn in the first
+   frame of its fade. With reduced motion they only fade, without moving (rules below). */
 
 @keyframes a-arrive-fade {
   from {
-    opacity: 0;
+    opacity: 0.001;
   }
 }
 
-/* The 30px must match the scroll reveal's hidden state. */
 @keyframes a-arrive-rise {
   from {
     transform: translateY(30px);
   }
 }
 
-.apple-site .a-arrive {
+/* The same as the keyframes' start. */
+.apple-site [data-reveal="hidden"] {
+  opacity: 0.001;
+  transform: translateY(30px);
+}
+
+.apple-site [data-reveal="shown"],
+.apple-site .a-arrive,
+.apple-site .a-cascade[data-reveal="shown"] .a-cascade-item {
   animation:
     a-arrive-fade var(--a-arrive-fade) var(--a-ease-in-out-quad) backwards,
     a-arrive-rise var(--a-arrive-rise) var(--a-ease-in-out-quad) backwards;
+}
+
+/* A Reveal's stagger delay (revealEngine.js sets --a-delay; Arrive sets its own inline). */
+.apple-site [data-reveal="shown"] {
+  animation-delay: var(--a-delay, 0ms);
+}
+
+/* ---------- Cascade ----------
+   A row whose items arrive one after another, left to right, as the cards in apple.com/mac's
+   "Why Apple is the best place to shop Mac." do: the a-cascade Reveal stays put, and each
+   a-cascade-item inside it gets the same arrival, --a-item-delay later than the row's own start
+   (StoreCards.jsx sets it, STAGGER_MS per place). Every item comes in, including those still off
+   to the side in a sideways-scrolling row, as Apple's half-hidden last card does.
+   While hidden an item only takes opacity, never transform: a shelf card already animates its
+   transform on hover, and that transition would override the rise as the card was shown. The
+   rise comes from the animation alone, which holds it through the delay (backwards fill). */
+.apple-site .a-cascade[data-reveal] {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+.apple-site .a-cascade[data-reveal="hidden"] .a-cascade-item {
+  opacity: 0.001;
+}
+
+.apple-site .a-cascade[data-reveal="shown"] .a-cascade-item {
+  animation-delay: calc(var(--a-delay, 0ms) + var(--a-item-delay, 0ms));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -694,31 +707,35 @@ html:has(.apple-site) {
     transform: none;
   }
 
-  /* globals.css cuts every transition to 0.01ms for these visitors, which makes sections pop in.
-     A short fade with no movement is gentler, as on the hero (below). Longhands, so the inline
-     stagger delay still applies. */
-  .apple-site [data-reveal="shown"] {
-    transition-property: opacity !important;
-    transition-duration: 300ms !important;
-  }
-
-  .apple-site .a-arrive {
+  /* globals.css cuts every animation to nothing for these visitors, which makes content pop in.
+     A short fade with no movement is gentler. Longhands, so the stagger delays still apply. */
+  .apple-site [data-reveal="shown"],
+  .apple-site .a-arrive,
+  .apple-site .a-cascade[data-reveal="shown"] .a-cascade-item {
     animation-name: a-arrive-fade !important;
     animation-duration: 300ms !important;
   }
 
-  /* The hero portrait stays at full size (rules below). */
-  .apple-site .a-hero-portrait {
+  /* A cascade row itself never animates; only its items fade. */
+  .apple-site .a-cascade[data-reveal] {
+    animation: none !important;
+  }
+
+  /* Pictures stay at full size (rules below). */
+  .apple-site .a-grow {
     animation: none !important;
   }
 }
 
-/* ---------- Hero portrait ----------
-   Grows from 90% to full size between the moment its top enters the window and the moment its
-   centre reaches the window's centre, following the scroll (HeroPortrait.jsx). The track wrapper
-   names the timeline, so the scaling picture doesn't move the range it is measured by.
+/* ---------- Picture grow ----------
+   The hero portrait (HeroPortrait.jsx) and each project tile's picture (the home page) grow from
+   90% to full size between the moment their top enters the window and the moment their centre
+   reaches the window's centre, following the scroll. The track wrapper names the timeline, so the
+   scaling picture doesn't move the range it is measured by; each picture finds its own track.
+   Nothing between a track and the page may clip with overflow: hidden, which would make it the
+   scroller the timeline follows, and it never scrolls (overflow: clip doesn't).
    `animation-timeline` comes after the `animation` shorthand, which would reset it. */
-@keyframes a-portrait-grow {
+@keyframes a-grow {
   from {
     transform: scale(0.9);
   }
@@ -729,13 +746,13 @@ html:has(.apple-site) {
 }
 
 @supports (animation-timeline: view()) {
-  .apple-site .a-hero-portrait-track {
-    view-timeline-name: --a-portrait;
+  .apple-site .a-grow-track {
+    view-timeline-name: --a-grow;
   }
 
-  .apple-site .a-hero-portrait {
-    animation: a-portrait-grow linear both;
-    animation-timeline: --a-portrait;
+  .apple-site .a-grow {
+    animation: a-grow linear both;
+    animation-timeline: --a-grow;
     animation-range: cover 0% cover 50%;
   }
 }
@@ -1236,14 +1253,6 @@ html:has(.apple-site) {
   position: absolute;
   inset: var(--t-line, 50%) 0 0;
   background-color: var(--t-band);
-}
-
-/* A photograph (Freelance's) brings its own background, and it never quite matches the card's
-   colour at its edges: PVM's turns blue-grey at the top, KARAM's brown where the table starts. So
-   its top and bottom fade into the card's colour, and there's no line where the two meet. */
-.apple-site .a-shelf-card:not([data-split]) .a-shelf-card-media {
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 80%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 80%, transparent);
 }
 
 /* The store's round button in a card's corner: 36px, 20px in from the bottom and right. */

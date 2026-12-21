@@ -4,10 +4,9 @@
 export const STAGGER_MS = 150;
 
 // Reveal's twin for content already on screen when the page opens, like a page's heading.
-// Exactly the same rise and fade (minimal.css, "Arrive on load", from the same tokens), as a CSS
-// animation that starts with the first paint instead of waiting for the page's script to run,
-// which a phone can take several hundred milliseconds to do. `step` is the item's place in the
-// opening sequence.
+// Exactly the same animation (minimal.css, "Arrive"), started with the first paint instead of
+// waiting for the page's script to run, which a phone can take several hundred milliseconds to do.
+// `step` is the item's place in the opening sequence.
 export default function Arrive({ as: Tag = 'div', step = 0, className, children, ...rest }) {
     return (
         <Tag

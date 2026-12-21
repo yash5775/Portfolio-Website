@@ -85,20 +85,29 @@ const reasons = [
 
 // apple.com's home page tiles: one product each, its name and line at the top, two buttons, and
 // its picture at the bottom on the picture's own colour. The first two run full width.
+// The tile's contents come in the way the hero's do, one piece after another as the tile comes into
+// view (its name, its line, its buttons, then its picture), and the picture grows to full size as
+// it rises, like the hero portrait (minimal.css, "Picture grow"). The tile itself stays put, as
+// the page does behind the hero. overflow-clip, not overflow-hidden, so the picture's grow follows
+// the page's scroll rather than the tile's (which never scrolls).
 function Promo({ project, wide }) {
     const live = liveLink(project);
     return (
-        <Reveal as="li" className={wide ? 'md:col-span-2' : undefined}>
+        <li className={wide ? 'md:col-span-2' : undefined}>
             <div
                 data-on={project.onColor}
                 style={{ '--t-bg': project.color }}
-                className="a-tile corner-continuous flex h-full flex-col overflow-hidden text-center"
+                className="a-tile corner-continuous flex h-full flex-col overflow-clip text-center"
             >
                 <div className="px-6 pt-12 md:pt-14">
-                    <p className="a-caption font-semibold text-(--t-text-2)">{project.category}</p>
-                    <h3 className={`${wide ? 'a-headline' : 'a-title'} mt-1`}>{project.title}</h3>
-                    <p className={`${wide ? 'a-subhead' : 'a-body'} mx-auto mt-3 max-w-[560px] text-(--t-text-2)`}>{project.tagline}</p>
-                    <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                    <Reveal>
+                        <p className="a-caption font-semibold text-(--t-text-2)">{project.category}</p>
+                        <h3 className={`${wide ? 'a-headline' : 'a-title'} mt-1`}>{project.title}</h3>
+                    </Reveal>
+                    <Reveal as="p" className={`${wide ? 'a-subhead' : 'a-body'} mx-auto mt-3 max-w-[560px] text-(--t-text-2)`}>
+                        {project.tagline}
+                    </Reveal>
+                    <Reveal className="mt-6 flex flex-wrap items-center justify-center gap-3">
                         <Link href={projectHref(project)} className="a-tile-btn">
                             Learn more<span className="sr-only"> about {project.title}</span>
                         </Link>
@@ -107,21 +116,24 @@ function Promo({ project, wide }) {
                                 Visit<span className="sr-only"> {displayLink(live)} (opens in a new tab)</span>
                             </a>
                         )}
-                    </div>
+                    </Reveal>
                 </div>
-                <div className="mt-auto pt-8 md:pt-10">
-                    <div className={`relative mx-auto aspect-[16/10] w-full ${wide ? 'max-w-[820px]' : ''}`}>
-                        <Image
-                            src={project.image}
-                            alt={project.alt}
-                            fill
-                            sizes={wide ? '(max-width: 820px) 100vw, 820px' : '(max-width: 768px) 100vw, 50vw'}
-                            className="object-cover"
-                        />
+                <Reveal className="mt-auto pt-8 md:pt-10">
+                    <div className="a-grow-track">
+                        {/* Grows from its bottom edge, which sits on the tile's. */}
+                        <div className={`a-grow relative mx-auto aspect-[16/10] w-full origin-bottom ${wide ? 'max-w-[820px]' : ''}`}>
+                            <Image
+                                src={project.image}
+                                alt={project.alt}
+                                fill
+                                sizes={wide ? '(max-width: 820px) 100vw, 820px' : '(max-width: 768px) 100vw, 50vw'}
+                                className="object-cover"
+                            />
+                        </div>
                     </div>
-                </div>
+                </Reveal>
             </div>
-        </Reveal>
+        </li>
     );
 }
 
