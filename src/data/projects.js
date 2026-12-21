@@ -3,6 +3,8 @@
 // `image` is a path in the public folder.
 // FewTone `description`s match the one-line descriptions on the resume.
 // `featured` projects appear on the home pages.
+// `group` is the kind of website, shorter than `category`: Minimal's Work page has one picture per
+// group at the top. Reuse an existing group's exact name, or a new one adds a picture there.
 //
 // Everything below comes from the resume and the work itself: no invented numbers. When a
 // project has no figure for something (hosting, payments...), leave the list empty and the
@@ -28,6 +30,7 @@ export const projects = [
         slug: "anokhi-reet",
         title: "Anokhi Reet",
         category: "Clothing Rental Marketplace",
+        group: "Marketplaces",
         type: "FewTone",
         featured: true,
         image: "/projects/anokhi-reet.jpg",
@@ -103,6 +106,7 @@ export const projects = [
         slug: "zoset",
         title: "Zoset",
         category: "Resale Marketplace",
+        group: "Marketplaces",
         type: "FewTone",
         featured: true,
         image: "/projects/zoset.jpg",
@@ -173,6 +177,7 @@ export const projects = [
         slug: "explore-ai-tools",
         title: "Explore AI Tools",
         category: "AI Tools Directory",
+        group: "AI Apps",
         type: "FewTone",
         featured: true,
         image: "/projects/explore-ai-tools.jpg",
@@ -241,6 +246,7 @@ export const projects = [
         slug: "bricks",
         title: "Bricks",
         category: "AI News App",
+        group: "AI Apps",
         type: "FewTone",
         featured: true,
         image: "/projects/bricks.jpg",
@@ -306,6 +312,7 @@ export const projects = [
         slug: "pvm-bca-college",
         title: "PVM BCA College",
         category: "College Website",
+        group: "Education",
         type: "Freelance",
         image: "/pvm-bca-college.jpg",
         alt: "PVM BCA College website",
@@ -346,6 +353,7 @@ export const projects = [
         slug: "vrundavan-computer-class",
         title: "Vrundavan Computer Class",
         category: "Coaching Website",
+        group: "Education",
         type: "Freelance",
         image: "/vrundavan-computer-class.jpg",
         alt: "Vrundavan Computer Class website",
@@ -386,6 +394,7 @@ export const projects = [
         slug: "karam-pet-strap-industries",
         title: "KARAM PET – Strap Industries",
         category: "Business Website",
+        group: "Business",
         type: "Freelance",
         image: "/karam-pet-strap-industries.jpg",
         alt: "KARAM PET Strap Industries website",

@@ -2,7 +2,8 @@ import Arrive from '@/components/minimal/Arrive';
 import Reveal from '@/components/minimal/Reveal';
 import Shelf from '@/components/minimal/Shelf';
 import { ExternalLink, MoreLink } from '@/components/minimal/links';
-import { ProjectPictureRow, ProjectShelfCard, ShelfHeading } from '@/components/minimal/StoreCards';
+import ProjectGroupRow from '@/components/minimal/ProjectGroupRow';
+import { ProjectShelfCard, ShelfHeading } from '@/components/minimal/StoreCards';
 import { WHATSAPP, minimalPath, motionPathFor } from '@/components/minimal/content';
 import { projects } from '@/data/projects';
 
@@ -18,8 +19,21 @@ const shelves = [
     { type: 'Freelance', title: 'Freelance.', line: 'Earlier websites, built for clients.' },
 ].map((shelf) => ({ ...shelf, projects: projects.filter((project) => project.type === shelf.type) }));
 
-// Laid out as the Apple Store page: its title and headline, its row of product pictures, then a
-// shelf of cards for each kind of work (StoreCards.jsx; measurements in minimal.css, "Store").
+// The id of a project's card in the shelves, for the row of kinds of website to point at.
+const cardId = (project) => `project-${project.slug}`;
+
+// One picture per kind of website (projects.js, `group`), in the order they first appear, rather
+// than one per project: the shelves below already show every project.
+const groups = [...Map.groupBy(projects, (project) => project.group)].map(([title, members]) => ({
+    title,
+    target: cardId(members[0]),
+    count: members.length,
+    pictures: members.slice(0, 2).map(({ image, color }) => ({ image, color })),
+}));
+
+// Laid out as the Apple Store page: its title and headline, its row of product pictures (here one
+// per kind of website, ProjectGroupRow.jsx), then a shelf of cards for each kind of work
+// (StoreCards.jsx; measurements in minimal.css, "Store").
 export default function AppleWork() {
     return (
         // The store's light grey page, so the white of the picture row and the cards' shadows read.
@@ -36,7 +50,7 @@ export default function AppleWork() {
             </Arrive>
 
             <Arrive step={1} className="mt-14 md:mt-[76px]">
-                <ProjectPictureRow projects={projects} />
+                <ProjectGroupRow groups={groups} />
             </Arrive>
 
             {shelves.map((shelf, index) => (
@@ -49,7 +63,7 @@ export default function AppleWork() {
                         <ShelfHeading id={`shelf-${shelf.type}`} title={shelf.title} line={shelf.line} />
                         <Shelf id={`shelf-${shelf.type}-cards`} label={`${shelf.type} projects`}>
                             {shelf.projects.map((project) => (
-                                <ProjectShelfCard key={project.slug} project={project} sizes="(max-width: 767px) 309px, 400px" />
+                                <ProjectShelfCard key={project.slug} id={cardId(project)} project={project} sizes="(max-width: 767px) 309px, 400px" />
                             ))}
                         </Shelf>
                     </Reveal>

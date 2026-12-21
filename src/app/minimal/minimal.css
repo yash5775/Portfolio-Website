@@ -28,6 +28,8 @@
   --a-card-button: #e8e8ed;
   --a-card-button-icon: rgba(0, 0, 0, 0.56);
   --a-chiclet-hover: #000000;
+  /* The picture behind the front one in Work\'s stacks: a little darker, as if in its shadow. */
+  --a-chiclet-behind: brightness(0.88);
   /* Apple's system colours, in the darker shades apple.com uses on white. Icons only. */
   --a-blue: #0071e3;
   --a-green: #248a3d;
@@ -76,6 +78,7 @@
     --a-card-button: #48484a;
     --a-card-button-icon: #f5f5f7;
     --a-chiclet-hover: #ffffff;
+    --a-chiclet-behind: brightness(0.6);
     --a-blue: #2997ff;
     --a-green: #30d158;
     --a-orange: #ff9f0a;
@@ -105,6 +108,7 @@
   --a-card-button: #48484a;
   --a-card-button-icon: #f5f5f7;
   --a-chiclet-hover: #ffffff;
+  --a-chiclet-behind: brightness(0.6);
   --a-blue: #2997ff;
   --a-green: #30d158;
   --a-orange: #ff9f0a;
@@ -886,6 +890,34 @@ html:has(.apple-site) {
   height: 78px;
   overflow: hidden;
   border-radius: calc(10px * var(--corner-scale, 1));
+}
+
+/* A kind of website on Work (ProjectGroupRow.jsx): its first project's picture in front and,
+   when it has more, the next one behind it, 20px narrower and darker, showing 8px above it as a
+   stack of cards does. Darker rather than faded, which lost pale pictures (Zoset's cream) in the
+   light grey page; no shadow, which Safari's continuous-corner clip would cut off. Every stack
+   keeps the row's 120 by 78, so the names under them stay in line. */
+.apple-site .a-chiclet-stack {
+  position: relative;
+  display: block;
+  width: 120px;
+  height: 78px;
+}
+
+.apple-site .a-chiclet-stack .a-chiclet-picture {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 70px;
+}
+
+.apple-site .a-chiclet-stack .a-chiclet-picture-behind {
+  top: 0;
+  bottom: auto;
+  left: 10px;
+  width: 100px;
+  height: 62px;
+  filter: var(--a-chiclet-behind);
 }
 
 .apple-site .a-chiclet-label {
