@@ -1112,6 +1112,16 @@ html:has(.apple-site) {
   margin-top: auto;
 }
 
+/* The store's two tones (ProjectShelfCard's `split`): the card is the light top, and the band of
+   colour is drawn behind the picture from --t-line of the way down it to the card's foot, so the
+   line falls across the devices at every card size. The picture is a cut-out, painted over it. */
+.apple-site .a-shelf-card[data-split] .a-shelf-card-media::before {
+  content: '';
+  position: absolute;
+  inset: var(--t-line) 0 0;
+  background-color: var(--t-band);
+}
+
 /* The store's round button in a card's corner: 36px, 20px in from the bottom and right. */
 .apple-site .a-card-button {
   position: absolute;

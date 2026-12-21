@@ -123,3 +123,381 @@
     transition-delay: 0s !important;
   }
 }
+
+/* "On the bench": the four options in BenchOptions.jsx, compared on the page. Once one is
+   chosen, the rules for the other three go with them. */
+
+/* 1. Ticker. The rows run to the edges of the page's padding and fade out there. */
+.tk {
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.tk-row {
+  overflow: hidden;
+  padding-block: clamp(1rem, 2vw, 1.75rem);
+  border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+.tk-row:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+.tk-track {
+  display: flex;
+  width: max-content;
+  animation: tk-slide var(--tk-time, 40s) linear infinite;
+}
+
+.tk-row[data-dir="right"] .tk-track {
+  animation-direction: reverse;
+}
+
+/* The trailing padding matches the gap, so the second copy starts one gap after the first. */
+.tk-copy {
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
+  padding-right: clamp(2rem, 4vw, 4rem);
+}
+
+.tk-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-size: clamp(3rem, 8vw, 7.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  transition: color 200ms ease;
+}
+
+.tk-glyph {
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
+  padding: 0.19em;
+  border-radius: 999px;
+  background-color: var(--chip);
+  color: var(--ink);
+}
+
+/* Letter badges (DO, PW) are SVG text and would take on the serif italic of the words around them. */
+.tk-glyph,
+.po-glyph {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+@keyframes tk-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tk-row:hover .tk-track {
+    animation-play-state: paused;
+  }
+
+  .tk-item:hover {
+    color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk {
+    margin-inline: 0;
+    mask-image: none;
+  }
+
+  .tk-track {
+    width: auto;
+    animation: none !important;
+  }
+
+  .tk-copy {
+    flex-wrap: wrap;
+    row-gap: 1rem;
+    padding-right: 0;
+  }
+
+  .tk-copy + .tk-copy {
+    display: none;
+  }
+
+  /* Standing still, the names wrap: a smaller size keeps the two rows from filling the screen. */
+  .tk-item {
+    font-size: clamp(2rem, 4.5vw, 4rem);
+  }
+}
+
+/* 2. Index. The row under the pointer slides its name over; the rest step back. Rows fade
+   their contents, not themselves: framer-motion sets the rows' own opacity as they arrive. */
+.ix-row > * {
+  transition: opacity 200ms ease;
+}
+
+.ix[data-active] .ix-row:not([data-on]) > * {
+  opacity: 0.35;
+}
+
+.ix-name {
+  transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1), color 200ms ease;
+}
+
+.ix-row[data-on] .ix-name {
+  transform: translateX(0.75rem);
+  color: var(--accent);
+}
+
+.ix-tile {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ix-tile {
+    display: block;
+  }
+}
+
+.ix-tile-glyph {
+  position: absolute;
+  inset: 0;
+  padding: 2.25rem;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.ix-tile-glyph[data-on] {
+  opacity: 1;
+}
+
+/* 3. Keys. A key is a cap on top of a darker side that shows below it; pressing moves the cap
+   down over the side. Lime when chosen, in both themes, with black on it. */
+.kb {
+  --kb-cap: #242424;
+  --kb-side: #070707;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .kb {
+    --kb-cap: #f4f4f4;
+    --kb-side: #c4c4c4;
+  }
+}
+
+:root[data-theme="light"] .kb {
+  --kb-cap: #f4f4f4;
+  --kb-side: #c4c4c4;
+}
+
+.kb-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* A key's width follows its name, in key units (--u), like a real board's wider keys. Rows fill
+   the deck, so their ends line up. */
+.kb-keys > li {
+  flex: var(--u) 1 calc(var(--u) * 5rem);
+}
+
+.kb-key {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 5.5rem;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 768px) {
+  .kb-keys {
+    gap: 1rem;
+  }
+
+  .kb-keys > li {
+    flex-basis: calc(var(--u) * 8.5rem);
+  }
+
+  .kb-key {
+    height: 8.5rem;
+  }
+}
+
+.kb-side,
+.kb-cap {
+  position: absolute;
+  inset-inline: 0;
+  border-radius: inherit;
+}
+
+.kb-side {
+  top: 8px;
+  bottom: 0;
+  background-color: var(--kb-side);
+}
+
+.kb-cap {
+  top: 0;
+  bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.875rem 1rem;
+  background-color: var(--kb-cap);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 10%, transparent);
+  color: var(--ink);
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease, color 200ms ease;
+}
+
+.kb-key:active .kb-cap {
+  transform: translateY(6px);
+  transition-duration: 80ms;
+}
+
+.kb-key[aria-pressed="true"] .kb-cap {
+  transform: translateY(4px);
+  background-color: #cced00;
+  color: #000;
+}
+
+.kb-key[aria-pressed="true"]:active .kb-cap {
+  transform: translateY(6px);
+}
+
+.kb-key[aria-pressed="true"] .kb-side {
+  background-color: #7d8f00;
+}
+
+.kb-glyph {
+  width: 1.5rem;
+  height: 1.5rem;
+  opacity: 0.8;
+}
+
+.kb-legend {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+@media (min-width: 768px) {
+  .kb-cap {
+    padding: 1.125rem 1.25rem;
+  }
+
+  .kb-glyph {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .kb-legend {
+    font-size: 1.25rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kb-key:not([aria-pressed="true"]):hover .kb-cap {
+    background-color: color-mix(in srgb, var(--ink) 6%, var(--kb-cap));
+  }
+}
+
+/* The screen types the name one character a step (the type is monospaced, so a step is 1ch),
+   then shows what the tool is. */
+.kb-line {
+  /* Geist Mono by its own variable: the site's --font-mono comes out empty (globals.css sets it on
+     :root from a variable next/font only sets on <body>), and the typing needs monospaced type. */
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.kb-typed {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  white-space: pre;
+  width: calc(var(--n) * 1ch);
+  animation: kb-type calc(var(--n) * 40ms) steps(var(--n), end) both;
+}
+
+@keyframes kb-type {
+  from {
+    width: 0;
+  }
+}
+
+.kb-about {
+  animation: kb-show 300ms ease calc(var(--n) * 40ms + 80ms) both;
+}
+
+@keyframes kb-show {
+  from {
+    opacity: 0;
+  }
+}
+
+.kb-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 0.2em;
+  vertical-align: -0.15em;
+  background-color: var(--accent);
+  animation: kb-blink 1s steps(1) infinite;
+}
+
+@keyframes kb-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* 4. Poster. Each name rises out of a mask that clips top and bottom only, so italic letters
+   can lean past their box; once the words have risen the masks come off. */
+.po-mask {
+  display: inline-block;
+  clip-path: inset(0 -0.4em);
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.po[data-settled] .po-mask {
+  clip-path: none;
+}
+
+.po-name {
+  border-radius: 0.15em;
+  transition: opacity 200ms ease, color 200ms ease;
+}
+
+.po[data-active] .po-name:not([data-on]) {
+  opacity: 0.28;
+}
+
+.po-name[data-on] {
+  color: var(--accent);
+}
+
+.po-glyph {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.15em;
+  vertical-align: 0.04em;
+  opacity: 0.5;
+  transition: opacity 200ms ease;
+}
+
+.po-name[data-on] .po-glyph {
+  opacity: 1;
+}
+
+.po-and {
+  transition: opacity 200ms ease;
+}
+
+.po[data-active] .po-and {
+  opacity: 0.5;
+}

@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import Navbar from '@/components/ui/Navbar';
 import LargeFooter from '@/components/ui/LargeFooter';
 import MaskedText from '@/components/bits/MaskedText';
-import StackBench from '@/components/ui/StackBench';
+import BenchOptions from '@/components/ui/BenchOptions';
 import StackMatrix from '@/components/ui/StackMatrix';
 import JsonLd from '@/components/JsonLd';
 import ToolGlyph from '@/components/ToolGlyph';
@@ -57,7 +57,25 @@ const shipped = stackGroups
     }))
     .filter((group) => group.items.length > 0);
 const shippedCount = shipped.reduce((sum, group) => sum + group.items.length, 0);
-const bench = stackTools.filter((tool) => tool.projects.length === 0).map((tool) => ({ name: tool.name, glyph: glyph(tool, 'size-5') }));
+// What each tool on the bench is, in a line: the bench options show it beside the name.
+const BENCH_NOTES = {
+    Swift: 'Apple’s language for iPhone, iPad and Mac apps.',
+    'HTML and CSS': 'The structure and the styling under every page.',
+    'Node.js': 'JavaScript on the server.',
+    'Durable Objects': 'Stateful compute on Cloudflare’s network.',
+    'Git and GitHub': 'Version control, pull requests and CI.',
+    Playwright: 'Browser automation and end-to-end tests.',
+    'Claude Code': 'Anthropic’s coding agent, in the terminal.',
+    MCP: 'Model Context Protocol: the open standard for giving AI models tools.',
+    'Google ADK': 'Google’s Agent Development Kit, for building AI agents.',
+    n8n: 'Workflow automation that wires apps and AI together.',
+    Ollama: 'Open language models, run locally.',
+};
+const bench = stackGroups.flatMap((group) =>
+    group.items
+        .filter((tool) => tool.projects.length === 0)
+        .map((tool) => ({ name: tool.name, group: group.label, about: BENCH_NOTES[tool.name] ?? null, glyph: glyph(tool, 'size-full') })),
+);
 
 const matrixProjects = projects.map((project) => ({
     slug: project.slug,
@@ -200,7 +218,7 @@ export default function StackPage() {
                         and AI kit I work with every day.
                     </p>
                 </div>
-                <StackBench tools={bench} />
+                <BenchOptions tools={bench} />
             </section>
 
             {/* This site */}

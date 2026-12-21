@@ -13,9 +13,11 @@ export const metadata = {
     alternates: { canonical: motionPathFor('/work') },
 };
 
-// One shelf per kind of work, as the Apple Store has one per kind of product.
+// One shelf per kind of work, as the Apple Store has one per kind of product. FewTone's cards
+// take the store's two tones (`split`): their pictures are mockups on a flat colour, which cut out
+// cleanly; Freelance's are photographs, which keep their own backgrounds.
 const shelves = [
-    { type: 'FewTone', title: 'FewTone.', line: 'Products I build at work.' },
+    { type: 'FewTone', title: 'FewTone.', line: 'Products I build at work.', split: true },
     { type: 'Freelance', title: 'Freelance.', line: 'Earlier websites, built for clients.' },
 ].map((shelf) => ({ ...shelf, projects: projects.filter((project) => project.type === shelf.type) }));
 
@@ -63,7 +65,13 @@ export default function AppleWork() {
                         <ShelfHeading id={`shelf-${shelf.type}`} title={shelf.title} line={shelf.line} />
                         <Shelf id={`shelf-${shelf.type}-cards`} label={`${shelf.type} projects`}>
                             {shelf.projects.map((project) => (
-                                <ProjectShelfCard key={project.slug} id={cardId(project)} project={project} sizes="(max-width: 767px) 309px, 400px" />
+                                <ProjectShelfCard
+                                    key={project.slug}
+                                    id={cardId(project)}
+                                    project={project}
+                                    split={shelf.split}
+                                    sizes="(max-width: 767px) 309px, 400px"
+                                />
                             ))}
                         </Shelf>
                     </Reveal>

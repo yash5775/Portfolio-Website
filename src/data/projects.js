@@ -14,6 +14,10 @@
 //   slug        the URL: /work/<slug>
 //   color       the background of the project's picture, used behind it on the case study;
 //               onColor says whether text on it should be 'light' or 'dark'
+//   shelf       optional: the two-tone card on Minimal's Work shelf, as the Apple Store's "The
+//               latest": a light `top`, a `band` of colour below it starting `line` of the way
+//               down the picture (0.45 if left out), and `picture`, the devices cut out of
+//               `image` (scripts/cutout.py) so they sit across the line. Text on it is dark.
 //   tagline     one line under the title
 //   role, org   what I did, and for whom
 //   platforms   where it runs
@@ -49,6 +53,7 @@ export const projects = [
         ],
         color: "#6e0f15",
         onColor: "light",
+        shelf: { top: "#f2d8db", band: "#6e0f15", picture: "/projects/anokhi-reet-cutout.webp" },
         tagline: "Traditional outfits, rented from local shops.",
         role: "Primary developer",
         org: "FewTone",
@@ -122,6 +127,7 @@ export const projects = [
         ],
         color: "#f1ece8",
         onColor: "dark",
+        shelf: { top: "#f2e6dc", band: "#d9bfa9", line: 0.6, picture: "/projects/zoset-cutout.webp" },
         tagline: "Pre-owned traditional outfits, paid out on delivery.",
         role: "Primary developer",
         org: "FewTone",
@@ -192,6 +198,7 @@ export const projects = [
         ],
         color: "#a7b5ff",
         onColor: "dark",
+        shelf: { top: "#e1e6ff", band: "#a7b5ff", picture: "/projects/explore-ai-tools-cutout.webp" },
         tagline: "Find the right AI tool for the job.",
         role: "Sole developer",
         org: "Client project at FewTone",
@@ -264,6 +271,7 @@ export const projects = [
         ],
         color: "#1d4ed7",
         onColor: "light",
+        shelf: { top: "#d5dffa", band: "#1d4ed7", picture: "/projects/bricks-cutout.webp" },
         tagline: "Daily AI news, and the tools to try next.",
         role: "Developer: AI tools, admin and website",
         org: "FewTone",

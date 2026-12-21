@@ -21,13 +21,23 @@ export function ShelfHeading({ id, title, line, as: Tag = 'h2', className = '' }
 // label, the name and one line at the top, the picture at the bottom, and the store's round
 // button in the corner. The whole card is the link. `id` lets a link elsewhere on the page point
 // at the card (Work's row of kinds of website, ProjectGroupRow.jsx).
-export function ProjectShelfCard({ project, sizes = '400px', id }) {
+//
+// `split` draws the store's two tones instead, for a project that has them (projects.js,
+// `shelf`): a light top, a band of colour from partway down the picture, and the devices cut out
+// of their background so they sit across the line, as the store's products do.
+export function ProjectShelfCard({ project, sizes = '400px', id, split = false }) {
+    const tones = split ? project.shelf : null;
     return (
         <li id={id} className="a-shelf-item">
             <Link
                 href={projectHref(project)}
-                data-on={project.onColor}
-                style={{ '--t-bg': project.color }}
+                data-on={tones ? 'dark' : project.onColor}
+                data-split={tones ? '' : undefined}
+                style={
+                    tones
+                        ? { '--t-bg': tones.top, '--t-band': tones.band, '--t-line': `${(tones.line ?? 0.45) * 100}%` }
+                        : { '--t-bg': project.color }
+                }
                 className="a-shelf-card a-tile corner-continuous"
             >
                 <div className="a-shelf-card-text">
@@ -36,7 +46,7 @@ export function ProjectShelfCard({ project, sizes = '400px', id }) {
                     <p className="a-shelf-card-line">{project.tagline}</p>
                 </div>
                 <div className="a-shelf-card-media">
-                    <Image src={project.image} alt="" fill sizes={sizes} className="object-cover" />
+                    <Image src={tones ? tones.picture : project.image} alt="" fill sizes={sizes} className="object-cover" />
                 </div>
                 <span className="a-card-button" aria-hidden="true">
                     <Chevron />
