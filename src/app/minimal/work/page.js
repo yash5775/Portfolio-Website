@@ -39,7 +39,7 @@ const groups = [...Map.groupBy(projects, (project) => project.group)].map(([titl
 export default function AppleWork() {
     return (
         // The store's light grey page, so the white of the picture row and the cards' shadows read.
-        <div className="bg-(--a-bg-alt) pb-[100px] pt-[96px] md:pb-[140px] md:pt-[120px]">
+        <div className="bg-(--a-bg-alt) pt-[96px] md:pt-[120px]">
             <Arrive className="a-store-hero">
                 <h1 className="a-store-title">Work</h1>
                 <div className="a-store-aside">
@@ -77,6 +77,12 @@ export default function AppleWork() {
                     </Reveal>
                 </section>
             ))}
+
+            {/* The contact section that follows (layout.js) is the same grey, so a rule in the
+                column marks where this page ends. */}
+            <div aria-hidden="true" className="mt-[100px] px-(--a-store-inset) md:mt-[120px]">
+                <div className="border-t border-(--a-sep)" />
+            </div>
         </div>
     );
 }

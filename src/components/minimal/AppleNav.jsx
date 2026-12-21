@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import AppearanceMenu from './AppearanceMenu';
 import { minimalPath, navItems } from './content';
 
 const EASE_OUT = [0.23, 1, 0.32, 1];
@@ -101,26 +102,32 @@ export default function AppleNav() {
                     Yash Chaniyara
                 </Link>
 
-                <ul className="hidden items-center gap-9 md:flex">
-                    {navItems.map((item) => (
-                        <li key={item.title}>
-                            <NavLink item={item} pathname={pathname} className="a-nav-link py-4" />
-                        </li>
-                    ))}
-                </ul>
+                {/* Links, then the Appearance button, spaced like the links (its 44px target
+                    reaches past its symbol), then the phone menu button. */}
+                <div className="flex items-center md:gap-9">
+                    <ul className="hidden items-center gap-9 md:flex">
+                        {navItems.map((item) => (
+                            <li key={item.title}>
+                                <NavLink item={item} pathname={pathname} className="a-nav-link py-4" />
+                            </li>
+                        ))}
+                    </ul>
 
-                <button
-                    ref={buttonRef}
-                    type="button"
-                    className="relative h-11 w-11 md:hidden"
-                    aria-label={open ? 'Close menu' : 'Menu'}
-                    aria-expanded={open}
-                    aria-controls="apple-menu"
-                    onClick={() => setOpen((value) => !value)}
-                >
-                    <span className="a-menu-line" aria-hidden="true" />
-                    <span className="a-menu-line" aria-hidden="true" />
-                </button>
+                    <AppearanceMenu />
+
+                    <button
+                        ref={buttonRef}
+                        type="button"
+                        className="relative h-11 w-11 md:hidden"
+                        aria-label={open ? 'Close menu' : 'Menu'}
+                        aria-expanded={open}
+                        aria-controls="apple-menu"
+                        onClick={() => setOpen((value) => !value)}
+                    >
+                        <span className="a-menu-line" aria-hidden="true" />
+                        <span className="a-menu-line" aria-hidden="true" />
+                    </button>
+                </div>
             </nav>
 
             <AnimatePresence>

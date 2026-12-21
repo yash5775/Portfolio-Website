@@ -1,0 +1,251 @@
+/* "Get the highlights" (components/minimal/Highlights.jsx), on the home page and every project
+   page: apple.com's highlights gallery. Minimal only: the component that imports this file is
+   used only under /minimal. */
+
+.apple-site {
+  /* The dots under the slides: a dot, and the bar that fills the current one. */
+  --a-spot-dot: rgba(0, 0, 0, 0.42);
+  --a-spot-dot-hover: rgba(0, 0, 0, 0.56);
+  --a-spot-dot-on: #1d1d1f;
+}
+
+/* Dark: kept in step with minimal.css's two dark blocks. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .apple-site {
+    --a-spot-dot: rgba(255, 255, 255, 0.42);
+    --a-spot-dot-hover: rgba(255, 255, 255, 0.56);
+    --a-spot-dot-on: #f5f5f7;
+  }
+}
+
+:root[data-theme="dark"] .apple-site {
+  --a-spot-dot: rgba(255, 255, 255, 0.42);
+  --a-spot-dot-hover: rgba(255, 255, 255, 0.56);
+  --a-spot-dot-on: #f5f5f7;
+}
+
+/* ---------- The slides ---------- */
+
+.apple-site .a-spot-track {
+  --a-spot-inset: max(22px, calc((100% - 1156px) / 2));
+  position: relative;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-inline: var(--a-spot-inset);
+  scroll-padding-inline: var(--a-spot-inset);
+}
+
+.apple-site .a-spot-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* 40px narrower than the column, so the next slide shows at the right. */
+.apple-site .a-spot-slide {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: calc(100% - 40px);
+  height: clamp(460px, 44vw, 600px);
+  padding: 40px 24px;
+  border-radius: calc(28px * var(--corner-scale, 1));
+  background-color: #000000;
+  color: #f5f5f7;
+  text-align: center;
+  scroll-snap-align: start;
+}
+
+/* The project's name in its own colour (projects.js shelf.top), light on the black. */
+.apple-site .a-spot-eyebrow {
+  margin-bottom: 12px;
+  font-size: 17px;
+  line-height: 1.23536;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  color: var(--a-spot-tone, #86868b);
+}
+
+.apple-site .a-spot-value {
+  display: block;
+  font-size: clamp(64px, 13vw, 184px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* #a1a1a6 on black is 8.2:1. */
+.apple-site .a-spot-label {
+  display: block;
+  max-width: 24ch;
+  margin: 16px auto 0;
+  font-size: 21px;
+  line-height: 1.19048;
+  font-weight: 600;
+  letter-spacing: 0.011em;
+  color: #a1a1a6;
+}
+
+.apple-site .a-spot-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 20px;
+  font-size: 17px;
+  line-height: 1.23536;
+  letter-spacing: -0.022em;
+  color: #2997ff;
+}
+
+.apple-site .a-spot-link svg {
+  width: 7px;
+  height: 11px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apple-site .a-spot-link:hover {
+    text-decoration: underline;
+  }
+}
+
+.apple-site .a-spot-slide :focus-visible {
+  outline-color: #2997ff;
+}
+
+@media (min-width: 768px) {
+  .apple-site .a-spot-slide {
+    padding: 56px 48px;
+  }
+
+  .apple-site .a-spot-eyebrow {
+    margin-bottom: 16px;
+    font-size: 21px;
+    line-height: 1.19048;
+    letter-spacing: 0.011em;
+  }
+
+  .apple-site .a-spot-label {
+    margin-top: 24px;
+    font-size: 28px;
+    line-height: 1.14286;
+    letter-spacing: 0.007em;
+  }
+
+  .apple-site .a-spot-link {
+    margin-top: 28px;
+    font-size: 21px;
+    line-height: 1.19048;
+    letter-spacing: 0.011em;
+  }
+}
+
+/* apple.com's dot navigation: a pill of dots, the current one stretched into a bar that fills
+   while its slide is up, and a round play and pause button beside it. Each dot's button is 56px
+   tall and 24px wide (16px apart), so it is easy to hit. */
+.apple-site .a-spot-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+  padding-inline: 22px;
+}
+
+.apple-site .a-spot-dots {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding-inline: 16px;
+  border-radius: 28px;
+  background-color: var(--a-paddle);
+}
+
+.apple-site .a-spot-dot {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding-inline: 8px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.apple-site .a-spot-dot-track {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background-color: var(--a-spot-dot);
+  overflow: hidden;
+  transition:
+    width 300ms var(--a-ease-out),
+    background-color 200ms ease;
+}
+
+.apple-site .a-spot-dot[aria-current] .a-spot-dot-track {
+  width: 48px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apple-site .a-spot-dot:not([aria-current]):hover .a-spot-dot-track {
+    background-color: var(--a-spot-dot-hover);
+  }
+}
+
+.apple-site .a-spot-dot:focus-visible {
+  outline-offset: -8px;
+  border-radius: 12px;
+}
+
+.apple-site .a-spot-dot-fill {
+  display: block;
+  height: 100%;
+  background-color: var(--a-spot-dot-on);
+  transform-origin: left center;
+  animation-name: a-spot-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@keyframes a-spot-fill {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.apple-site .a-spot-play {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--a-paddle);
+  color: var(--a-paddle-icon-hover);
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 100ms linear;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apple-site .a-spot-play:hover {
+    background-color: var(--a-paddle-hover);
+  }
+}
+
+.apple-site .a-spot-play:active {
+  background-color: var(--a-paddle-active);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apple-site .a-spot-dot-track {
+    transition: background-color 200ms ease;
+  }
+}

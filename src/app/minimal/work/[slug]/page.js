@@ -123,12 +123,7 @@ export default async function ProjectPage({ params }) {
                         <h2 id="highlights-heading" className="a-headline">Get the highlights.</h2>
                     </Reveal>
                     <Reveal>
-                        <Highlights
-                            id="project-highlights"
-                            label={`${project.title} highlights`}
-                            items={project.metrics}
-                            cardClassName="bg-(--a-tile-alt)"
-                        />
+                        <Highlights id="project-highlights" label={`${project.title} highlights`} items={project.metrics} />
                     </Reveal>
                 </section>
             )}

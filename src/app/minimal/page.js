@@ -34,7 +34,7 @@ const HIGHLIGHTS = [
 
 const highlights = HIGHLIGHTS.map(([slug, index]) => {
     const project = getProject(slug);
-    return { ...project.metrics[index], eyebrow: project.title, href: projectHref(project) };
+    return { ...project.metrics[index], eyebrow: project.title, href: projectHref(project), tone: project.shelf?.top };
 });
 
 // "Why Apple"-style reasons. Each one names the project that shows it, and links there.
@@ -170,7 +170,7 @@ export default function AppleHome() {
                     <MoreLink href={minimalPath('/work')} className="a-body pb-2">See all projects</MoreLink>
                 </Reveal>
                 <Reveal>
-                    <Highlights id="home-highlights" label="Highlights" items={highlights} cardClassName="bg-(--a-tile-alt)" />
+                    <Highlights id="home-highlights" label="Highlights" items={highlights} />
                 </Reveal>
             </section>
 

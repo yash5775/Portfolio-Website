@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!--
+  A row of iPhone 15 Pro mockups on a transparent background, for a project's picture
+  (projects.js). Rendered with headless Chrome by render.sh, which also says where the screenshots
+  go. Each phone is drawn as a real iPhone screenshot would look: Apple's continuous corners (the
+  same curve as src/lib/continuousCorners.js), a 393 by 852 pt screen with a 55 pt corner, a 54 pt
+  iOS status bar (9:41, signal, Wi-Fi, battery), the Dynamic Island (126 by 37.33 pt, 11 pt from
+  the top) and the home indicator (134 by 5 pt, 8 pt from the bottom).
+
+  Screens are set in the `screens` list below: `src`, and `cover`, the colour painted under the
+  status bar to hide another phone's own (an Android screenshot's), or null to keep the picture.
+  A screenshot is scaled to the screen's width and cropped at the bottom. `fit` instead scales it
+  so its rows `from`..`to` (in the screenshot's pixels) span `top`..`bottom` pt, centred, for
+  controls at the foot of a screen that must clear the 34 pt home indicator area as on an iPhone.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: transparent; }
+  body { width: 1600px; height: 1000px; position: relative; overflow: hidden;
+         font-family: -apple-system, system-ui, sans-serif; }
+  .row { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  /* A margin, as gap can't be negative. */
+  .phone + .phone { margin-left: var(--gap); }
+  .phone { position: relative; width: calc(429px * var(--s)); height: calc(888px * var(--s));
+           filter: drop-shadow(0 calc(18px * var(--s)) calc(30px * var(--s)) rgba(0, 0, 0, 0.3)); }
+  .phone > * { position: absolute; }
+  .layer { inset: 0; }
+  /* Everything inside is laid out in points and scaled once. */
+  .pt { width: 429px; height: 888px; transform: scale(var(--s)); transform-origin: 0 0; }
+  .rim { inset: 0; background: linear-gradient(135deg, #6a6a6f 0%, #2c2c2e 38%, #1f1f21 62%, #55555a 100%); }
+  .bezel { left: 3px; top: 3px; width: 423px; height: 882px; background: #050505; }
+  .screen { left: 18px; top: 18px; width: 393px; height: 852px; overflow: hidden; background: #000; }
+  .screen img { position: absolute; left: 0; top: 0; width: 393px; height: auto; }
+  .cover { position: absolute; left: 0; top: 0; width: 393px; height: 54px; }
+  .time { position: absolute; left: 0; width: 133.5px; top: 0; height: 59.3px; display: flex;
+          align-items: center; justify-content: center; padding-left: 8px; box-sizing: border-box;
+          font-size: 17px; font-weight: 600; letter-spacing: -0.4px; color: #fff; }
+  .icons { position: absolute; right: 0; width: 133.5px; top: 0; height: 59.3px; display: flex;
+           align-items: center; justify-content: center; gap: 6px; padding-right: 10px; box-sizing: border-box; }
+  .island { position: absolute; left: 133.5px; top: 11px; width: 126px; height: 37.33px; border-radius: 18.67px; background: #000; }
+  .home { position: absolute; left: 129.5px; bottom: 8px; width: 134px; height: 5px; border-radius: 2.5px; background: #fff; }
+</style>
+</head>
+<body>
+<div class="row" id="row"></div>
+<script>
+// Phone size: 0.9234 puts an 888 pt phone at 820 px, 9% from the top and bottom of the picture,
+// as the laptops sit in the other projects' pictures. A screen's `size` scales its phone from
+// that; the largest phone is drawn in front. GAP below zero tucks the phones behind one another,
+// which keeps the group clear of the card's round button in the bottom right corner.
+const SCALE = 0.9234;
+const GAP = -30;
+const screens = [
+  { src: 'screens/Bricks.png', cover: null, size: 0.88 },
+  // The app's header starts at row 253; its bottom buttons end at row 3417.
+  { src: 'screens/Bricks_2.png', cover: '#000', fit: { from: 253, to: 3417, top: 62, bottom: 818 } },
+  { src: 'screens/Bricks_3.png', cover: '#000', size: 0.88 },
+];
+
+// src/lib/continuousCorners.js, unchanged.
+const CURVE = [
+  [1.52866483, 0],
+  [1.08849323, 0], [0.86840689, 0], [0.63149399, 0.074911],
+  [0.37282392, 0.16905899], [0.16905899, 0.37282392], [0.074911, 0.63149399],
+  [0, 0.86840689], [0, 1.08849323], [0, 1.52866483],
+];
+const round = (n) => Math.round(n * 100) / 100;
+function continuousRectPath(width, height, radius) {
+  const x0 = 0, y0 = 0, x1 = width, y1 = height;
+  const r = Math.max(0, Math.min(radius, Math.min(x1 - x0, y1 - y0) / 2 / CURVE[0][0]));
+  const corners = [[x1, y0, 1, 0, 0, 1], [x1, y1, 0, 1, -1, 0], [x0, y1, -1, 0, 0, -1], [x0, y0, 0, -1, 1, 0]];
+  let d = '';
+  corners.forEach(([cx, cy, ax, ay, bx, by], i) => {
+    const pt = ([back, along]) => `${round(cx - back * r * ax + along * r * bx)} ${round(cy - back * r * ay + along * r * by)}`;
+    d += `${i === 0 ? 'M' : 'L'} ${pt(CURVE[0])} `;
+    for (let c = 1; c < CURVE.length; c += 3) d += `C ${pt(CURVE[c])}, ${pt(CURVE[c + 1])}, ${pt(CURVE[c + 2])} `;
+  });
+  return `${d}Z`;
+}
+const clip = (w, h, r) => `path('${continuousRectPath(w, h, r)}')`;
+
+// iOS status bar glyphs, white, at their point sizes.
+const SIGNAL = `<svg width="17" height="11" viewBox="0 0 17 11" fill="#fff">
+  <rect x="0" y="7" width="3" height="4" rx="0.9"/><rect x="4.6" y="4.7" width="3" height="6.3" rx="0.9"/>
+  <rect x="9.2" y="2.3" width="3" height="8.7" rx="0.9"/><rect x="13.8" y="0" width="3" height="11" rx="0.9"/></svg>`;
+const WIFI = `<svg width="15.5" height="11" viewBox="0 0 15.5 11" fill="#fff">
+  <path d="M7.75 2.2c2.2 0 4.2.83 5.7 2.2l1.15-1.17A9.84 9.84 0 0 0 7.75.5 9.84 9.84 0 0 0 .9 3.23l1.15 1.17a8.2 8.2 0 0 1 5.7-2.2z"/>
+  <path d="M7.75 5.5c1.3 0 2.5.5 3.4 1.3l1.15-1.17A6.6 6.6 0 0 0 7.75 3.8a6.6 6.6 0 0 0-4.55 1.83L4.35 6.8a4.98 4.98 0 0 1 3.4-1.3z"/>
+  <path d="M7.75 8.8l1.75-1.78a2.55 2.55 0 0 0-3.5 0z"/></svg>`;
+const BATTERY = `<svg width="27.3" height="13" viewBox="0 0 27.3 13">
+  <rect x="0.5" y="0.5" width="24" height="12" rx="3.8" fill="none" stroke="#fff" stroke-opacity="0.35"/>
+  <rect x="2" y="2" width="21" height="9" rx="2.5" fill="#fff"/>
+  <path d="M26 4.5v4a2.2 2.2 0 0 0 0-4z" fill="#fff" fill-opacity="0.4"/></svg>`;
+
+// Where the screenshot sits: the screen's full width, or `fit` (see the note at the top).
+function place({ fit }) {
+  if (!fit) return '';
+  const k = (fit.bottom - fit.top) / (fit.to - fit.from); // pt per screenshot pixel
+  const width = SOURCE_WIDTH * k;
+  return `width:${width}px;left:${(393 - width) / 2}px;top:${fit.top - fit.from * k}px`;
+}
+const SOURCE_WIDTH = 1600;
+
+const row = document.getElementById('row');
+row.style.setProperty('--gap', `${GAP}px`);
+for (const screen of screens) {
+  const phone = document.createElement('div');
+  phone.className = 'phone';
+  phone.style.setProperty('--s', SCALE * (screen.size ?? 1));
+  phone.style.zIndex = Math.round((screen.size ?? 1) * 100);
+  phone.innerHTML = `
+    <div class="pt">
+      <div class="layer rim" style="position:absolute;clip-path:${clip(429, 888, 73)}"></div>
+      <div class="bezel" style="position:absolute;clip-path:${clip(423, 882, 70)}"></div>
+      <div class="screen" style="position:absolute;clip-path:${clip(393, 852, 55)}">
+        <img src="${screen.src}" alt="" style="${place(screen)}">
+        ${screen.cover ? `<div class="cover" style="background:${screen.cover}"></div>` : ''}
+        <div class="time">9:41</div>
+        <div class="icons">${SIGNAL}${WIFI}${BATTERY}</div>
+        <div class="island"></div>
+        <div class="home"></div>
+      </div>
+    </div>`;
+  row.appendChild(phone);
+}
+</script>
+</body>
+</html>

@@ -23,8 +23,9 @@ export function ShelfHeading({ id, title, line, as: Tag = 'h2', className = '' }
 // at the card (Work's row of kinds of website, ProjectGroupRow.jsx).
 //
 // `split` draws the store's two tones instead, for a project that has them (projects.js,
-// `shelf`): a light top, a band of colour from partway down the picture, and the devices cut out
-// of their background so they sit across the line, as the store's products do.
+// `shelf`): a light top, a band of colour from partway down the picture, and the devices on a
+// transparent background so they sit across the line, as the store's products do. Each card sets
+// its own line, so along the row it falls at a different height in each, as on the store.
 export function ProjectShelfCard({ project, sizes = '400px', id, split = false }) {
     const tones = split ? project.shelf : null;
     return (
@@ -35,7 +36,7 @@ export function ProjectShelfCard({ project, sizes = '400px', id, split = false }
                 data-split={tones ? '' : undefined}
                 style={
                     tones
-                        ? { '--t-bg': tones.top, '--t-band': tones.band, '--t-line': `${(tones.line ?? 0.45) * 100}%` }
+                        ? { '--t-bg': tones.top, '--t-band': tones.band, '--t-line': `${tones.line * 100}%` }
                         : { '--t-bg': project.color }
                 }
                 className="a-shelf-card a-tile corner-continuous"

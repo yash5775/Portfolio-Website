@@ -30,6 +30,12 @@
   --a-chiclet-hover: #000000;
   /* The picture behind the front one in Work\'s stacks: a little darker, as if in its shadow. */
   --a-chiclet-behind: brightness(0.88);
+  /* The Appearance menu (AppearanceMenu.jsx): a translucent material, like a Mac menu. */
+  --a-menu: rgba(250, 250, 252, 0.78);
+  --a-menu-solid: #ffffff;
+  --a-menu-edge: rgba(0, 0, 0, 0.1);
+  --a-menu-hover: rgba(0, 0, 0, 0.06);
+  --a-menu-shadow: 0 12px 32px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06);
   /* Apple's system colours, in the darker shades apple.com uses on white. Icons only. */
   --a-blue: #0071e3;
   --a-green: #248a3d;
@@ -79,6 +85,11 @@
     --a-card-button-icon: #f5f5f7;
     --a-chiclet-hover: #ffffff;
     --a-chiclet-behind: brightness(0.6);
+    --a-menu: rgba(44, 44, 46, 0.78);
+    --a-menu-solid: #2c2c2e;
+    --a-menu-edge: rgba(255, 255, 255, 0.12);
+    --a-menu-hover: rgba(255, 255, 255, 0.1);
+    --a-menu-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.3);
     --a-blue: #2997ff;
     --a-green: #30d158;
     --a-orange: #ff9f0a;
@@ -109,6 +120,11 @@
   --a-card-button-icon: #f5f5f7;
   --a-chiclet-hover: #ffffff;
   --a-chiclet-behind: brightness(0.6);
+  --a-menu: rgba(44, 44, 46, 0.78);
+  --a-menu-solid: #2c2c2e;
+  --a-menu-edge: rgba(255, 255, 255, 0.12);
+  --a-menu-hover: rgba(255, 255, 255, 0.1);
+  --a-menu-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.3);
   --a-blue: #2997ff;
   --a-green: #30d158;
   --a-orange: #ff9f0a;
@@ -473,6 +489,140 @@ html:has(.apple-site) {
   }
 }
 
+/* ---------- Appearance menu (AppearanceMenu.jsx) ----------
+   The nav's button, with Apple's appearance symbol, and its menu: Light, Dark, Auto. */
+
+.apple-site .a-look-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--a-text);
+  opacity: 0.8;
+  transition: opacity 200ms ease;
+}
+
+.apple-site .a-look-button[aria-expanded="true"] {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apple-site .a-look-button:hover {
+    opacity: 1;
+  }
+}
+
+/* On wide screens the 44px target reaches past the symbol on both sides, so the symbol keeps
+   the links' spacing and lines up with the bar's right edge. */
+@media (min-width: 768px) {
+  .apple-site .a-look-button {
+    margin-inline: -14.5px;
+  }
+}
+
+/* Fixed under the bar, its right edge on the symbol's (set inline); it scales from that corner. */
+.apple-site .a-look-pop {
+  position: fixed;
+  z-index: 60;
+  width: 216px;
+  transform-origin: top right;
+}
+
+.apple-site .a-look-shadow,
+.apple-site .a-look-menu {
+  border-radius: calc(12px * var(--corner-scale, 1));
+}
+
+/* The shadow is its own layer: in Safari the menu is clipped to Apple's corner curve
+   (ContinuousCorners.jsx), which would cut off a shadow of its own. */
+.apple-site .a-look-shadow {
+  position: absolute;
+  inset: 0;
+  box-shadow: var(--a-menu-shadow);
+}
+
+.apple-site .a-look-menu {
+  position: relative;
+  padding: 5px;
+  background-color: var(--a-menu);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: inset 0 0 0 0.5px var(--a-menu-edge);
+}
+
+.apple-site .a-look-title {
+  padding: 6px 10px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.33337;
+  letter-spacing: -0.01em;
+  color: var(--a-text-2);
+}
+
+/* Rows: a check on the current choice, its name, its symbol. Radius: the menu's, less its padding. */
+.apple-site .a-look-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px 0 8px;
+  border-radius: calc(7px * var(--corner-scale, 1));
+  font-size: 14px;
+  line-height: 1.28577;
+  letter-spacing: -0.016em;
+  text-align: left;
+  color: var(--a-text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Touch: rows tall enough to tap (44px), in iOS's menu type size. */
+@media (pointer: coarse) {
+  .apple-site .a-look-item {
+    min-height: 44px;
+    font-size: 17px;
+    letter-spacing: -0.022em;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apple-site .a-look-item:hover {
+    background-color: var(--a-menu-hover);
+  }
+}
+
+/* With the keyboard, the row under focus is highlighted and ringed inside the menu's edge. */
+.apple-site .a-look-item:focus-visible {
+  outline-offset: -2px;
+  background-color: var(--a-menu-hover);
+}
+
+.apple-site .a-look-check,
+.apple-site .a-look-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.apple-site .a-look-icon {
+  color: var(--a-text-2);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .apple-site .a-look-menu {
+    background-color: var(--a-menu-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apple-site .a-look-menu {
+    background-color: var(--a-menu-solid);
+    box-shadow: inset 0 0 0 1px var(--a-text-2);
+  }
+}
+
 /* ---------- Scroll reveal ----------
    Sections fade up once as they come into view (Reveal.jsx, which sets any stagger delay
    inline). With reduced motion they only fade, without moving (rules at the end). */
@@ -665,51 +815,9 @@ html:has(.apple-site) {
   text-underline-offset: 0.15em;
 }
 
-/* ---------- Highlights gallery ----------
-   apple.com's "Get the highlights": a row of cards that scrolls sideways and snaps, starting in
-   line with the page content and running off the right edge. The paddles (Highlights.jsx) page
-   through it; a hidden scrollbar keeps touch, trackpad and keyboard scrolling. */
-
-.apple-site .a-gallery {
-  position: relative;
-  display: flex;
-  gap: 20px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  /* In line with the 1200px content column (max-w-[1200px] with 22px padding). */
-  padding-inline: max(22px, calc((100% - 1156px) / 2));
-  scroll-padding-inline: max(22px, calc((100% - 1156px) / 2));
-}
-
-.apple-site .a-gallery::-webkit-scrollbar {
-  display: none;
-}
-
-.apple-site .a-gallery > * {
-  flex: none;
-  scroll-snap-align: start;
-}
-
-.apple-site .a-gallery-card {
-  width: 280px;
-  min-height: 400px;
-}
-
-@media (min-width: 768px) {
-  .apple-site .a-gallery-card {
-    width: 340px;
-    min-height: 440px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .apple-site .a-gallery-card {
-    width: 372px;
-    min-height: 480px;
-  }
-}
+/* ---------- Big figures ----------
+   A figure set large over its label, as apple.com sets its stats (the challenges on a project's
+   page). The highlights gallery has its own, in highlights.css. */
 
 .apple-site .a-gallery-value {
   font-size: 64px;
@@ -1113,13 +1221,24 @@ html:has(.apple-site) {
 }
 
 /* The store's two tones (ProjectShelfCard's `split`): the card is the light top, and the band of
-   colour is drawn behind the picture from --t-line of the way down it to the card's foot, so the
-   line falls across the devices at every card size. The picture is a cut-out, painted over it. */
+   colour is drawn behind the picture from --t-line of the way down it to the card's foot. Each
+   project sets its own line (projects.js, `shelf.line`), so along the row the colour changes at a
+   different height in each card, as on the store, where every product's photo has its own.
+   The picture box keeps one shape at every size, so the line stays on the same part of the
+   picture. The picture, on a transparent background, is painted over it. */
 .apple-site .a-shelf-card[data-split] .a-shelf-card-media::before {
   content: '';
   position: absolute;
-  inset: var(--t-line) 0 0;
+  inset: var(--t-line, 50%) 0 0;
   background-color: var(--t-band);
+}
+
+/* A photograph (Freelance's) brings its own background, and it never quite matches the card's
+   colour at its edges: PVM's turns blue-grey at the top, KARAM's brown where the table starts. So
+   its top and bottom fade into the card's colour, and there's no line where the two meet. */
+.apple-site .a-shelf-card:not([data-split]) .a-shelf-card-media {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 80%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 80%, transparent);
 }
 
 /* The store's round button in a card's corner: 36px, 20px in from the bottom and right. */
@@ -1361,10 +1480,4 @@ html:has(.apple-site) {
   .apple-site .a-compare-col[data-wide-only] {
     display: grid;
   }
-}
-
-/* A gallery card that is a link draws its focus ring inside, since the card's continuous-corner
-   clip (Safari, Firefox) would cut off a ring drawn outside it. */
-.apple-site .a-gallery-card > a:focus-visible {
-  outline-offset: -4px;
 }
