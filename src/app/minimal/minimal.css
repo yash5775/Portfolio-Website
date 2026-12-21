@@ -45,8 +45,15 @@
   --a-teal: #0071a4;
   --a-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --a-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  /* easeOutQuad: the curve apple.com's Mac pages bring sections in with. */
-  --a-ease-reveal: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* How content arrives, the same everywhere: a page's opening (Arrive) and every section that
+     comes into view while scrolling (Reveal) share these, so they can't drift apart. Measured
+     frame by frame from a Safari recording of apple.com/mac loading: its "Mac" title rises 30px
+     over 700ms and fades in over 850ms, both on easeInOutQuad. */
+  --a-ease-in-out-quad: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+  --a-arrive-fade: 850ms;
+  --a-arrive-rise: 700ms;
+  /* easeOutQuad: the Stack page's exploded stack. */
+  --a-ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
   min-height: 100vh;
   background-color: var(--a-bg);
@@ -627,41 +634,41 @@ html:has(.apple-site) {
    Sections fade up once as they come into view (Reveal.jsx, which sets any stagger delay
    inline). With reduced motion they only fade, without moving (rules at the end). */
 
-/* hidden → shown, timed from a recording of apple.com's Mac page in Safari: the card rises 24px
-   and settles in 500ms while its fade runs on to 700ms, both on easeOutQuad. That curve starts
-   gently (about a quarter of the fade in the first 100ms), so if the browser needs a frame or two
-   to get going, the card is still faint instead of half there and then popping in. Only opacity
-   and transform change, which the browser animates on the GPU without redrawing the card.
-   Hidden at 0.001, not 0: still invisible (it rounds to nothing on screen), but WebKit doesn't
-   paint an element at opacity 0 at all, so a card with a large picture was painted in the first
-   frame of its fade, and Safari stalled there. Measured in WebKit over six scrolls of the home
-   page: 5 stalls in all instead of 21. */
+/* hidden → shown: exactly the hero's arrival (Arrive on load, below), the same 30px rise, the
+   same durations and the same curve, so every section comes in the way the page's opening does.
+   Only opacity and transform change, which the browser animates on the GPU without redrawing the
+   card. Hidden at 0.001, not 0: still invisible (it rounds to nothing on screen), but WebKit
+   doesn't paint an element at opacity 0 at all, so a card with a large picture was painted in the
+   first frame of its fade, and Safari stalled there. The 30px must match a-arrive-rise's. */
 .apple-site [data-reveal="hidden"] {
   opacity: 0.001;
-  transform: translateY(24px);
+  transform: translateY(30px);
 }
 
 .apple-site [data-reveal="shown"] {
   transition:
-    opacity 700ms var(--a-ease-reveal),
-    transform 500ms var(--a-ease-reveal);
+    opacity var(--a-arrive-fade) var(--a-ease-in-out-quad),
+    transform var(--a-arrive-rise) var(--a-ease-in-out-quad);
 }
 
-/* Set by Reveal.jsx from half a window before the element arrives until its fade ends, as
-   apple.com does: the browser gives it its own layer, so its fade runs on the GPU from the first
-   frame. In WebKit that matters most for a delayed fade (the second and third card of a row):
-   without a layer of its own it stood still while the page was busy, then popped in. */
-.apple-site [data-reveal-ready] {
-  will-change: opacity, transform;
+/* Every Reveal has its own layer from the first paint and keeps it, so nothing about layers
+   changes while the page scrolls. Giving a card a layer, or taking it away, redraws the whole card
+   on the main thread. Done during a scroll, that work landed on the fades: on a fast scroll in
+   Safari a card held faint for about 300ms, then jumped most of the way up and in at once. With
+   the layer already there, a fade only changes opacity and transform, on the GPU, at any scroll
+   speed. The hint is transform alone: one on opacity would also stop a backdrop-filter inside it
+   (the Stack page's sticky project bar) from blurring what lies behind the card. A layer far
+   from the window costs next to nothing, because the browser only draws the parts near it. */
+.apple-site [data-reveal] {
+  will-change: transform;
 }
 
 /* ---------- Arrive on load ----------
-   The same slide and fade for content already on screen when the page opens (Arrive.jsx): a CSS
+   The slide and fade for content already on screen when the page opens (Arrive.jsx): a CSS
    animation, so it starts with the first paint instead of after the page's script loads.
    Backwards fill only: it holds the start state through the stagger delay, then the element's
-   normal styles take over. Same timing as the scroll reveal. (apple.com's AirPods page uses
-   easeInOutQuad over 0.9s, whose slow start made cards look late while scrolling; its Mac pages
-   ease out, as both do here.) */
+   normal styles take over. Timing from the shared tokens (--a-arrive-fade, --a-arrive-rise),
+   so it matches the scroll reveal above. */
 
 @keyframes a-arrive-fade {
   from {
@@ -669,16 +676,17 @@ html:has(.apple-site) {
   }
 }
 
+/* The 30px must match the scroll reveal's hidden state. */
 @keyframes a-arrive-rise {
   from {
-    transform: translateY(24px);
+    transform: translateY(30px);
   }
 }
 
 .apple-site .a-arrive {
   animation:
-    a-arrive-fade 700ms var(--a-ease-reveal) backwards,
-    a-arrive-rise 500ms var(--a-ease-reveal) backwards;
+    a-arrive-fade var(--a-arrive-fade) var(--a-ease-in-out-quad) backwards,
+    a-arrive-rise var(--a-arrive-rise) var(--a-ease-in-out-quad) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -687,14 +695,11 @@ html:has(.apple-site) {
   }
 
   /* globals.css cuts every transition to 0.01ms for these visitors, which makes sections pop in.
-     A short fade with no movement is gentler. Longhands, so the inline stagger delay still applies. */
+     A short fade with no movement is gentler, as on the hero (below). Longhands, so the inline
+     stagger delay still applies. */
   .apple-site [data-reveal="shown"] {
     transition-property: opacity !important;
     transition-duration: 300ms !important;
-  }
-
-  .apple-site [data-reveal-ready] {
-    will-change: opacity;
   }
 
   .apple-site .a-arrive {

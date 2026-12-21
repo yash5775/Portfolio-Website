@@ -73,7 +73,7 @@
   transition: transform 300ms var(--a-ease-out);
   animation:
     stk-spread 1100ms var(--a-ease-out) var(--stk-delay) backwards,
-    a-arrive-fade 500ms var(--a-ease-reveal) var(--stk-delay) backwards;
+    a-arrive-fade 500ms var(--a-ease-out-quad) var(--stk-delay) backwards;
 }
 
 .apple-site .stk-svg {
@@ -119,7 +119,7 @@
   pointer-events: auto;
   transform: translateY(calc(-50% + var(--stk-lift, 0px)));
   transition: transform 300ms var(--a-ease-out);
-  animation: a-arrive-fade 600ms var(--a-ease-reveal) var(--stk-delay) backwards;
+  animation: a-arrive-fade 600ms var(--a-ease-out-quad) var(--stk-delay) backwards;
 }
 
 .apple-site .stk-label-link {
@@ -655,7 +655,7 @@
    animation to nothing for these visitors, so a short fade is set back on purpose. */
 @media (prefers-reduced-motion: reduce) {
   .apple-site .stk-layer {
-    animation: a-arrive-fade 300ms var(--a-ease-reveal) var(--stk-delay) backwards !important;
+    animation: a-arrive-fade 300ms var(--a-ease-out-quad) var(--stk-delay) backwards !important;
   }
 
   .apple-site .stk-label {
